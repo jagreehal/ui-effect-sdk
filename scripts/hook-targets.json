@@ -1,0 +1,172 @@
+{
+  "ui-accordion-header": [
+    "h3"
+  ],
+  "ui-accordion-trigger": [
+    "button"
+  ],
+  "ui-alert-dialog-close": [
+    "button"
+  ],
+  "ui-alert-dialog-trigger": [
+    "button"
+  ],
+  "ui-autocomplete-input": [
+    "input"
+  ],
+  "ui-button": [
+    "a",
+    "button"
+  ],
+  "ui-calendar-next": [
+    "button"
+  ],
+  "ui-calendar-previous": [
+    "button"
+  ],
+  "ui-calendar-weekdays": [
+    "div"
+  ],
+  "ui-carousel-next": [
+    "button"
+  ],
+  "ui-carousel-previous": [
+    "button"
+  ],
+  "ui-collapsible-trigger": [
+    "button"
+  ],
+  "ui-color-picker-area-canvas": [
+    "canvas"
+  ],
+  "ui-color-picker-input": [
+    "input"
+  ],
+  "ui-combobox-input": [
+    "input"
+  ],
+  "ui-command-input": [
+    "input"
+  ],
+  "ui-date-input-segment": [
+    "input",
+    "self"
+  ],
+  "ui-date-picker-input": [
+    "input"
+  ],
+  "ui-date-picker-trigger": [
+    "button"
+  ],
+  "ui-dialog-close": [
+    "button"
+  ],
+  "ui-dialog-trigger": [
+    "button"
+  ],
+  "ui-drawer-close": [
+    "a",
+    "button"
+  ],
+  "ui-drawer-title": [
+    "h3",
+    "self"
+  ],
+  "ui-drawer-trigger": [
+    "button"
+  ],
+  "ui-field-set": [
+    "fieldset"
+  ],
+  "ui-file-input-trigger": [
+    "button"
+  ],
+  "ui-hover-card-trigger": [
+    "a"
+  ],
+  "ui-image-cropper-image": [
+    "img"
+  ],
+  "ui-input": [
+    "input"
+  ],
+  "ui-input-clear": [
+    "button"
+  ],
+  "ui-menu-trigger": [
+    "button"
+  ],
+  "ui-navigation-menu-link": [
+    "a"
+  ],
+  "ui-navigation-menu-trigger": [
+    "button"
+  ],
+  "ui-number-input-control": [
+    "input"
+  ],
+  "ui-number-input-decrement": [
+    "button"
+  ],
+  "ui-number-input-increment": [
+    "button"
+  ],
+  "ui-otp-input-control": [
+    "input"
+  ],
+  "ui-pagination-link": [
+    "a",
+    "button"
+  ],
+  "ui-pagination-next": [
+    "a",
+    "button"
+  ],
+  "ui-pagination-previous": [
+    "a",
+    "button"
+  ],
+  "ui-password-input-toggle": [
+    "button"
+  ],
+  "ui-popover-close": [
+    "button"
+  ],
+  "ui-popover-trigger": [
+    "button"
+  ],
+  "ui-select-trigger": [
+    "button"
+  ],
+  "ui-slider-thumb-input": [
+    "input"
+  ],
+  "ui-tabs-tab": [
+    "button"
+  ],
+  "ui-textarea": [
+    "textarea"
+  ],
+  "ui-time-input-segment": [
+    "input",
+    "self"
+  ],
+  "ui-timeline-time": [
+    "time"
+  ],
+  "ui-toggle": [
+    "button"
+  ],
+  "ui-toolbar-button": [
+    "button"
+  ],
+  "ui-toolbar-input": [
+    "input"
+  ],
+  "ui-tooltip-trigger": [
+    "button"
+  ],
+  "ui-trigger-menu-input": [
+    "textarea"
+  ]
+}

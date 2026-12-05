@@ -1,0 +1,87 @@
+{
+  "name": "ui-effect-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ui-sdk's accessible components in Effect UI, with the Effect Model as the only source of truth. Generated from @ui-sdk/web's custom-elements.json.",
+  "keywords": [
+    "effect",
+    "effect-ui",
+    "ui-sdk",
+    "web-components",
+    "agents"
+  ],
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./*": "./src/generated/*.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "skills",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.ts && dprint fmt \"src/generated/**\" \"docs/components/**\" scripts/upgrade-report.md scripts/manifest-snapshot.json",
+    "test:contract": "playwright test --project=chromium example/e2e/contract.spec.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "lint": "oxlint && dprint check && pnpm lint:effect",
+    "test": "vitest run",
+    "dev": "vite example",
+    "quality": "pnpm check && pnpm lint && pnpm test && pnpm test:e2e",
+    "format": "dprint fmt",
+    "prerender": "node example/scripts/prerender.ts",
+    "test:e2e": "playwright test --project=chromium",
+    "test:browsers": "playwright test --project=firefox --project=webkit",
+    "lint:effect": "effect-analyze diagnostics --project tsconfig.build.json",
+    "site:dev": "pnpm --filter ui-effect-sdk-site dev",
+    "site:build": "pnpm --filter ui-effect-sdk-site build",
+    "site:e2e": "pnpm --filter ui-effect-sdk-site e2e",
+    "site:check": "pnpm --filter ui-effect-sdk-site check"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@effect/ui-devtools": "^4.2.0",
+    "@effect/vitest": "^4.2.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.6",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/web": "0.1.0-beta.24",
+    "auto-anti-slop": "^0.2.1",
+    "dprint": "^0.66.1",
+    "effect": "^4.2.0",
+    "effect-analyzer": "^4.4.3",
+    "happy-dom": "^21.0.4",
+    "oxlint": "^1.96.0",
+    "tsrs": "7.1.0-rc.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.1"
+  },
+  "peerDependencies": {
+    "@ui-sdk/web": "0.1.0-beta.24",
+    "effect": "^4.2.0"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./*": {
+        "types": "./dist/generated/*.d.ts",
+        "default": "./dist/generated/*.js"
+      }
+    }
+  }
+}

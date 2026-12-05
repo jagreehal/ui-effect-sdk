@@ -1,0 +1,14 @@
+packages:
+  - "."
+  - site
+allowBuilds:
+  dprint: true
+  esbuild: false
+permissions:
+  '@ui-sdk/core':
+    skills: true
+  auto-anti-slop:
+    skills: true
+  # This repo is the skill's source; don't link it into site/.
+  ui-effect-sdk:
+    skills: false

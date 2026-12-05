@@ -1,0 +1,145 @@
+# Build an interface from the bindings
+
+## 1. Find the entries
+
+`node_modules/ui-effect-sdk/docs/components/README.md` lists all 56 entries.
+To pick one for a job (a Switch to turn a setting on or off, a Select for one
+of several options in a popup), use the table in ui-sdk's
+`node_modules/@ui-sdk/core/skills/ui-sdk/references/build-interface.md`.
+
+Then read the entry's page, `docs/components/<entry>.md`. It lists:
+
+- **Bindings**: one per element, like `Select`, `SelectTrigger`, `SelectItem`.
+- **Keys the Model controls**, each with its combinator, and whether it takes a
+  Schema.
+- **Composition**: the tree the parts go in, like
+  `ui-select > ui-select-trigger > button`.
+- **Styling hooks**: the `data-*` attributes each part sets.
+
+For keyboard, focus and agent behaviour, read the same entry's page in ui-sdk:
+`node_modules/@ui-sdk/web/docs/components/<entry>.md`.
+
+## 2. Write the component
+
+The Model holds every value the interface controls. Each binding is a function
+of `h`; pipe a combinator onto it for each controlled key, then add its parts
+with `.children`. This component has two rules in `update`, and shows both in
+a status line:
+
+```ts Notifications.ts
+import { Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Switch, SwitchThumb } from "ui-effect-sdk/switch"
+
+export const Message = UiSchema.TaggedEnum({
+  ToggledEmail: { on: Schema.Boolean },
+  ToggledMentions: { on: Schema.Boolean, source: Schema.String }
+})
+
+export const Notifications = Html.component({
+  name: "Notifications",
+  model: Schema.Struct({
+    email: Schema.Boolean,
+    mentions: Schema.Boolean,
+    status: Schema.String
+  }),
+  message: Message
+}).make({
+  init: () => ({
+    email: true,
+    mentions: true,
+    status: "Mentions need email on."
+  }),
+  update: {
+    // Email off turns mentions off with it.
+    ToggledEmail: ($, { on }) =>
+      $.evolve({
+        email: on,
+        mentions: (mentions) => on && mentions,
+        status: on ? "Email on." : "Email off, so mentions are off too."
+      }),
+    // Refused while email is off.
+    ToggledMentions: ($, { on, source }) =>
+      $.model.email
+        ? $.evolve({
+          mentions: on,
+          status: on ? "Mentions on." : "Mentions off."
+        })
+        : $.evolve({ status: `Refused ${source}: mentions need email on.` })
+  },
+  view: (h, model) =>
+    h.div.children(
+      Switch(h)
+        .attr("aria-label", "Email")
+        .pipe(Switch.checked(model.email, (on) => Message.ToggledEmail({ on })))
+        .children(SwitchThumb(h)),
+      Switch(h)
+        .attr("aria-label", "Mentions")
+        .pipe(
+          Switch.checked(
+            model.mentions,
+            (on, { source }) => Message.ToggledMentions({ on, source })
+          )
+        )
+        .children(SwitchThumb(h)),
+      h.output.attr("data-testid", "status").children(model.status)
+    )
+})
+```
+
+- `$.evolve` takes each field's new value, or a function of its current value,
+  like `mentions` above.
+- `$.model` returned unchanged refuses a change. The element keeps showing the
+  Model's value, so the switch doesn't move.
+- The handler's second argument is `{ reason, source }`. `source` is
+  `"mouse"`, `"keyboard"`, `"agent"` and so on.
+- Return `undefined` from a handler to send no message at all.
+- `h.output` is a live region, so screen readers announce the status too.
+
+## 3. Bind each kind of key
+
+| Key                                                                           | How                                                                                                                                |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Typed (`checked`, `open`, `pressed`, `page`, ...)                             | `Switch.checked(model.x, (x) => Message.Changed({ x }))`                                                                           |
+| Untyped (Select, Combobox, Calendar, Date Picker, Listbox, Token Input value) | `Select.value(Role, model.role, (role) => Message.ChoseRole({ role }))`, where `Role` is a Schema such as `Schema.Literals([...])` |
+| Typed, but wider than you need                                                | `Slider.value.as(Schema.Finite, model.amount, (amount) => Message.SetAmount({ amount }))`                                          |
+| Text in `Input`, `PasswordInput`, `Textarea`                                  | `Input.text(h, { input: h.input.attr("aria-label", "Reference"), value: model.reference, onChange })`                              |
+| Several keys on one element                                                   | `Tree(h).pipe(Tree.value(...), Tree.expanded(...), Tree.checked(...))`                                                             |
+
+A value the Schema rejects sends no message and logs a console error, so the
+element keeps the Model's value. A Combobox's search text (`query`) and a
+Command's highlighted `value` stay with ui-sdk: they're mid-interaction state.
+
+## 4. Mount it
+
+Register each entry once, before mounting:
+
+```ts main.ts
+import "@ui-sdk/web/switch"
+import { createAgent } from "@ui-sdk/web/agent"
+import { Effect, Layer } from "effect"
+import { BrowserHost } from "effect/ui/html"
+import { Notifications } from "./Notifications.ts"
+
+// Lets an agent, and the Playwright tests, act on the page.
+Object.assign(globalThis, { agent: createAgent() })
+
+const root = document.querySelector("#root")
+
+if (root === null) {
+  throw new Error("index.html has no #root")
+}
+
+Layer.launch(BrowserHost.mount(Notifications, {}, root)).pipe(Effect.runFork)
+```
+
+With server rendering, the order changes: see
+[server-rendering.md](server-rendering.md).
+
+## 5. Make a styled component
+
+A styled component is a function that takes `h` and returns the bound element
+with its classes, so callers keep chaining `.pipe` and `.children`. Keep the
+combinator at the call site, where the Model is. [styling.md](styling.md) has
+the classes.

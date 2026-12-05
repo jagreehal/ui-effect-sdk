@@ -1,0 +1,21 @@
+node_modules
+dist
+.DS_Store
+*.local
+# Claude Code's local files; .claude/skills links to .agents/skills
+.claude/*
+!.claude/skills
+# Skills pnpm links from installed packages (pnpm-workspace.yaml permissions)
+.agents/skills/ui-sdk
+.agents/skills/migrate-oxlint-config
+# Left over by test/skills.test.ts if it's stopped
+.skill-snippets
+test-results
+playwright-report
+blob-report
+# Built by pnpm prerender
+example/ssr.html
+# The docs site's build and test output
+site/dist
+site/test-results
+site/playwright-report

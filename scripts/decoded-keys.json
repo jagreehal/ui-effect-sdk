@@ -1,0 +1,13 @@
+{
+  "ui-calendar.value": "CalendarValue",
+  "ui-calendar.month": "ISOMonth",
+  "ui-combobox.value": "unknown",
+  "ui-date-picker.value": "DatePickerValue",
+  "ui-date-picker.month": "ISOMonth",
+  "ui-drawer.snapPoint": "SnapPoint",
+  "ui-file-input.value": "File[]",
+  "ui-image-cropper.crop": "Required<ImageCrop>",
+  "ui-listbox.value": "unknown",
+  "ui-select.value": "unknown",
+  "ui-token-input.value": "TokenInputValue"
+}

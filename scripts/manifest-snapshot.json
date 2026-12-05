@@ -1,0 +1,622 @@
+{
+  "version": "0.1.0-beta.24",
+  "elements": {
+    "ui-accordion": "accordion",
+    "ui-accordion-item": "accordion",
+    "ui-accordion-header": "accordion",
+    "ui-accordion-trigger": "accordion",
+    "ui-accordion-panel": "accordion",
+    "ui-alert-dialog": "alert-dialog",
+    "ui-alert-dialog-trigger": "alert-dialog",
+    "ui-alert-dialog-close": "alert-dialog",
+    "ui-alert-dialog-shortcut": "alert-dialog",
+    "ui-alert-dialog-backdrop": "alert-dialog",
+    "ui-alert-dialog-content": "alert-dialog",
+    "ui-alert-dialog-title": "alert-dialog",
+    "ui-alert-dialog-description": "alert-dialog",
+    "ui-autocomplete": "autocomplete",
+    "ui-autocomplete-label": "autocomplete",
+    "ui-autocomplete-input": "autocomplete",
+    "ui-autocomplete-trigger": "autocomplete",
+    "ui-autocomplete-clear": "autocomplete",
+    "ui-autocomplete-content": "autocomplete",
+    "ui-autocomplete-list": "autocomplete",
+    "ui-autocomplete-item": "autocomplete",
+    "ui-autocomplete-item-text": "autocomplete",
+    "ui-autocomplete-item-icon": "autocomplete",
+    "ui-autocomplete-group": "autocomplete",
+    "ui-autocomplete-group-label": "autocomplete",
+    "ui-autocomplete-separator": "autocomplete",
+    "ui-autocomplete-empty": "autocomplete",
+    "ui-autocomplete-status": "autocomplete",
+    "ui-autocomplete-arrow": "autocomplete",
+    "ui-avatar": "avatar",
+    "ui-avatar-fallback": "avatar",
+    "ui-button": "button",
+    "ui-calendar": "calendar",
+    "ui-calendar-heading": "calendar",
+    "ui-calendar-previous": "calendar",
+    "ui-calendar-next": "calendar",
+    "ui-calendar-month-select": "calendar",
+    "ui-calendar-year-select": "calendar",
+    "ui-calendar-grid": "calendar",
+    "ui-calendar-weekdays": "calendar",
+    "ui-calendar-weekday": "calendar",
+    "ui-calendar-weeks": "calendar",
+    "ui-calendar-week": "calendar",
+    "ui-calendar-day": "calendar",
+    "ui-carousel": "carousel",
+    "ui-carousel-viewport": "carousel",
+    "ui-carousel-content": "carousel",
+    "ui-carousel-item": "carousel",
+    "ui-carousel-previous": "carousel",
+    "ui-carousel-next": "carousel",
+    "ui-carousel-play-toggle": "carousel",
+    "ui-carousel-indicator-group": "carousel",
+    "ui-carousel-indicator": "carousel",
+    "ui-checkbox": "checkbox",
+    "ui-checkbox-indicator": "checkbox",
+    "ui-checkbox-group": "checkbox",
+    "ui-collapsible": "collapsible",
+    "ui-collapsible-trigger": "collapsible",
+    "ui-collapsible-panel": "collapsible",
+    "ui-color-picker": "color-picker",
+    "ui-color-picker-area": "color-picker",
+    "ui-color-picker-area-thumb": "color-picker",
+    "ui-color-picker-area-canvas": "color-picker",
+    "ui-color-picker-slider": "color-picker",
+    "ui-color-picker-slider-thumb": "color-picker",
+    "ui-color-picker-input": "color-picker",
+    "ui-color-picker-channel-input": "color-picker",
+    "ui-color-picker-swatch": "color-picker",
+    "ui-color-picker-eye-dropper": "color-picker",
+    "ui-color-picker-swatches": "color-picker",
+    "ui-color-picker-swatch-item": "color-picker",
+    "ui-combobox": "combobox",
+    "ui-combobox-label": "combobox",
+    "ui-combobox-input": "combobox",
+    "ui-combobox-trigger": "combobox",
+    "ui-combobox-clear": "combobox",
+    "ui-combobox-content": "combobox",
+    "ui-combobox-list": "combobox",
+    "ui-combobox-item": "combobox",
+    "ui-combobox-item-indicator": "combobox",
+    "ui-combobox-item-icon": "combobox",
+    "ui-combobox-value-icon": "combobox",
+    "ui-combobox-group": "combobox",
+    "ui-combobox-group-label": "combobox",
+    "ui-combobox-separator": "combobox",
+    "ui-combobox-create": "combobox",
+    "ui-combobox-empty": "combobox",
+    "ui-combobox-status": "combobox",
+    "ui-combobox-chips": "combobox",
+    "ui-combobox-chip": "combobox",
+    "ui-combobox-chips-overflow": "combobox",
+    "ui-combobox-item-text": "combobox",
+    "ui-combobox-select-all": "combobox",
+    "ui-combobox-chip-remove": "combobox",
+    "ui-combobox-arrow": "combobox",
+    "ui-command": "command",
+    "ui-command-input": "command",
+    "ui-command-list": "command",
+    "ui-command-item-text": "command",
+    "ui-command-item": "command",
+    "ui-command-shortcut": "command",
+    "ui-command-page": "command",
+    "ui-command-item-icon": "command",
+    "ui-command-group": "command",
+    "ui-command-group-label": "command",
+    "ui-command-separator": "command",
+    "ui-command-empty": "command",
+    "ui-command-status": "command",
+    "ui-date-input": "date-input",
+    "ui-date-input-segment": "date-input",
+    "ui-date-picker": "date-picker",
+    "ui-date-picker-input": "date-picker",
+    "ui-date-picker-trigger": "date-picker",
+    "ui-date-picker-content": "date-picker",
+    "ui-date-picker-hint": "date-picker",
+    "ui-date-picker-clear": "date-picker",
+    "ui-date-picker-preset": "date-picker",
+    "ui-dialog": "dialog",
+    "ui-dialog-trigger": "dialog",
+    "ui-dialog-close": "dialog",
+    "ui-dialog-shortcut": "dialog",
+    "ui-dialog-backdrop": "dialog",
+    "ui-dialog-content": "dialog",
+    "ui-dialog-title": "dialog",
+    "ui-dialog-description": "dialog",
+    "ui-drawer": "drawer",
+    "ui-drawer-trigger": "drawer",
+    "ui-drawer-close": "drawer",
+    "ui-drawer-shortcut": "drawer",
+    "ui-drawer-backdrop": "drawer",
+    "ui-drawer-viewport": "drawer",
+    "ui-drawer-content": "drawer",
+    "ui-drawer-handle": "drawer",
+    "ui-drawer-outlet": "drawer",
+    "ui-drawer-title": "drawer",
+    "ui-drawer-description": "drawer",
+    "ui-field": "field",
+    "ui-field-label": "field",
+    "ui-field-description": "field",
+    "ui-field-error": "field",
+    "ui-field-set": "field",
+    "ui-field-legend": "field",
+    "ui-field-group": "field",
+    "ui-file-input": "file-input",
+    "ui-file-input-trigger": "file-input",
+    "ui-file-input-dropzone": "file-input",
+    "ui-file-input-list": "file-input",
+    "ui-file-input-item": "file-input",
+    "ui-file-input-item-remove": "file-input",
+    "ui-hover-card": "hover-card",
+    "ui-hover-card-trigger": "hover-card",
+    "ui-hover-card-content": "hover-card",
+    "ui-hover-card-arrow": "hover-card",
+    "ui-image-cropper": "image-cropper",
+    "ui-image-cropper-viewport": "image-cropper",
+    "ui-image-cropper-image": "image-cropper",
+    "ui-image-cropper-selection": "image-cropper",
+    "ui-image-cropper-grid": "image-cropper",
+    "ui-image-cropper-handle": "image-cropper",
+    "ui-image-cropper-zoom": "image-cropper",
+    "ui-image-cropper-rotate": "image-cropper",
+    "ui-image-cropper-flip": "image-cropper",
+    "ui-input": "input",
+    "ui-input-group": "input",
+    "ui-input-clear": "input",
+    "ui-label": "label",
+    "ui-listbox": "listbox",
+    "ui-listbox-item": "listbox",
+    "ui-listbox-item-indicator": "listbox",
+    "ui-listbox-item-icon": "listbox",
+    "ui-listbox-group": "listbox",
+    "ui-listbox-group-label": "listbox",
+    "ui-listbox-separator": "listbox",
+    "ui-menu": "menu",
+    "ui-menu-sub": "menu",
+    "ui-menu-trigger": "menu",
+    "ui-menu-context-trigger": "menu",
+    "ui-menu-content": "menu",
+    "ui-menu-sub-content": "menu",
+    "ui-menu-sub-trigger": "menu",
+    "ui-menu-item": "menu",
+    "ui-menu-checkbox-item": "menu",
+    "ui-menu-radio-group": "menu",
+    "ui-menu-radio-item": "menu",
+    "ui-menu-item-indicator": "menu",
+    "ui-menu-group": "menu",
+    "ui-menu-group-label": "menu",
+    "ui-menu-separator": "menu",
+    "ui-menu-shortcut": "menu",
+    "ui-menu-item-icon": "menu",
+    "ui-menubar": "menubar",
+    "ui-meter": "meter",
+    "ui-meter-track": "meter",
+    "ui-meter-indicator": "meter",
+    "ui-meter-label": "meter",
+    "ui-meter-value": "meter",
+    "ui-navigation-menu": "navigation-menu",
+    "ui-navigation-menu-list": "navigation-menu",
+    "ui-navigation-menu-item": "navigation-menu",
+    "ui-navigation-menu-trigger": "navigation-menu",
+    "ui-navigation-menu-content": "navigation-menu",
+    "ui-navigation-menu-link": "navigation-menu",
+    "ui-navigation-menu-link-icon": "navigation-menu",
+    "ui-navigation-menu-viewport": "navigation-menu",
+    "ui-navigation-menu-indicator": "navigation-menu",
+    "ui-number-input": "number-input",
+    "ui-number-input-group": "number-input",
+    "ui-number-input-control": "number-input",
+    "ui-number-input-increment": "number-input",
+    "ui-number-input-decrement": "number-input",
+    "ui-number-input-scrub-area": "number-input",
+    "ui-number-input-scrub-area-cursor": "number-input",
+    "ui-otp-input": "otp-input",
+    "ui-otp-input-control": "otp-input",
+    "ui-otp-input-group": "otp-input",
+    "ui-otp-input-slot": "otp-input",
+    "ui-otp-input-separator": "otp-input",
+    "ui-overlay-host": "overlays",
+    "ui-pagination": "pagination",
+    "ui-pagination-list": "pagination",
+    "ui-pagination-item": "pagination",
+    "ui-pagination-link": "pagination",
+    "ui-pagination-previous": "pagination",
+    "ui-pagination-next": "pagination",
+    "ui-pagination-first": "pagination",
+    "ui-pagination-last": "pagination",
+    "ui-pagination-ellipsis": "pagination",
+    "ui-password-input": "password-input",
+    "ui-password-input-toggle": "password-input",
+    "ui-popover": "popover",
+    "ui-popover-trigger": "popover",
+    "ui-popover-close": "popover",
+    "ui-popover-shortcut": "popover",
+    "ui-popover-content": "popover",
+    "ui-popover-title": "popover",
+    "ui-popover-description": "popover",
+    "ui-popover-arrow": "popover",
+    "ui-preferences": "preferences",
+    "ui-progress": "progress",
+    "ui-progress-track": "progress",
+    "ui-progress-indicator": "progress",
+    "ui-progress-label": "progress",
+    "ui-progress-value": "progress",
+    "ui-radio-group": "radio",
+    "ui-radio": "radio",
+    "ui-radio-indicator": "radio",
+    "ui-rating": "rating",
+    "ui-rating-item": "rating",
+    "ui-rating-radio": "rating",
+    "ui-resizable": "resizable",
+    "ui-resizable-panel": "resizable",
+    "ui-resizable-handle": "resizable",
+    "ui-scroll-area": "scroll-area",
+    "ui-scroll-area-viewport": "scroll-area",
+    "ui-scroll-area-content": "scroll-area",
+    "ui-scroll-area-scrollbar": "scroll-area",
+    "ui-scroll-area-thumb": "scroll-area",
+    "ui-scroll-area-corner": "scroll-area",
+    "ui-scroll-area-scroll-to-end": "scroll-area",
+    "ui-segmented-control": "segmented-control",
+    "ui-segmented-control-item": "segmented-control",
+    "ui-segmented-control-indicator": "segmented-control",
+    "ui-select": "select",
+    "ui-select-label": "select",
+    "ui-select-trigger": "select",
+    "ui-select-value": "select",
+    "ui-select-clear": "select",
+    "ui-select-content": "select",
+    "ui-select-list": "select",
+    "ui-select-input": "select",
+    "ui-select-empty": "select",
+    "ui-select-status": "select",
+    "ui-select-item-text": "select",
+    "ui-select-select-all": "select",
+    "ui-select-item": "select",
+    "ui-select-item-indicator": "select",
+    "ui-select-item-icon": "select",
+    "ui-select-value-icon": "select",
+    "ui-select-group": "select",
+    "ui-select-group-label": "select",
+    "ui-select-separator": "select",
+    "ui-select-arrow": "select",
+    "ui-select-scroll-up-arrow": "select",
+    "ui-select-scroll-down-arrow": "select",
+    "ui-separator": "separator",
+    "ui-slider": "slider",
+    "ui-slider-control": "slider",
+    "ui-slider-track": "slider",
+    "ui-slider-indicator": "slider",
+    "ui-slider-thumb": "slider",
+    "ui-slider-thumb-input": "slider",
+    "ui-slider-value": "slider",
+    "ui-switch": "switch",
+    "ui-switch-thumb": "switch",
+    "ui-tabs": "tabs",
+    "ui-tabs-list": "tabs",
+    "ui-tabs-tab": "tabs",
+    "ui-tabs-tab-icon": "tabs",
+    "ui-tabs-indicator": "tabs",
+    "ui-tabs-panel": "tabs",
+    "ui-textarea": "textarea",
+    "ui-time-input": "time-input",
+    "ui-time-input-segment": "time-input",
+    "ui-timeline": "timeline",
+    "ui-timeline-item": "timeline",
+    "ui-timeline-marker": "timeline",
+    "ui-timeline-connector": "timeline",
+    "ui-timeline-time": "timeline",
+    "ui-timeline-title": "timeline",
+    "ui-timeline-description": "timeline",
+    "ui-toast-region": "toast",
+    "ui-toast": "toast",
+    "ui-toast-title": "toast",
+    "ui-toast-description": "toast",
+    "ui-toast-action": "toast",
+    "ui-toast-close": "toast",
+    "ui-toggle": "toggle",
+    "ui-toggle-icon": "toggle",
+    "ui-toggle-group": "toggle",
+    "ui-token-input": "token-input",
+    "ui-token-input-editor": "token-input",
+    "ui-token-input-token": "token-input",
+    "ui-token-input-token-remove": "token-input",
+    "ui-toolbar": "toolbar",
+    "ui-toolbar-button": "toolbar",
+    "ui-toolbar-input": "toolbar",
+    "ui-toolbar-link": "toolbar",
+    "ui-toolbar-group": "toolbar",
+    "ui-toolbar-separator": "toolbar",
+    "ui-tooltip": "tooltip",
+    "ui-tooltip-trigger": "tooltip",
+    "ui-tooltip-content": "tooltip",
+    "ui-tooltip-arrow": "tooltip",
+    "ui-tooltip-shortcut": "tooltip",
+    "ui-tree": "tree",
+    "ui-tree-item": "tree",
+    "ui-tree-item-label": "tree",
+    "ui-tree-item-indicator": "tree",
+    "ui-tree-item-checkbox": "tree",
+    "ui-tree-group": "tree",
+    "ui-trigger-menu": "trigger-menu",
+    "ui-trigger-menu-input": "trigger-menu",
+    "ui-trigger-menu-content": "trigger-menu",
+    "ui-trigger-menu-list": "trigger-menu",
+    "ui-trigger-menu-item": "trigger-menu",
+    "ui-trigger-menu-item-icon": "trigger-menu",
+    "ui-trigger-menu-group": "trigger-menu",
+    "ui-trigger-menu-group-label": "trigger-menu",
+    "ui-trigger-menu-separator": "trigger-menu",
+    "ui-trigger-menu-empty": "trigger-menu",
+    "ui-trigger-menu-status": "trigger-menu",
+    "ui-trigger-menu-hint": "trigger-menu",
+    "ui-waterfall": "waterfall",
+    "ui-waterfall-header-row": "waterfall",
+    "ui-waterfall-column-header": "waterfall",
+    "ui-waterfall-axis": "waterfall",
+    "ui-waterfall-tick": "waterfall",
+    "ui-waterfall-mark": "waterfall",
+    "ui-waterfall-row": "waterfall",
+    "ui-waterfall-row-header": "waterfall",
+    "ui-waterfall-indicator": "waterfall",
+    "ui-waterfall-cell": "waterfall",
+    "ui-waterfall-bar": "waterfall"
+  },
+  "keys": {
+    "ui-accordion.value": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-alert-dialog.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-autocomplete.value": {
+      "type": "string",
+      "kind": "typed"
+    },
+    "ui-autocomplete.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-calendar.value": {
+      "type": "CalendarValue",
+      "kind": "decoded"
+    },
+    "ui-calendar.month": {
+      "type": "ISOMonth",
+      "kind": "decoded"
+    },
+    "ui-carousel.page": {
+      "type": "number",
+      "kind": "typed"
+    },
+    "ui-carousel.playing": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-checkbox.checked": {
+      "type": "boolean | \"indeterminate\"",
+      "kind": "typed"
+    },
+    "ui-checkbox-group.value": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-collapsible.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-color-picker.value": {
+      "type": "string",
+      "kind": "typed"
+    },
+    "ui-combobox.query": {
+      "type": "string",
+      "kind": "kept"
+    },
+    "ui-combobox.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-combobox.value": {
+      "type": "unknown",
+      "kind": "decoded"
+    },
+    "ui-command.value": {
+      "type": "string | null",
+      "kind": "kept"
+    },
+    "ui-command.query": {
+      "type": "string",
+      "kind": "kept"
+    },
+    "ui-command.pages": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-date-input.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-date-picker.value": {
+      "type": "DatePickerValue",
+      "kind": "decoded"
+    },
+    "ui-date-picker.month": {
+      "type": "ISOMonth",
+      "kind": "decoded"
+    },
+    "ui-date-picker.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-dialog.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-drawer.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-drawer.snapPoint": {
+      "type": "SnapPoint",
+      "kind": "decoded"
+    },
+    "ui-file-input.value": {
+      "type": "File[]",
+      "kind": "decoded"
+    },
+    "ui-hover-card.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-image-cropper.crop": {
+      "type": "Required<ImageCrop>",
+      "kind": "decoded"
+    },
+    "ui-input.value": {
+      "type": "string",
+      "kind": "text"
+    },
+    "ui-listbox.value": {
+      "type": "unknown",
+      "kind": "decoded"
+    },
+    "ui-menu.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-menu-sub.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-menu-checkbox-item.checked": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-menu-radio-group.value": {
+      "type": "string",
+      "kind": "typed"
+    },
+    "ui-navigation-menu.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-number-input.value": {
+      "type": "number | null",
+      "kind": "typed"
+    },
+    "ui-otp-input.value": {
+      "type": "string",
+      "kind": "typed"
+    },
+    "ui-pagination.page": {
+      "type": "number",
+      "kind": "typed"
+    },
+    "ui-password-input.value": {
+      "type": "string",
+      "kind": "text"
+    },
+    "ui-password-input.visible": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-popover.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-radio-group.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-rating.value": {
+      "type": "number | null",
+      "kind": "typed"
+    },
+    "ui-resizable.layout": {
+      "type": "number[]",
+      "kind": "typed"
+    },
+    "ui-segmented-control.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-select.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-select.query": {
+      "type": "string",
+      "kind": "kept"
+    },
+    "ui-select.value": {
+      "type": "unknown",
+      "kind": "decoded"
+    },
+    "ui-slider.value": {
+      "type": "number | number[]",
+      "kind": "typed"
+    },
+    "ui-switch.checked": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-tabs.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-textarea.value": {
+      "type": "string",
+      "kind": "text"
+    },
+    "ui-time-input.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-toggle.pressed": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-toggle-group.value": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-token-input.value": {
+      "type": "TokenInputValue",
+      "kind": "decoded"
+    },
+    "ui-tooltip.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-tree.value": {
+      "type": "string | string[] | null",
+      "kind": "typed"
+    },
+    "ui-tree.expanded": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-tree.checked": {
+      "type": "string[]",
+      "kind": "typed"
+    },
+    "ui-trigger-menu.open": {
+      "type": "boolean",
+      "kind": "typed"
+    },
+    "ui-waterfall.value": {
+      "type": "string | null",
+      "kind": "typed"
+    },
+    "ui-waterfall.expanded": {
+      "type": "string[]",
+      "kind": "typed"
+    }
+  }
+}

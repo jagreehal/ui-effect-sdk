@@ -1,0 +1,9 @@
+/* Copied from vercel-labs/ui (Apache-2.0), examples/components/label/label.css; see LICENSE-THIRD-PARTY.md. */
+@scope ([data-example]) {
+  [data-slot="label"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 500;
+  }
+}

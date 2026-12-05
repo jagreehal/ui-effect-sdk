@@ -1,0 +1,44 @@
+// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
+import { App } from "#site/App"
+import { components, guides } from "#site/docs/content"
+import { AppRoute, componentHref, componentsHref, docHref } from "#site/routes"
+import { Effect, Option } from "effect"
+import type { HttpServerRequest } from "effect/http"
+import { HttpRouter, HttpServerResponse } from "effect/http"
+import { HtmlServer } from "effect/ui/html"
+import { document } from "virtual:effect/ui/document"
+
+// Every page, rendered per request in dev and prerendered in a build. The
+// budget covers Shiki's first start, which highlights the page's code.
+const pages = HttpRouter.add(
+  "GET",
+  "/*",
+  (request: HttpServerRequest.HttpServerRequest) => {
+    const url = new URL(request.originalUrl, "http://localhost")
+
+    const route = Option.getOrElse(
+      AppRoute.parse(url.pathname),
+      () => AppRoute.NotFound({ params: { "*": "" } })
+    )
+
+    return HtmlServer.renderToHtml(App, { route }, { budget: "20 seconds" })
+      .pipe(
+        Effect.map((page) =>
+          HttpServerResponse.text(document(page), {
+            status: route._tag === "NotFound" ? 404 : 200,
+            contentType: "text/html; charset=utf-8"
+          })
+        )
+      )
+  }
+)
+
+export default pages
+
+export const prerender = [
+  "/",
+  componentsHref,
+  ...guides.map((guide) => docHref(guide.slug)),
+  ...components.map((doc) => componentHref(doc.slug)),
+  "/404"
+]

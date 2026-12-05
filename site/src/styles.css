@@ -1,0 +1,221 @@
+/* Theme tokens adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md. */
+@import "goeist/sans.css";
+@import "goeist/mono.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./ui-sdk/tokens.css";
+@import "./ui-sdk/base.css";
+@import "./ui-sdk/components/accordion.css";
+@import "./ui-sdk/components/alert-dialog.css";
+@import "./ui-sdk/components/autocomplete.css";
+@import "./ui-sdk/components/avatar.css";
+@import "./ui-sdk/components/button.css";
+@import "./ui-sdk/components/calendar.css";
+@import "./ui-sdk/components/carousel.css";
+@import "./ui-sdk/components/checkbox.css";
+@import "./ui-sdk/components/collapsible.css";
+@import "./ui-sdk/components/color-picker.css";
+@import "./ui-sdk/components/combobox.css";
+@import "./ui-sdk/components/command.css";
+@import "./ui-sdk/components/date-input.css";
+@import "./ui-sdk/components/date-picker.css";
+@import "./ui-sdk/components/dialog.css";
+@import "./ui-sdk/components/drawer.css";
+@import "./ui-sdk/components/field.css";
+@import "./ui-sdk/components/file-input.css";
+@import "./ui-sdk/components/hover-card.css";
+@import "./ui-sdk/components/image-cropper.css";
+@import "./ui-sdk/components/input.css";
+@import "./ui-sdk/components/label.css";
+@import "./ui-sdk/components/listbox.css";
+@import "./ui-sdk/components/menu.css";
+@import "./ui-sdk/components/menubar.css";
+@import "./ui-sdk/components/meter.css";
+@import "./ui-sdk/components/navigation-menu.css";
+@import "./ui-sdk/components/number-input.css";
+@import "./ui-sdk/components/otp-input.css";
+@import "./ui-sdk/components/pagination.css";
+@import "./ui-sdk/components/password-input.css";
+@import "./ui-sdk/components/popover.css";
+@import "./ui-sdk/components/preferences.css";
+@import "./ui-sdk/components/progress.css";
+@import "./ui-sdk/components/radio.css";
+@import "./ui-sdk/components/rating.css";
+@import "./ui-sdk/components/resizable.css";
+@import "./ui-sdk/components/scroll-area.css";
+@import "./ui-sdk/components/segmented-control.css";
+@import "./ui-sdk/components/select.css";
+@import "./ui-sdk/components/separator.css";
+@import "./ui-sdk/components/slider.css";
+@import "./ui-sdk/components/switch.css";
+@import "./ui-sdk/components/tabs.css";
+@import "./ui-sdk/components/textarea.css";
+@import "./ui-sdk/components/timeline.css";
+@import "./ui-sdk/components/toast.css";
+@import "./ui-sdk/components/toggle.css";
+@import "./ui-sdk/components/token-input.css";
+@import "./ui-sdk/components/toolbar.css";
+@import "./ui-sdk/components/tooltip.css";
+@import "./ui-sdk/components/tree.css";
+@import "./ui-sdk/components/trigger-menu.css";
+@import "./ui-sdk/components/waterfall.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui's neutral theme. */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --site-accent: var(--accent);
+  --docs-foreground: oklch(0.269 0 0);
+  --header-height: 3.5rem;
+  --footer-height: 3.5rem;
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --footer-height: 6rem;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.556 0 0);
+  --site-accent: oklch(0.371 0 0);
+  --docs-foreground: oklch(0.87 0 0);
+}
+
+@theme inline {
+  --font-sans: "Goeist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Goeist Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-site-accent: var(--site-accent);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-pt-20;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Site fixes on top of ui-sdk's example CSS, for the /demo frames. */
+@scope ([data-example="navigation-menu/demo"]) {
+  :scope {
+    justify-content: flex-start;
+    min-height: 22rem;
+  }
+}
+
+@scope ([data-example="overlays/demo"]) {
+  [data-slot="alert-dialog-content"] > div:last-child:not([data-slot]) {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+}
+
+/* The home page's showcase cards: stacks and controls take the card's width,
+   not the 20rem or 24rem ui-sdk's examples give them on their own. */
+@scope ([data-example^="showcase/"]) {
+  :scope [data-slot="stack"]:not([data-slot="row"] > *),
+  [data-slot="field"],
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="meter"],
+  [data-slot="command"],
+  [data-slot="segmented-control"],
+  [data-slot="slider"],
+  [data-slot="number-input-group"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  [data-slot="segmented-control-item"] {
+    flex: 1;
+  }
+
+  [data-slot="calendar"] {
+    align-self: center;
+  }
+
+  /* The team's role pickers leave room for each person's name. */
+  :scope[data-example="showcase/showcase-team"] [data-slot="select-trigger"] {
+    flex-shrink: 0;
+    width: 7.5rem;
+    min-width: 0;
+  }
+}

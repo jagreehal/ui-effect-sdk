@@ -1,0 +1,8 @@
+/* Copied from vercel-labs/ui (Apache-2.0), examples/components/button/button.css; see LICENSE-THIRD-PARTY.md. */
+@scope ([data-example]) {
+  /* Content marked with data-show="pending" or "idle" shows only in that state. */
+  [data-slot="button"]:not([data-pending]) [data-show="pending"],
+  [data-slot="button"][data-pending] [data-show="idle"] {
+    display: none;
+  }
+}

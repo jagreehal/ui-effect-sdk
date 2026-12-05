@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/src/styles.css" rel="stylesheet" />
+    <!-- The mode is applied before the first paint, so the page never flashes the other one. -->
+    <script>
+      try {
+        const mode = localStorage.getItem("theme")
+        if (mode === "dark" || (mode === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark")
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0a0a")
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
