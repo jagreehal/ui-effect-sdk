@@ -123,8 +123,16 @@ The same pages live in [`docs/`](docs/) for reading on GitHub.
 
 ## Build with your coding agent
 
-Point your agent at [`AGENTS.md`](AGENTS.md) and the skill at
-`node_modules/ui-effect-sdk/skills/ui-effect-sdk/SKILL.md`, or copy that
+The package ships an agent skill, and so does `@ui-sdk/core`. pnpm 12 asks
+before it turns on a dependency's skills; approve both and pnpm links them
+into your project's `.claude/skills/`:
+
+```sh
+pnpm approve ui-effect-sdk @ui-sdk/core
+```
+
+With another package manager, point your agent at [`AGENTS.md`](AGENTS.md)
+and `node_modules/ui-effect-sdk/skills/ui-effect-sdk/SKILL.md`, or copy that
 folder into `.claude/skills/` or `.agents/skills/`. The skill covers binding
 elements, building a widget ui-sdk doesn't ship, agents, styling, server
 rendering and tests. The site's "Copy prompt for your agent" button gives you

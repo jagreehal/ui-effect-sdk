@@ -13,7 +13,9 @@ pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-e
 
 `@ui-sdk/web` and `@ui-sdk/core` go together at the same exact version.
 `@ui-sdk/core` holds ui-sdk's skill, which this skill points to; pnpm doesn't
-link it into `node_modules` unless the app installs it.
+link it into `node_modules` unless the app installs it. With pnpm 12,
+`pnpm approve ui-effect-sdk @ui-sdk/core` links both skills into
+`.claude/skills/`.
 
 Then the tools, at the versions ui-effect-sdk is tested with:
 
