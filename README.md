@@ -136,4 +136,8 @@ a starting prompt.
 generation and upgrades. Skills for working on this repo are in
 [`.agents/skills/`](.agents/skills/README.md).
 
+## License
+
+[Apache-2.0](LICENSE).
+
 An independent project, not affiliated with Effect or Vercel.
