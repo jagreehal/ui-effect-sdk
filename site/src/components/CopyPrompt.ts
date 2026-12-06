@@ -14,7 +14,7 @@ export const agentPrompt = (origin: string): string =>
     `Read ${origin}${
       fileHref("llms-full.txt")
     } first: the guides and all 56 component references.`,
-    "Install (ui-effect-sdk isn't on npm yet, so from a checkout next to the app): pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk",
+    "Install: pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk",
     "Register each element once at the entry point: import \"@ui-sdk/web/<entry>\". With server rendering, import them after HtmlHydrate.hydrate starts.",
     "Bind keys with the combinators and keep the state in the Model: Switch(h).pipe(Switch.checked(model.on, (on, { source }) => Msg.Toggled({ on, source }))).children(SwitchThumb(h)).",
     "update decides each change. Return the Model unchanged to refuse one. A change from ui-sdk's agent bridge arrives with source \"agent\".",

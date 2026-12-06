@@ -7,16 +7,11 @@ description: "Install the packages, register the elements, bind your first compo
 
 ## Install
 
-ui-effect-sdk isn't on npm yet. Install it from a checkout of this repository
-next to your app (change `../ui-effect-sdk` to its path), with its peer
-dependencies:
+Install it from npm with its peer dependencies:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk
+pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
-
-Its exports point at the TypeScript source, so use a bundler that compiles
-TypeScript, like Vite.
 
 `@ui-sdk/web` pins an exact beta. Use the version in this repo's
 `package.json`: the bindings are generated from that version's manifest.

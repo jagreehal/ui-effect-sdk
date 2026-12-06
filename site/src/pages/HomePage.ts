@@ -126,7 +126,7 @@ export const HomePage = Html.component({
             CommandLine(h, {
               props: {
                 args:
-                  "effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk",
+                  "effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk",
                 mode: "install"
               }
             })

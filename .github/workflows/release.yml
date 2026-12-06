@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write # npm trusted publishing and provenance
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -28,10 +29,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Opens the "Version Packages" pull request; once it's merged, tags the
-      # release and creates the GitHub release.
+      # Opens the "Version Packages" pull request; once it's merged, builds,
+      # publishes to npm, tags the release and creates the GitHub release.
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish-script: pnpm changeset publish
+          publish-script: pnpm release
           commit-message: "chore: version packages"
           pr-title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true

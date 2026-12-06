@@ -17,11 +17,10 @@ repo itself? `.agents/skills/README.md` lists its contributor skills.
 
 ## Setup
 
-ui-effect-sdk isn't on npm yet. Install it from a checkout next to your
-app (change `../ui-effect-sdk` to its path):
+Install it from npm with ui-sdk and Effect:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk
+pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 Import each entry once at your app's entry point, `import "@ui-sdk/web/select"`,

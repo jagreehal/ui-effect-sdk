@@ -5,11 +5,10 @@ this skill and checked with typecheck, Vitest and Playwright.
 
 ## Install
 
-ui-effect-sdk isn't on npm yet. Install it from a checkout next to the app
-(change `../ui-effect-sdk` to its path), with ui-sdk and Effect:
+Install it from npm with ui-sdk and Effect:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk
+pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 `@ui-sdk/web` and `@ui-sdk/core` go together at the same exact version.
@@ -28,8 +27,8 @@ fails with `EBADDEVENGINES` in a project whose `devEngines` asks for pnpm.
 
 ## TypeScript
 
-ui-effect-sdk's exports are TypeScript source, so the app's `tsconfig.json`
-needs a bundler resolution, and the bindings expect `strict` and
+ui-effect-sdk's subpath exports need a bundler resolution in the app's
+`tsconfig.json`, and the bindings expect `strict` and
 `exactOptionalPropertyTypes`:
 
 ```json
