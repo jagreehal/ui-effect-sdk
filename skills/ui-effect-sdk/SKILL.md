@@ -28,10 +28,10 @@ Don't read `dist/` or any compiled JavaScript. The docs, the `.d.ts` types and
 the TypeScript source in `node_modules/ui-effect-sdk/src/` are the API.
 
 If the package is missing, set the project up first:
-[references/setup.md](references/setup.md). ui-effect-sdk isn't on npm yet:
+[references/setup.md](references/setup.md). Install it with:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk
+pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 ## Pick your path

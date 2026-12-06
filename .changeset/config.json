@@ -1,17 +1,13 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
-  "access": "restricted",
+  "access": "public",
   "ignore": [
     "ui-effect-sdk-site"
   ],
   "fixed": [],
   "linked": [],
   "updateInternalDependencies": "patch",
-  "privatePackages": {
-    "version": true,
-    "tag": true
-  },
   "commit": false,
   "changelog": "@changesets/cli/changelog"
 }

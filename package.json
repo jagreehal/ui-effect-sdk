@@ -1,7 +1,6 @@
 {
   "name": "ui-effect-sdk",
   "version": "0.1.0",
-  "private": true,
   "description": "ui-sdk's accessible components in Effect UI, with the Effect Model as the only source of truth. Generated from @ui-sdk/web's custom-elements.json.",
   "keywords": [
     "effect",
@@ -10,6 +9,10 @@
     "web-components",
     "agents"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagreehal/ui-effect-sdk.git"
+  },
   "sideEffects": false,
   "type": "module",
   "exports": {
@@ -42,7 +45,8 @@
     "site:dev": "pnpm --filter ui-effect-sdk-site dev",
     "site:build": "pnpm --filter ui-effect-sdk-site build",
     "site:e2e": "pnpm --filter ui-effect-sdk-site e2e",
-    "site:check": "pnpm --filter ui-effect-sdk-site check"
+    "site:check": "pnpm --filter ui-effect-sdk-site check",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
