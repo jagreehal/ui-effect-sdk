@@ -64,18 +64,19 @@ pnpm site:check && pnpm site:build && pnpm site:e2e
 ```
 
 A bug in ui-sdk or Effect UI: assert today's behaviour exactly, add it to
-"Known limitations" in `README.md`, and offer the user an upstream issue
+"Browser notes" in `DEVELOPMENT.md`, and offer the user an upstream issue
 (`skills/ui-effect-sdk/references/report-a-bug.md`). Never file one without
 their yes.
 
 ## 5. Update the words
 
-- **Counts**: "56 entries" and the key count in `README.md`,
-  `docs/README.md` and `site/src/pages/HomePage.ts`.
+- **Counts**: "56 entries" in `README.md`, the key count in
+  `DEVELOPMENT.md`, and both in `docs/README.md` and
+  `site/src/pages/HomePage.ts`.
 - **Versions**: the install line, in every file `test/install.test.ts` lists,
   and the test itself.
-- **README "Known limitations" and "Verified"**: add new upstream bugs, remove
-  fixed ones.
+- **DEVELOPMENT.md "Browser notes" and "Test suites"**: add new upstream
+  behaviour, remove what ui-sdk has changed.
 - **Docs**: `docs/*.md` pages that describe changed behaviour. The component
   pages regenerate.
 - **Site demos**: each new entry gets `site/src/demos/<entry>-demo.ts`; follow
