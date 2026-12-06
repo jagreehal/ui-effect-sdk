@@ -8,11 +8,13 @@
     "#site/*": "./src/*.ts"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/build-registry.ts && vite",
+    "build": "node scripts/build-registry.ts && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "check": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "registry": "node scripts/build-registry.ts",
+    "registry:check": "node scripts/check-registry.ts"
   },
   "dependencies": {
     "@ui-sdk/web": "0.1.0-beta.24",

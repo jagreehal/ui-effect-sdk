@@ -96,13 +96,16 @@ export class HighlightCode
 }
 
 const sources = new Map(
-  Object.entries(import.meta.glob<string>("/src/demos/*.ts", {
-    query: "?raw",
-    import: "default"
-  }))
+  Object.entries(import.meta.glob<string>(
+    ["/src/demos/*.ts", "/registry/new-york/examples/*.ts"],
+    { query: "?raw", import: "default" }
+  ))
 )
 
-/** A demo's source, by its file name under `src/demos/`, highlighted. */
+/**
+ * A demo's source, highlighted: a file name under `src/demos/`, or
+ * `registry/<name>.ts` for a registry example.
+ */
 export class DemoSource extends Query.Service<DemoSource>()("site/DemoSource", {
   args: { file: Schema.String },
   success: HighlightedCode,
@@ -111,7 +114,11 @@ export class DemoSource extends Query.Service<DemoSource>()("site/DemoSource", {
 }) {
   static readonly layer = this.toLayer(({ file }) =>
     Effect.promise(async () => {
-      const load = sources.get(`/src/demos/${file}`)
+      const load = sources.get(
+        file.startsWith("registry/")
+          ? `/registry/new-york/examples/${file.slice("registry/".length)}`
+          : `/src/demos/${file}`
+      )
 
       return load === undefined
         ? highlight(`// ${file} not found`, "ts")

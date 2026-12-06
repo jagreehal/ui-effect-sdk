@@ -20,6 +20,28 @@ const modules = import.meta.glob<DemoModule>(
   { eager: true }
 )
 
+/** The registry's examples (`registry/new-york/examples/<entry>-demo.ts`), each exporting `PascalCase(file name)`. */
+const examples = import.meta.glob<Partial<Record<string, DemoView>>>(
+  "/registry/new-york/examples/*-demo.ts",
+  { eager: true }
+)
+
+const pascalCase = (name: string) =>
+  name
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("")
+
+/** The shadcn-styled examples, by entry (`tree`). */
+export const styledDemos: ReadonlyMap<string, DemoView> = new Map(
+  Object.entries(examples).flatMap(([path, module]) => {
+    const name = path.slice(path.lastIndexOf("/") + 1, -".ts".length)
+    const view = module[pascalCase(name)]
+
+    return view === undefined ? [] : [[name.replace(/-demo$/, ""), view]]
+  })
+)
+
 /** Every demo, by entry (`switch`) or showcase name (`showcase-settings`). */
 export const demos: ReadonlyMap<string, DemoModule> = new Map(
   Object.entries(modules).map((

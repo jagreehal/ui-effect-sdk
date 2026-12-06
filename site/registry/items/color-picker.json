@@ -1,0 +1,12 @@
+{
+  "name": "color-picker",
+  "title": "Color Picker",
+  "description": "Choose a color with an area, channel sliders, a text input and presets.",
+  "file": "ui/color-picker.ts",
+  "examples": [
+    {
+      "name": "color-picker-demo",
+      "title": "Demo"
+    }
+  ]
+}

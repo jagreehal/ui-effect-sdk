@@ -56,5 +56,5 @@ test("Select: choosing Editor reaches the Model", async ({ page }) => {
 test("every component page with a demo hydrates it without errors", async ({ page }) => {
   await open(page, "/docs/components/tree")
 
-  await expect(page.locator("[data-demo=tree]")).toBeVisible()
+  await expect(page.locator("[data-demo=tree]").first()).toBeVisible()
 })

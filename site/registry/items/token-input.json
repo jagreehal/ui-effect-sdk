@@ -1,0 +1,12 @@
+{
+  "name": "token-input",
+  "title": "Token Input",
+  "description": "A text field that holds tokens, like mentions, inline with the text.",
+  "file": "ui/token-input.ts",
+  "examples": [
+    {
+      "name": "token-input-demo",
+      "title": "Demo"
+    }
+  ]
+}

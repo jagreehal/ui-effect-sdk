@@ -5,7 +5,8 @@
     "e2e/**/*.ts",
     "vite.config.ts",
     "playwright.config.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "registry/**/*.ts"
   ],
   "compilerOptions": {
     "target": "ES2023",
@@ -33,6 +34,11 @@
       "node",
       "effect/ui/html/HtmlServerViteDocument",
       "effect/ui/html/MarkdownContent"
-    ]
+    ],
+    "paths": {
+      "@/registry/*": [
+        "./registry/*"
+      ]
+    }
   }
 }

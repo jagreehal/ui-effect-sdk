@@ -1,6 +1,6 @@
 // Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CodeBlock } from "#site/components/Code"
-import { demos } from "#site/demos/registry"
+import { demos, styledDemos } from "#site/demos/registry"
 import { cn } from "#site/lib/utils"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
@@ -19,16 +19,24 @@ const tab = (selected: boolean) =>
       : "text-muted-foreground hover:text-foreground"
   )
 
+/** The demo and its source file: the site's own, or the registry's styled example. */
+const pick = (name: string, styled: boolean) =>
+  styled
+    ? { demo: styledDemos.get(name), file: `registry/${name}-demo.ts` }
+    : { demo: demos.get(name)?.Demo, file: `${name}-demo.ts` }
+
 /**
  * A demo from `src/demos/<name>-demo.ts`, live, with a tab for its code.
  * The frame is marked `data-demo`, so `main.ts` registers its elements
  * once hydration has started, and `data-example`, so ui-sdk's example CSS
- * styles it.
+ * styles it. With `styled`, it shows the registry's example instead, which
+ * styles itself with Tailwind, so the frame leaves `data-example` off.
  */
 export const ComponentPreview = Html.component({
   name: "ComponentPreview",
   props: Schema.Struct({
     name: Schema.String,
+    styled: Schema.optionalKey(Schema.Boolean),
     class: Schema.optionalKey(Schema.String)
   }),
   model: Schema.Struct({ tab: Schema.Literals(["preview", "code"]) }),
@@ -40,7 +48,9 @@ export const ComponentPreview = Html.component({
     ClickedCodeTab: ($) => $.evolve({ tab: "code" })
   },
   view: (h, model) => {
-    const demo = demos.get(h.props.name)
+    const styled = h.props.styled === true
+
+    const { demo, file } = pick(h.props.name, styled)
 
     return h.div.class("group relative my-4 flex flex-col gap-2").attrs({
       "data-demo": h.props.name,
@@ -77,24 +87,27 @@ export const ComponentPreview = Html.component({
             h.props.class
           )
         )
-        .attrs({ role: "tabpanel", "aria-label": "Preview" })
+        .attrs({
+          role: "tabpanel",
+          "aria-label": styled ? "Styled preview" : "Preview"
+        })
         .children(
           h.div
             .class("flex w-full flex-col items-center justify-center")
-            .attr("data-example", `${h.props.name}/demo`)
+            .attrs(styled ? {} : { "data-example": `${h.props.name}/demo` })
             .children(
               demo === undefined
                 ? h.p.class("text-muted-foreground text-sm").children(
                   `No demo named ${h.props.name}.`
                 )
-                : demo.Demo(h, {})
+                : demo(h, {})
             )
         ),
       h.div.class(cn(model.tab !== "code" && "hidden")).attr("role", "tabpanel")
         .children(
           CodeBlock(h, {
             props: {
-              file: `${h.props.name}-demo.ts`,
+              file,
               title: `${h.props.name}-demo.ts`,
               class: "max-h-[450px]"
             }

@@ -105,6 +105,12 @@ jobs:
         if: needs.changes.outputs.site == 'true'
         run: pnpm site:e2e
 
+      # A fresh Vite app: shadcn-effect's init, then shadcn add from this
+      # registry, then type-check, build and run each example.
+      - name: Registry installs into a fresh app
+        if: needs.changes.outputs.site == 'true'
+        run: pnpm site:registry
+
       - name: Upload the Playwright reports
         if: failure()
         uses: actions/upload-artifact@v5

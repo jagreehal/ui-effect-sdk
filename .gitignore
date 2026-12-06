@@ -17,5 +17,7 @@ blob-report
 example/ssr.html
 # The docs site's build and test output
 site/dist
+# Built by site/scripts/build-registry.ts
+site/public/r
 site/test-results
 site/playwright-report

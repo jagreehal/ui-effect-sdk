@@ -70,3 +70,6 @@ The classes need Tailwind v4 and shadcn/ui's theme variables (`--primary`,
 `https://ui.shadcn.com/r/styles/base-nova/<name>.json`. Where shadcn's component is one part and ui-sdk's is several, or
 the other way round, the classes move to the matching part: the element its component page names
 under Styling hooks, which for a wrapper part is its native child.
+
+For Tree, Token Input and Color Picker, the [Registry](registry.md) has these
+classes written out: add a component with the shadcn CLI and you own the file.

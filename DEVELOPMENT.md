@@ -14,6 +14,7 @@ pnpm quality       # all of the above
 pnpm build         # dist/ with .d.ts
 pnpm dev           # the examples on http://localhost:5173
 pnpm site:dev      # the docs site
+pnpm site:registry # install the shadcn registry into a fresh app and run it
 ```
 
 Run `pnpm changeset` to describe a change for the next release.
@@ -25,6 +26,18 @@ events from the schema, listed in `custom-elements.json`.
 `Html.customElement` is Effect UI's documented way to use another library's
 components. `pnpm generate` reads that manifest and writes one binding module
 per entry.
+
+## The shadcn registry
+
+`site/registry/` holds styled components in shadcn/ui's look:
+`new-york/ui/<entry>.ts`, an example per component in `new-york/examples/`,
+and an entry per component in `items/`. `site/scripts/build-registry.ts`
+writes `site/public/r/` before every site build, with the package versions
+from `package.json` and `site/package.json`. `lib/` imports point at
+shadcn-effect's registry items, so both registries share one `cn` and icon
+set. Each component page shows its styled example under "Styled with
+shadcn/ui". `pnpm site:registry` installs every example into a fresh app the
+way the Registry guide says, then type-checks, builds and runs it.
 
 ## Upgrading
 

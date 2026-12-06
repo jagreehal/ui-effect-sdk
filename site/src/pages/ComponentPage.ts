@@ -1,4 +1,5 @@
 // Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
+import { CommandLine } from "#site/components/CommandLine"
 import { ComponentPreview } from "#site/components/ComponentPreview"
 import {
   DocMarkdown,
@@ -6,12 +7,13 @@ import {
   tableOfContents
 } from "#site/components/DocMarkdown"
 import { DocsLayout } from "#site/components/DocsLayout"
-import { demos } from "#site/demos/registry"
+import { demos, styledDemos } from "#site/demos/registry"
 import { componentByName } from "#site/docs/content"
-import { AppRoute } from "#site/routes"
+import { AppRoute, docHref } from "#site/routes"
 import { Schema } from "effect"
 import { Head } from "effect/ui"
 import { Html, Markdown } from "effect/ui/html"
+import { registryUrl } from "../../registry/meta.ts"
 
 type Block = Markdown.Document["blocks"][number]
 
@@ -51,18 +53,46 @@ export const ComponentPage = Html.component({
     }
 
     const hasDemo = demos.has(doc.slug)
+    const styled = styledDemos.has(doc.slug)
 
     return DocsLayout(h, {
       route: h.props.route,
       title: doc.title,
       description: doc.description,
       toc: [
+        ...(styled
+          ? [{ level: 2, text: "Styled with shadcn/ui", id: "styled" }]
+          : []),
         { level: 2, text: "Usage", id: "usage" },
         ...tableOfContents(document)
       ],
       children: [
         hasDemo &&
         ComponentPreview(h, { key: doc.slug, props: { name: doc.slug } }),
+        styled && h.section.children(
+          h.h2.class(h2Class).attr("id", "styled").children(
+            "Styled with shadcn/ui"
+          ),
+          h.p.class("leading-7").children(
+            "The same component in shadcn/ui's look, from this site's shadcn registry. It lands in your project as a file you own, next to shadcn-effect's components. See ",
+            h.a.class("font-medium underline underline-offset-4").attr(
+              "href",
+              docHref("registry")
+            ).children("Registry"),
+            "."
+          ),
+          CommandLine(h, {
+            key: `${doc.slug}-add`,
+            props: {
+              args: `shadcn@latest add ${registryUrl(`${doc.slug}-demo`)}`,
+              mode: "dlx"
+            }
+          }),
+          ComponentPreview(h, {
+            key: `${doc.slug}-styled`,
+            props: { name: doc.slug, styled: true }
+          })
+        ),
         h.h2.class(h2Class).attr("id", "usage").children("Usage"),
         DocMarkdown(h, document, { component: true })
       ]
