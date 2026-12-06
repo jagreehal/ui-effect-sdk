@@ -29,7 +29,9 @@ An independent project. Not affiliated with Effect or Vercel.
 
 For your coding agent, the package ships a skill at
 `node_modules/ui-effect-sdk/skills/ui-effect-sdk/SKILL.md`. It routes to these
-pages and adds the rules and tests an app needs.
+pages and adds the rules and tests an app needs. With pnpm 12,
+`pnpm approve ui-effect-sdk @ui-sdk/core` links it and ui-sdk's skill into
+`.claude/skills/`.
 
 ## See it running
 
