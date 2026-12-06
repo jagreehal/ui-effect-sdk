@@ -1,5 +1,11 @@
 # ui-effect-sdk
 
+## 0.1.1
+
+### Patch Changes
+
+- 4fa72c8: The docs and skill show how to turn on the agent skills with `pnpm approve ui-effect-sdk @ui-sdk/core`.
+
 ## 0.1.0
 
 ### Minor Changes
