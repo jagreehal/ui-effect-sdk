@@ -1,6 +1,6 @@
 {
   "name": "ui-effect-sdk",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "ui-sdk's accessible components in Effect UI, with the Effect Model as the only source of truth. Generated from @ui-sdk/web's custom-elements.json.",
   "keywords": [
