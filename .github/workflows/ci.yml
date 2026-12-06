@@ -16,33 +16,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Which parts a pull request touches, so the browser suites run only when
+  # they can change. Pushes to main run everything.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      example: ${{ github.event_name == 'push' || steps.filter.outputs.example == 'true' }}
+      site: ${{ github.event_name == 'push' || steps.filter.outputs.site == 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - src/**
+              - scripts/**
+              - package.json
+              - pnpm-lock.yaml
+              - pnpm-workspace.yaml
+              - tsconfig*.json
+              - .github/actions/**
+              - .github/workflows/ci.yml
+            example:
+              - *shared
+              - example/**
+              - playwright.config.ts
+            site:
+              - *shared
+              - site/**
+              - docs/**
+
   check:
+    needs: changes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-
-      # Uses the pnpm version in package.json's packageManager.
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache pnpm dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       # The bindings and component docs are generated from ui-sdk's manifest.
       # A diff here means a ui-sdk bump or a generator change wasn't regenerated.
@@ -64,47 +79,30 @@ jobs:
         run: pnpm build
 
       - name: Docs site type check
+        if: needs.changes.outputs.site == 'true'
         run: pnpm site:check
 
-      - name: Docs site build
-        run: pnpm site:build
-
   e2e:
+    needs: changes
+    if: needs.changes.outputs.example == 'true' || needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: ./.github/actions/setup
+
+      - uses: ./.github/actions/playwright
         with:
-          node-version: 24
-
-      # Uses the pnpm version in package.json's packageManager.
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache pnpm dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright's Chromium
-        run: pnpm exec playwright install --with-deps chromium
+          browsers: chromium
 
       # The example suites, the contract suite and the combinations.
       - name: Browser tests (Chromium)
+        if: needs.changes.outputs.example == 'true'
         run: pnpm test:e2e
 
+      # Builds the site, then drives it.
       - name: Docs site browser tests
+        if: needs.changes.outputs.site == 'true'
         run: pnpm site:e2e
 
       - name: Upload the Playwright reports
@@ -120,35 +118,17 @@ jobs:
   # The suites where browsers differ: the contract suite, text editing, the
   # Token Input and the combinations, in Firefox and WebKit.
   browsers:
+    needs: changes
+    if: needs.changes.outputs.example == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: ./.github/actions/setup
+
+      - uses: ./.github/actions/playwright
         with:
-          node-version: 24
-
-      # Uses the pnpm version in package.json's packageManager.
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-
-      - name: Cache pnpm dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright's Firefox and WebKit
-        run: pnpm exec playwright install --with-deps firefox webkit
+          browsers: firefox webkit
 
       - name: Browser tests (Firefox, WebKit)
         run: pnpm test:browsers
