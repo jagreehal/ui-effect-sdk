@@ -4,6 +4,9 @@
  * `shadcn add` for every example from a local copy of this registry. The app
  * must type-check, build, and run each example in Chromium with no errors.
  *
+ * The app gets this repo's ui-effect-sdk, packed, in place of npm's, so the
+ * check also passes on a release PR whose version isn't published yet.
+ *
  * Needs the network: it installs from npm and shadcn-effect's registry.
  */
 import { chromium } from "@playwright/test"
@@ -14,6 +17,7 @@ import { tmpdir } from "node:os"
 import * as path from "node:path"
 
 const site = path.join(import.meta.dirname, "..")
+const root = path.join(site, "..")
 const port = 4199
 const local = `http://localhost:${port}`
 
@@ -124,6 +128,18 @@ try {
   for (const [name, content] of Object.entries(files)) {
     await writeFile(path.join(app, name), content)
   }
+
+  await run(root, ["pnpm", "build"])
+  await run(root, [
+    "pnpm",
+    "pack",
+    "--out",
+    path.join(app, "ui-effect-sdk.tgz")
+  ])
+  await writeFile(
+    path.join(app, "pnpm-workspace.yaml"),
+    "overrides:\n  ui-effect-sdk: file:./ui-effect-sdk.tgz\n"
+  )
 
   await run(app, ["pnpm", "add", "effect@^4.2.0"])
   await run(app, [
