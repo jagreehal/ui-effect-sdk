@@ -58,7 +58,7 @@
     "effect-analyzer": "^4.4.3",
     "happy-dom": "^21.0.4",
     "oxlint": "^1.96.0",
-    "tsrs": "7.1.0-rc.1",
+    "tsrs": "7.1.0-beta.tsrs9",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.1"

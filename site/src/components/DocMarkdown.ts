@@ -1,7 +1,7 @@
 // Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CodeBlock } from "#site/components/Code"
 import { CodeLanguage } from "#site/queries/HighlightCode"
-import { componentHref, docHref } from "#site/routes"
+import { componentHref, componentsHref, docHref } from "#site/routes"
 import { Option, Schema } from "effect"
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
@@ -59,7 +59,7 @@ const isLanguage = Schema.is(CodeLanguage)
  */
 const pageHref = (folder: string | undefined, name: string): string => {
   if (folder === "components") {
-    return name === "README" ? "/docs/components" : componentHref(name)
+    return name === "README" ? componentsHref : componentHref(name)
   }
 
   return docHref(name === "README" ? "introduction" : name)

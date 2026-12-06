@@ -1,3 +1,4 @@
+import { fileHref } from "#site/routes"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -6,7 +7,7 @@ import { Avatar, AvatarFallback } from "ui-effect-sdk/avatar"
 export const entries = ["avatar"]
 
 const people = [
-  { name: "Maya Chen", initials: "MC", src: "/avatar.svg" },
+  { name: "Maya Chen", initials: "MC", src: fileHref("avatar.svg") },
   { name: "Omar Haddad", initials: "OH", src: undefined },
   { name: "Leo Brandt", initials: "LB", src: undefined }
 ]

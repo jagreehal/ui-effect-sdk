@@ -38,21 +38,21 @@ const read = (file: string, path: string): Page => {
   }
 }
 
-const pages = (): ReadonlyArray<Page> => [
+const pages = (base: string): ReadonlyArray<Page> => [
   ...guideOrder.map((name) =>
     read(
       join(docs, `${name}.md`),
-      name === "README" ? "/docs/introduction" : `/docs/${name}`
+      name === "README" ? `${base}docs/introduction` : `${base}docs/${name}`
     )
   ),
-  read(join(docs, "components", "README.md"), "/docs/components"),
+  read(join(docs, "components", "README.md"), `${base}docs/components`),
   ...readdirSync(join(docs, "components"))
     .filter((file) => file.endsWith(".md") && file !== "README.md")
     .toSorted()
     .map((file) =>
       read(
         join(docs, "components", file),
-        `/docs/components/${file.slice(0, -3)}`
+        `${base}docs/components/${file.slice(0, -3)}`
       )
     )
 ]
@@ -64,21 +64,22 @@ const intro = [
   ""
 ]
 
-export const llmsTxt = (): string =>
+/** `base` is the site's base path, like Vite's `base`, ending in a slash. */
+export const llmsTxt = (base: string): string =>
   [
     ...intro,
-    "Every page below is also in /llms-full.txt, as one file.",
+    `Every page below is also in ${base}llms-full.txt, as one file.`,
     "",
     "## Docs",
     "",
-    ...pages().map((page) =>
+    ...pages(base).map((page) =>
       `- [${page.title}](${page.path}): ${page.description}`
     ),
     ""
   ].join("\n")
 
-export const llmsFullTxt = (): string =>
+export const llmsFullTxt = (base: string): string =>
   [
     ...intro,
-    ...pages().map((page) => `<!-- ${page.path} -->\n\n${page.body}\n`)
+    ...pages(base).map((page) => `<!-- ${page.path} -->\n\n${page.body}\n`)
   ].join("\n")

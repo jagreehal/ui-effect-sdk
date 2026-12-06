@@ -104,6 +104,12 @@ const act = (page: Page, step: Step) =>
   )
 
 test("Workspace stays in sync with its Model", async ({ page }) => {
+  // The scrub area asks for pointer lock. Headless Chromium on Linux grants
+  // it and drops it at once, ending the drag, so the scrub runs unlocked here
+  // as it does on macOS.
+  await page.addInitScript(() => {
+    Element.prototype.requestPointerLock = () => Promise.resolve()
+  })
   await page.goto("/workspace.html")
   await expect(page.locator("ui-number-input-control input").first())
     .toBeAttached()

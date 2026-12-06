@@ -35,10 +35,14 @@ const pages = HttpRouter.add(
 
 export default pages
 
+// Prerender paths are app-relative, so the base comes off the printed hrefs.
+const appPath = (href: string) =>
+  href.slice(import.meta.env.BASE_URL.length - 1)
+
 export const prerender = [
   "/",
-  componentsHref,
-  ...guides.map((guide) => docHref(guide.slug)),
-  ...components.map((doc) => componentHref(doc.slug)),
+  appPath(componentsHref),
+  ...guides.map((guide) => appPath(docHref(guide.slug))),
+  ...components.map((doc) => appPath(componentHref(doc.slug))),
   "/404"
 ]
