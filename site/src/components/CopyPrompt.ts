@@ -2,6 +2,7 @@
 import { buttonClass } from "#site/lib/button"
 import { Icon } from "#site/lib/icon"
 import { CheckIcon, SparklesIcon } from "#site/lib/icons"
+import { fileHref } from "#site/routes"
 import { Effect, Schema } from "effect"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -10,7 +11,9 @@ import { Html } from "effect/ui/html"
 export const agentPrompt = (origin: string): string =>
   [
     "Build this app's UI on ui-effect-sdk, the glue between Effect UI and ui-sdk.",
-    `Read ${origin}/llms-full.txt first: the guides and all 56 component references.`,
+    `Read ${origin}${
+      fileHref("llms-full.txt")
+    } first: the guides and all 56 component references.`,
     "Install (ui-effect-sdk isn't on npm yet, so from a checkout next to the app): pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk@file:../ui-effect-sdk",
     "Register each element once at the entry point: import \"@ui-sdk/web/<entry>\". With server rendering, import them after HtmlHydrate.hydrate starts.",
     "Bind keys with the combinators and keep the state in the Model: Switch(h).pipe(Switch.checked(model.on, (on, { source }) => Msg.Toggled({ on, source }))).children(SwitchThumb(h)).",

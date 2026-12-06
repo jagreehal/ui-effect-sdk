@@ -8,7 +8,13 @@ import {
   SearchIcon
 } from "#site/lib/icons"
 import { cn } from "#site/lib/utils"
-import { componentHref, componentsHref, docHref } from "#site/routes"
+import {
+  componentHref,
+  componentsHref,
+  docHref,
+  fileHref,
+  homeHref
+} from "#site/routes"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { Command, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -26,10 +32,10 @@ const dedupe = (links: ReadonlyArray<Link>) =>
 
 /** The header's pages, then every guide. */
 const pages: ReadonlyArray<Link> = dedupe([
-  { title: "Home", href: "/" },
+  { title: "Home", href: homeHref },
   { title: "Components", href: componentsHref },
   ...guides.map((guide) => ({ title: guide.title, href: docHref(guide.slug) })),
-  { title: "llms.txt", href: "/llms.txt" }
+  { title: "llms.txt", href: fileHref("llms.txt") }
 ])
 
 const componentLinks: ReadonlyArray<Link> = components.map((doc) => ({

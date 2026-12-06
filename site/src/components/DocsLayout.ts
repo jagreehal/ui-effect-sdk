@@ -3,7 +3,13 @@ import { components, guides } from "#site/docs/content"
 import { Icon } from "#site/lib/icon"
 import { ArrowLeftIcon, ArrowRightIcon, FileTextIcon } from "#site/lib/icons"
 import { cn } from "#site/lib/utils"
-import { AppRoute, componentHref, componentsHref, docHref } from "#site/routes"
+import {
+  AppRoute,
+  componentHref,
+  componentsHref,
+  docHref,
+  fileHref
+} from "#site/routes"
 import { Effect, Queue, Schema, Stream } from "effect"
 import type { View } from "effect/ui"
 import { Mount } from "effect/ui"
@@ -26,7 +32,7 @@ export const docsSections: ReadonlyArray<NavLink> = [
   ...guideLinks.slice(0, 1),
   componentsLink,
   ...guideLinks.slice(1),
-  { title: "llms.txt", href: "/llms.txt" }
+  { title: "llms.txt", href: fileHref("llms.txt") }
 ]
 
 export const docsComponents: ReadonlyArray<NavLink> = components.map((doc) => ({
@@ -228,7 +234,7 @@ const TableOfContents = <Msg>(
       h.div.class("mx-8 flex flex-col gap-2").children(
         h.a
           .class(tocFooterLink)
-          .attrs({ href: "/llms-full.txt" })
+          .attrs({ href: fileHref("llms-full.txt") })
           .children(Icon(h, FileTextIcon), "All docs as Markdown")
       )
     )

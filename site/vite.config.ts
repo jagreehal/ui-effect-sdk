@@ -18,7 +18,13 @@ const githubMarkdown: Plugin = {
       : undefined
 }
 
-const texts = new Map([["/llms.txt", llmsTxt], ["/llms-full.txt", llmsFullTxt]])
+// The Pages workflow sets SITE_BASE to the repo's path, such as "/ui-effect-sdk/".
+const base = process.env["SITE_BASE"] ?? "/"
+
+const texts = new Map([
+  [`${base}llms.txt`, () => llmsTxt(base)],
+  [`${base}llms-full.txt`, () => llmsFullTxt(base)]
+])
 
 // /llms.txt and /llms-full.txt: served in dev, written beside the pages in a build.
 const llms: Plugin = {
@@ -42,16 +48,21 @@ const llms: Plugin = {
       return
     }
 
-    this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() })
+    this.emitFile({
+      type: "asset",
+      fileName: "llms.txt",
+      source: llmsTxt(base)
+    })
     this.emitFile({
       type: "asset",
       fileName: "llms-full.txt",
-      source: llmsFullTxt()
+      source: llmsFullTxt(base)
     })
   }
 }
 
 export default defineConfig({
+  base,
   plugins: [
     tailwindcss(),
     githubMarkdown,

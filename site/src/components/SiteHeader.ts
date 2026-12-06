@@ -8,7 +8,7 @@ import { Icon } from "#site/lib/icon"
 import { MoonIcon, SunIcon } from "#site/lib/icons"
 import { cn } from "#site/lib/utils"
 import type { AppRoute } from "#site/routes"
-import { componentsHref, docHref } from "#site/routes"
+import { componentsHref, docHref, fileHref, homeHref } from "#site/routes"
 import { Effect, Schema } from "effect"
 import type { View } from "effect/ui"
 import { Command, UiSchema } from "effect/ui"
@@ -85,7 +85,7 @@ export const SiteFooter = <Msg>(h: Html.H<Msg>): View.Content<Msg> =>
   )
 
 const mobileMenu: ReadonlyArray<NavLink> = [
-  { title: "Home", href: "/" },
+  { title: "Home", href: homeHref },
   { title: "Docs", href: docHref("introduction") },
   { title: "Components", href: componentsHref }
 ]
@@ -163,7 +163,7 @@ export const SiteHeader = <Msg>(
         .class(
           "mr-3 flex items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         )
-        .attrs({ href: "/", "aria-label": "ui-effect-sdk home" })
+        .attrs({ href: homeHref, "aria-label": "ui-effect-sdk home" })
         .children(Wordmark(h)),
       h.nav.class("hidden items-center gap-0.5 lg:flex").attr(
         "aria-label",
@@ -187,7 +187,7 @@ export const SiteHeader = <Msg>(
           .children(SearchMenu(h, {})),
         h.a.class(cn(ghostSm, "hidden text-foreground/80 sm:inline-flex")).attr(
           "href",
-          "/llms.txt"
+          fileHref("llms.txt")
         ).children("llms.txt"),
         ThemeToggle(h, {})
       )
