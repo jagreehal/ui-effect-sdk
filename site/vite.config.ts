@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite"
 import { plugin as htmlServer } from "effect/ui/html/HtmlServerVite"
 import { markdown } from "effect/ui/html/MarkdownVite"
+import { fileURLToPath } from "node:url"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
 import { llmsFullTxt, llmsTxt } from "./scripts/llms.ts"
@@ -63,6 +64,12 @@ const llms: Plugin = {
 
 export default defineConfig({
   base,
+  // The registry's files import each other as shadcn's `@/registry/...`.
+  resolve: {
+    alias: {
+      "@/registry": fileURLToPath(new URL("registry", import.meta.url))
+    }
+  },
   plugins: [
     tailwindcss(),
     githubMarkdown,

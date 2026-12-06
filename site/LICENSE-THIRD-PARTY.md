@@ -8,7 +8,10 @@ starts with a comment naming its source.
 The site's chrome (layout, sidebar, table of contents, header, theme toggle,
 search menu, code blocks, command blocks, Markdown rendering, component
 preview, theme tokens, the `cn` and `Icon` helpers and the Lucide icon data)
-is adapted from [shadcn-effect](https://www.shadcn-effect.com).
+is adapted from [shadcn-effect](https://www.shadcn-effect.com). So are the
+registry's build script and layout (`registry/`, `scripts/build-registry.ts`);
+`registry/new-york/lib/` holds copies of its helpers. The registry's
+components take their classes from shadcn/ui (MIT).
 
 ```text
 MIT License

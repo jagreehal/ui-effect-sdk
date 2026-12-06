@@ -31,6 +31,7 @@ const order = [
   "controlling-state",
   "agents",
   "styling",
+  "registry",
   "server-rendering"
 ]
 

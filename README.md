@@ -85,6 +85,10 @@ Try them on the [live site](https://jagreehal.github.io/ui-effect-sdk/#showcase)
 - **Styling your way.** Style the `data-*` state attributes (`data-open`,
   `data-checked`, `data-highlighted`) with CSS or Tailwind. shadcn/ui's classes
   fit as they are; [Styling](https://jagreehal.github.io/ui-effect-sdk/docs/styling) shows a Switch.
+- **A shadcn registry.** Tree, Token Input and Color Picker in shadcn/ui's
+  look, added with the shadcn CLI as files you own, beside
+  [shadcn-effect](https://www.shadcn-effect.com)'s components. See
+  [Registry](https://jagreehal.github.io/ui-effect-sdk/docs/registry).
 - **Server rendering.** Pages render on the server and hydrate in place.
 - **Agent-ready docs.** [`AGENTS.md`](AGENTS.md), an agent skill in
   `skills/ui-effect-sdk/`, and every doc in one file at
@@ -116,6 +120,7 @@ registering the elements and mounting your first component.
 - [Controlling state](https://jagreehal.github.io/ui-effect-sdk/docs/controlling-state)
 - [Agents](https://jagreehal.github.io/ui-effect-sdk/docs/agents)
 - [Styling](https://jagreehal.github.io/ui-effect-sdk/docs/styling)
+- [Registry](https://jagreehal.github.io/ui-effect-sdk/docs/registry)
 - [Server rendering](https://jagreehal.github.io/ui-effect-sdk/docs/server-rendering)
 - [Components](https://jagreehal.github.io/ui-effect-sdk/docs/components)
 

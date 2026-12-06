@@ -1,0 +1,12 @@
+{
+  "name": "tree",
+  "title": "Tree",
+  "description": "Browse a hierarchy of files, pages, or choices with expandable branches.",
+  "file": "ui/tree.ts",
+  "examples": [
+    {
+      "name": "tree-demo",
+      "title": "Demo"
+    }
+  ]
+}
