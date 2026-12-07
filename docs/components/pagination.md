@@ -52,6 +52,8 @@ The template keeps page entries keyed as the range moves. The current page's wra
 
 Give each step text or an `aria-label` on its wrapped button. At an end, the button gets `aria-disabled="true"` and `data-disabled` and stops changing the page. As a button, it stays in the tab order. Add `disabled` to `<ui-pagination>` to do the same for every page and step, like while results load. A controller still changes the page.
 
+**In Effect UI:** the children of `h.el("template")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`).
+
 ## Bindings
 
 | Binding              | Element                    | Controlled by the Model            |

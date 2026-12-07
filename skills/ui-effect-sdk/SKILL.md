@@ -1,6 +1,6 @@
 ---
 name: ui-effect-sdk
-description: Builds interfaces with ui-sdk's components in Effect UI through ui-effect-sdk, where the Effect Model owns every value, checked and open state. Covers binding and composing the elements, building a widget ui-sdk doesn't ship from @ui-sdk/core and binding it with controlled and decoded, making the interface usable by agents through createAgent, styling with state attributes or shadcn/ui's classes, server rendering, and testing with Scene tests and Playwright. Use whenever a project has ui-effect-sdk installed, or the user wants ui-sdk components in an Effect UI app.
+description: Builds interfaces with ui-sdk's components in Effect UI through ui-effect-sdk, where the Effect Model owns every value, checked and open state. Covers binding and composing the elements, building a widget ui-sdk doesn't ship from @ui-sdk/core and binding it with controlled and decoded, making the interface usable by agents through createAgent, styling with state attributes or shadcn/ui's classes, composing a styled component in the app's own look (a styled Rating, Select or Date Picker) as a file the app owns, server rendering, and testing with Scene tests and Playwright. Use whenever a project has ui-effect-sdk installed, or the user wants ui-sdk components in an Effect UI app.
 ---
 
 # Build with ui-effect-sdk
@@ -39,12 +39,13 @@ pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-e
 0. **Set up the project** (install, TypeScript, Vite, Vitest, Playwright), if
    it isn't already: [references/setup.md](references/setup.md).
 1. **Build an interface from the bindings**: [references/build-interface.md](references/build-interface.md).
-2. **Build a widget ui-sdk doesn't ship**: [references/create-widget.md](references/create-widget.md).
+2. **Compose a styled component** for any entry, in the app's look: [references/compose-component.md](references/compose-component.md).
+3. **Build a widget ui-sdk doesn't ship**: [references/create-widget.md](references/create-widget.md).
 
 Then, on every path:
 
-3. **Make it agent-ready**: [references/agents.md](references/agents.md).
-4. **Test it**: [references/testing.md](references/testing.md).
+4. **Make it agent-ready**: [references/agents.md](references/agents.md).
+5. **Test it**: [references/testing.md](references/testing.md).
 
 ## Rules for every path
 
@@ -63,7 +64,10 @@ Then, on every path:
   `Input.text(h, { input: h.input, value, onChange })`, and the same for
   `PasswordInput` and `Textarea`.
 - **Compose the parts in ui-sdk's order**, as the entry's page shows, like
-  `ui-select > ui-select-trigger > button`.
+  `ui-select > ui-select-trigger > button`. A `template` in that tree doesn't
+  work from Effect UI: its children never reach the template's `content`.
+  Render the copies yourself, as the entry's page says (Rating, Pagination),
+  or use the part's default (Calendar).
 - **Name every control**, with its label part or `aria-label`. Screen
   readers and agents find controls by name.
 - **Style with the state attributes** (`data-checked`, `data-open`, ...), never

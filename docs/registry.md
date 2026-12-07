@@ -97,3 +97,17 @@ TreeRoot(h)
 
 The classes read shadcn/ui's theme variables (`--card`, `--accent`,
 `--ring`, ...), so the components follow your theme and dark mode.
+
+## Compose your own with your agent
+
+The registry holds three components; ui-effect-sdk binds 56 entries. For the
+rest, ask your coding agent. The skill the package ships has a recipe,
+`skills/ui-effect-sdk/references/compose-component.md`, that writes any entry
+as a styled file in this shape: it reads the entry's parts and styling hooks,
+takes shadcn/ui's classes, re-exports the binding and checks the result in a
+browser. Ask:
+
+> Compose a styled Rating with the ui-effect-sdk skill.
+
+The agent writes `components/ui/rating.ts` next to the ones from the registry,
+and it's yours to change like them.

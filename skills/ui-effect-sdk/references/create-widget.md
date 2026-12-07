@@ -68,3 +68,5 @@ The primitive's `agent: { actions: [...] }` says what an agent may call; see
 ui-sdk's `agent-ready.md`. Then follow [agents.md](agents.md) and
 [testing.md](testing.md). The Playwright test drives the real element, which
 is the only place the binding, the element and the Model meet.
+
+To style it, follow [compose-component.md](compose-component.md).

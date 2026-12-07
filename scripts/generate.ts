@@ -414,6 +414,10 @@ const plainSentence = (el: Element | undefined): string => {
   return end === -1 ? line : line.slice(0, end + 1)
 }
 
+// Effect UI puts a <template>'s children on the element, not in its content.
+const templateNote =
+  "**In Effect UI:** the children of `h.el(\"template\")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`)."
+
 const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
   const usedBy = examples.filter((e) =>
     e.text.includes(`from "ui-effect-sdk/${entry}"`)
@@ -448,6 +452,9 @@ const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
     "```",
     "",
     ...elements.flatMap((el) => isPart(el) ? [] : [rootText(el), ""]),
+    ...(elements.some((el) => rootText(el).includes("── template"))
+      ? [templateNote, ""]
+      : []),
     "## Bindings",
     "",
     "| Binding | Element | Controlled by the Model |",
