@@ -48,6 +48,8 @@ to define its elements. With server rendering, import them after
 - **A styled component** is a function that takes `h` and returns the bound
   element, with its classes, so callers keep chaining `.pipe` and
   `.children`. Keep the combinator at the call site, where the Model is.
+  `skills/ui-effect-sdk/references/compose-component.md` writes one for any
+  entry, in the registry's shape.
 - **A new widget** that ui-sdk doesn't ship: build it with `@ui-sdk/core`, then
   bind it with `controlled` and `decoded` from `ui-effect-sdk`.
 

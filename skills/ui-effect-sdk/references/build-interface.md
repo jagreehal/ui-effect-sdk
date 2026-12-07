@@ -141,5 +141,5 @@ With server rendering, the order changes: see
 
 A styled component is a function that takes `h` and returns the bound element
 with its classes, so callers keep chaining `.pipe` and `.children`. Keep the
-combinator at the call site, where the Model is. [styling.md](styling.md) has
-the classes.
+combinator at the call site, where the Model is.
+[compose-component.md](compose-component.md) writes one.

@@ -51,6 +51,8 @@ An empty `ui-calendar` renders the default structure, and an empty `ui-calendar-
 
 &lt;ui-calendar-weeks&gt; is a row group, like a &lt;tbody&gt;, of rows the calendar renders. The core has no slot for it, so it's a plain element. The header row and the empty cells the calendar renders get their display here too.
 
+**In Effect UI:** the children of `h.el("template")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`).
+
 ## Bindings
 
 | Binding               | Element                      | Controlled by the Model                                    |

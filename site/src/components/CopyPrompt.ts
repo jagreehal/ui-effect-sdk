@@ -19,7 +19,10 @@ export const agentPrompt = (origin: string): string =>
     "Bind keys with the combinators and keep the state in the Model: Switch(h).pipe(Switch.checked(model.on, (on, { source }) => Msg.Toggled({ on, source }))).children(SwitchThumb(h)).",
     "update decides each change. Return the Model unchanged to refuse one. A change from ui-sdk's agent bridge arrives with source \"agent\".",
     "Style the elements with CSS or Tailwind on their data-* hooks, listed under Styling hooks in docs/components/<entry>.md.",
-    "Build new components by composing the bindings. Leave keyboard, focus, ARIA and popups to ui-sdk."
+    "Build new components by composing the bindings. Leave keyboard, focus, ARIA and popups to ui-sdk.",
+    `For a styled component in the app's look, follow the skill's compose-component recipe (node_modules/ui-effect-sdk/skills/ui-effect-sdk/references/compose-component.md): one file per entry that re-exports the binding and exports styled parts taking (h, { class }). Copy the shape of ${origin}${
+      fileHref("r/tree.json")
+    }.`
   ].join("\n")
 
 const CopyPromptMessage = UiSchema.TaggedEnum({

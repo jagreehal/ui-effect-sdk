@@ -93,6 +93,18 @@ export const ComponentPage = Html.component({
             props: { name: doc.slug, styled: true }
           })
         ),
+        !styled && h.p.class("text-muted-foreground leading-7").children(
+          "For a styled version in your app's look, ask your coding agent: ",
+          h.code.children(
+            `Compose a styled ${doc.title} with the ui-effect-sdk skill.`
+          ),
+          " See ",
+          h.a.class("font-medium underline underline-offset-4").attr(
+            "href",
+            `${docHref("registry")}#compose-your-own-with-your-agent`
+          ).children("Registry"),
+          "."
+        ),
         h.h2.class(h2Class).attr("id", "usage").children("Usage"),
         DocMarkdown(h, document, { component: true })
       ]

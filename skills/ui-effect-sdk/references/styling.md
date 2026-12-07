@@ -53,31 +53,10 @@ Tailwind classes go straight onto the bindings.
 
 ## A styled component
 
-Write a function that takes `h` and returns the bound element with its
-classes. Callers keep chaining `.pipe` and `.children`, and the combinator
-stays at the call site, where the Model is:
-
-```ts styled-switch.ts
-import type { Html } from "effect/ui/html"
-import { Switch, SwitchThumb } from "ui-effect-sdk/switch"
-
-export const StyledSwitch = <Msg>(h: Html.H<Msg>) =>
-  Switch(h)
-    .class(
-      "inline-flex h-5 w-8 items-center rounded-full bg-input data-checked:bg-primary data-disabled:opacity-50"
-    )
-    .attr("data-slot", "switch")
-
-export const StyledSwitchThumb = <Msg>(h: Html.H<Msg>) =>
-  SwitchThumb(h)
-    .class(
-      "block size-4 rounded-full bg-background transition-transform data-checked:translate-x-3"
-    )
-    .attr("data-slot", "switch-thumb")
-```
-
-`StyledSwitch(h).attr("aria-label", "Email").pipe(Switch.checked(...))` binds it
-like the plain one.
+A styled component is a file of functions that take `h` and an optional
+`class` and return the bound element, so callers keep chaining `.pipe` and
+`.children`. [compose-component.md](compose-component.md) writes one, in the
+shape of ui-effect-sdk's registry.
 
 ## Check it in a browser
 
