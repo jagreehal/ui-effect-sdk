@@ -1,5 +1,12 @@
 # ui-effect-sdk
 
+## 0.1.2
+
+### Patch Changes
+
+- b6f51a6: The skill's new compose-component recipe: your coding agent writes a styled component for any entry, in the app's look, in the same shape as the registry's. Rating, Calendar, File Input and Pagination pages say how to handle their `template` from Effect UI.
+- b637bc3: A Registry guide: add Tree, Token Input and Color Picker in shadcn/ui's look with the shadcn CLI, beside shadcn-effect's components.
+
 ## 0.1.1
 
 ### Patch Changes
