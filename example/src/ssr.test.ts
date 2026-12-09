@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-// Server-renders each example page and hydrates it in a fresh document: every
-// node the server wrote must be adopted, not rebuilt, and every Model must
-// survive the round trip.
+// Server-renders the Payment, Preferences, Workspace and Schedule pages and
+// hydrates each in a fresh document: every node the server wrote must be
+// adopted, not rebuilt, and every Model must survive the round trip.
 import { assert, describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { ssr } from "effect/ui/html/testing"

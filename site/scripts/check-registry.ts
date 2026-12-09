@@ -141,7 +141,7 @@ try {
     "overrides:\n  ui-effect-sdk: file:./ui-effect-sdk.tgz\n"
   )
 
-  await run(app, ["pnpm", "add", "effect@^4.2.0"])
+  await run(app, ["pnpm", "add", "effect@^4.2.1"])
   await run(app, [
     "pnpm",
     "add",

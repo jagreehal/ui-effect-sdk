@@ -107,7 +107,7 @@ controls and its styling hooks.
 Install it from npm with ui-sdk and Effect. It's at 0.x and tracks ui-sdk's beta.
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 Effect UI ships inside `effect` 4.2+ as `effect/ui`, `effect/ui/html` and

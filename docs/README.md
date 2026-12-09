@@ -46,6 +46,7 @@ http://localhost:5173:
 | `/preferences.html` | Accordion, Checkbox, Toggle, Tabs, Radio Group, Popover, Combobox, Number Input, Textarea      | `example/src/Preferences.ts` |
 | `/schedule.html`    | Calendar, Date Picker, Drawer, Carousel, Command, Token Input                                  | `example/src/Schedule.ts`    |
 | `/workspace.html`   | Menu, Tree, Number Input                                                                       | `example/src/Workspace.ts`   |
+| `/shop.html`        | Drawer, with a shop's products and cart loaded by queries and added to by a Command            | `example/src/Shop.ts`        |
 | `/ssr.html`         | Payment, server-rendered and hydrated (run `pnpm prerender` first)                             | `example/src/ssr-main.ts`    |
 
 Each page puts ui-sdk's agent bridge on `globalThis.agent` and shows Effect UI's

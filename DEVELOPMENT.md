@@ -59,7 +59,7 @@ element matches the Model. It fails on any console or page error.
 `pnpm test:browsers` runs the suites where browsers differ in Firefox and
 WebKit: the contract suite, typing and the caret
 (`example/e2e/text-editing.spec.ts`, `token-input.spec.ts`) and the
-combinations (`combos.spec.ts`). The four example page suites run in
+combinations (`combos.spec.ts`). The five example page suites run in
 Chromium only.
 
 - **Every controlled key:** `pnpm test:contract`
@@ -87,9 +87,9 @@ Chromium only.
 - **Typing:** `text-editing.spec.ts` types mid-text into Input and Textarea
   while `update` accepts or refuses, and checks the caret stays where the
   person typed; for OTP Input it checks the slots show the Model.
-- **Server rendering:** `example/src/ssr.test.ts` checks every example page
-  hydrates without rebuilding a node. The Payment suite also runs on the page
-  `pnpm prerender` builds.
+- **Server rendering:** `example/src/ssr.test.ts` checks that the Payment,
+  Preferences, Workspace and Schedule pages hydrate without rebuilding a node.
+  The Payment suite also runs on the page `pnpm prerender` builds.
 
 ## Browser notes
 

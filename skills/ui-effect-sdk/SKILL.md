@@ -31,7 +31,7 @@ If the package is missing, set the project up first:
 [references/setup.md](references/setup.md). Install it with:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 ## Pick your path
@@ -72,11 +72,10 @@ Then, on every path:
   readers and agents find controls by name.
 - **Style with the state attributes** (`data-checked`, `data-open`, ...), never
   inline styles for state: [references/styling.md](references/styling.md).
-- **Show every rule `update` applies.** A refusal or a coupled change with
-  nothing on screen reads as a bug. Write what happened to a status line.
-- **Don't hand-roll a `role=` ui-sdk ships.** A `div` with `role="switch"`,
-  `"listbox"`, `"dialog"`, `"menu"` or `"tablist"` next to `@ui-sdk/web` is
-  almost always a bug: use the entry.
+- **Show every rule `update` applies.** Write each refusal and coupled change to
+  a status line.
+- **Use ui-sdk's entry for each role it ships**, like `switch`, `listbox`,
+  `dialog`, `menu` and `tablist`, in place of a `div` with that `role`.
 
 ## When you're done
 

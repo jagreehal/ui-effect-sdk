@@ -8,7 +8,7 @@ this skill and checked with typecheck, Vitest and Playwright.
 Install it from npm with ui-sdk and Effect:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 `@ui-sdk/web` and `@ui-sdk/core` go together at the same exact version.
@@ -20,7 +20,7 @@ link it into `node_modules` unless the app installs it. With pnpm 12,
 Then the tools, at the versions ui-effect-sdk is tested with:
 
 ```sh
-pnpm add -D typescript@^7.0.2 vite@^8.3.8 vitest@^5.1.1 @effect/vitest@^4.2.0 @playwright/test@^1.65.1
+pnpm add -D typescript@^7.0.2 vite@^8.4.2 vitest@^5.1.2 @effect/vitest@^4.2.1 @playwright/test@^1.65.2
 pnpm exec playwright install chromium
 ```
 
@@ -66,6 +66,16 @@ import { defineConfig } from "vite"
 
 export default defineConfig({})
 ```
+
+To inspect each message, Command and Model change in the page, add Effect UI's
+DevTools:
+
+```sh
+pnpm add -D @effect/ui-devtools@^4.2.1 @effect/platform-node@^4.2.1
+```
+
+Then import `DevToolsVite` from `@effect/ui-devtools/node` and set
+`plugins: [DevToolsVite.plugin()]` in `vite.config.ts`.
 
 ## Vitest
 

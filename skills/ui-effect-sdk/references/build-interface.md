@@ -143,3 +143,55 @@ A styled component is a function that takes `h` and returns the bound element
 with its classes, so callers keep chaining `.pipe` and `.children`. Keep the
 combinator at the call site, where the Model is.
 [compose-component.md](compose-component.md) writes one.
+
+## 6. Load data and send requests
+
+Effect UI's queries load data and its Commands send requests. Your Model keeps
+the interface state, like a Drawer's `open`.
+
+Give each query a `staleTime` and its typed error. A Command that changes the
+data invalidates the query's tag, and Effect UI refetches it:
+
+```ts cart.ts
+import { Effect, Schema } from "effect"
+import { HttpClient, HttpClientResponse } from "effect/http"
+import { Query } from "effect/ui"
+
+export class CartUnavailable
+  extends Schema.TaggedError<CartUnavailable>()("CartUnavailable", {})
+{}
+
+export const CartTag = Query.Tag("cart")
+
+export class GetCart extends Query.Service<GetCart>()("shop/GetCart", {
+  success: Schema.Array(Schema.String),
+  error: CartUnavailable,
+  staleTime: "30 seconds",
+  tags: [CartTag]
+}) {
+  static readonly layer = this.toLayer(Effect.gen(function*() {
+    const client = HttpClient.filterStatusOk(yield* HttpClient.HttpClient)
+
+    return () =>
+      client.get("/api/cart").pipe(
+        Effect.flatMap(
+          HttpClientResponse.schemaBodyJson(Schema.Array(Schema.String))
+        ),
+        Effect.mapError(() => new CartUnavailable())
+      )
+  }))
+}
+```
+
+- Declare it on the component, `queries: { cart: { query: GetCart, args: () => ({}) } }`,
+  and draw loading, failure and success with
+  `AsyncResult.match(h.queries.cart, ...)`.
+- Return a Command from `update` with `$.run(AddToCart.make({ id }))`. Map its
+  success and its errors to messages.
+- Disable the button with `.disabled(h.isRunning(AddToCart))`.
+- Provide each component's layers with `Component.provide`, and
+  `FetchHttpClient.layer` where you mount.
+
+In the ui-effect-sdk repository, `example/src/Shop.ts` and
+`example/src/ProductCard.ts` put these together with a Drawer. Effect UI's data
+guide is `node_modules/effect/ai-docs/src/90_ui/04_data/LLMS.md`.

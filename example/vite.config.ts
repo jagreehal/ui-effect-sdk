@@ -1,7 +1,9 @@
 import { resolve } from "node:path"
 import { defineConfig } from "vite"
+import { shopServer } from "./shop-server.ts"
 
 export default defineConfig({
+  plugins: [shopServer()],
   // Scan every page up front, so the first visit to one doesn't re-optimize
   // dependencies and reload.
   optimizeDeps: { entries: ["*.html"] },
@@ -12,6 +14,7 @@ export default defineConfig({
         preferences: resolve(import.meta.dirname, "preferences.html"),
         workspace: resolve(import.meta.dirname, "workspace.html"),
         schedule: resolve(import.meta.dirname, "schedule.html"),
+        shop: resolve(import.meta.dirname, "shop.html"),
         contract: resolve(import.meta.dirname, "contract.html"),
         tokenInput: resolve(import.meta.dirname, "token-input.html"),
         combos: resolve(import.meta.dirname, "combos.html")
