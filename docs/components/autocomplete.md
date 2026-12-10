@@ -49,6 +49,8 @@ Name the input, then put suggestions in a list inside the popup. `ui-autocomplet
 
 **In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: "input-change"` when someone types, so set `open` to `text !== ""` for that reason.
 
+**Known limit:** `Autocomplete.value` moves the caret to the end after each edit, so typing in the middle of the text goes wrong. If `update` accepts any text, use `.prop("value", model.city).on("valuechange", ({ reason, value }) => Message.ChangedCity({ city: value, reason }))` instead, which keeps the caret. Don't use it when `update` refuses or rewrites text: the field would keep showing what was typed.
+
 ## Bindings
 
 | Binding                  | Element                         | Controlled by the Model                                                        |
