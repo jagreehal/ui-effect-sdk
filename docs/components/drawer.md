@@ -102,4 +102,4 @@ Set them with `.attr`, like `Slider(h).attr("min", "0")`; a boolean attribute is
 
 ## Example
 
-In the ui-effect-sdk repository: `example/src/Combos.ts`, `example/src/Schedule.ts`.
+In the ui-effect-sdk repository: `example/src/Combos.ts`, `example/src/Schedule.ts`, `example/src/Shop.ts`.

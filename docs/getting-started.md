@@ -10,7 +10,7 @@ description: "Install the packages, register the elements, bind your first compo
 Install it from npm with its peer dependencies:
 
 ```sh
-pnpm add effect@^4.2.0 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
 ```
 
 `@ui-sdk/web` pins an exact beta. Use the version in this repo's
@@ -84,4 +84,5 @@ Layer.launch(BrowserHost.mount(Settings, {}, root)).pipe(Effect.runFork)
 - [Controlling state](controlling-state.md) for Selects, Sliders, text fields
   and several keys on one element.
 - [Components](components/README.md) for what each entry exports.
-- The [examples](README.md#see-it-running), running with `pnpm dev`.
+- The [examples](README.md#see-it-running), running with `pnpm dev`. Shop loads
+  data with queries and adds to a cart with a Command.
