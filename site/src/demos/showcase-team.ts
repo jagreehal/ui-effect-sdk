@@ -31,6 +31,14 @@ const Message = UiSchema.TaggedEnum({
 
 const Roles = Schema.Record(Schema.String, Role)
 
+const summary = (roles: typeof Roles.Type) => {
+  const owners = Object.values(roles).filter((role) => role === "Owner").length
+
+  return `${people.length} members, ${owners} ${
+    owners === 1 ? "owner" : "owners"
+  }`
+}
+
 export const Demo = Html.component({
   name: "ShowcaseTeam",
   model: Schema.Struct({ roles: Roles, refused: Schema.Boolean }),
@@ -110,9 +118,7 @@ export const Demo = Html.component({
       h.output.attr("data-slot", "output").children(
         model.refused
           ? "Refused: the team needs an owner."
-          : `${people.length} members, ${
-            Object.values(model.roles).filter((role) => role === "Owner").length
-          } owner`
+          : summary(model.roles)
       )
     )
 })

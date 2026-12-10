@@ -63,7 +63,9 @@ export const Demo = Html.component({
         .children("Create event"),
       ToastRegion(h),
       h.output.attr("data-slot", "output").children(
-        `Model: ${model.events} events, last toast ${model.status}`
+        `Model: ${model.events} ${
+          model.events === 1 ? "event" : "events"
+        }, last toast ${model.status}`
       )
     )
 })

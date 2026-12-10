@@ -40,7 +40,9 @@ export const Demo = Html.component({
         )
       ),
       h.output.attr("data-slot", "output").children(
-        `Model: ${model.text.length} characters, last change from ${model.source}`
+        `Model: ${model.text.length} ${
+          model.text.length === 1 ? "character" : "characters"
+        }, last change from ${model.source}`
       )
     )
 })

@@ -23,7 +23,9 @@ const Message = UiSchema.TaggedEnum({
 
 const status = (code: string) => {
   if (code.length < LENGTH) {
-    return `${LENGTH - code.length} digits to go`
+    const left = LENGTH - code.length
+
+    return `${left} ${left === 1 ? "digit" : "digits"} to go`
   }
 
   return code === CODE ? "Verified" : "That code is wrong. Try 424242."

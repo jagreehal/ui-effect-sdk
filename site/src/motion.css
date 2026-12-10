@@ -1,0 +1,99 @@
+/*
+ * How the demos' popups, dialogs and panels open and close.
+ *
+ * Combobox, Autocomplete, Trigger Menu, Menubar and submenus open at once: they
+ * follow typing and arrow keys. A sheet slides on its own.
+ */
+@scope ([data-example]) {
+  :scope {
+    --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Popups grow from their trigger. */
+  :is(
+      [data-slot="popover-content"],
+      [data-slot="hover-card-content"],
+      [data-slot="select-content"],
+      [data-slot="date-picker-content"],
+      [data-slot="menu-content"]:not([data-nested], [data-slot="menubar"] *)
+    ):not([data-presentation="sheet"]) {
+    transition: opacity 150ms var(--motion-ease);
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 100ms;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: opacity, scale;
+
+      &:is([data-starting-style], [data-ending-style]) {
+        scale: 0.96;
+      }
+    }
+  }
+
+  /* Dialogs stay centered and fade with their backdrop. */
+  :is(
+      [data-slot="dialog-content"],
+      [data-slot="alert-dialog-content"],
+      [data-slot="dialog-backdrop"],
+      [data-slot="alert-dialog-backdrop"]
+    ):not([data-presentation="sheet"]) {
+    transition: opacity 200ms var(--motion-ease);
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 150ms;
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(
+        [data-slot="dialog-content"],
+        [data-slot="alert-dialog-content"]
+      ):not([data-presentation="sheet"]) {
+      transition-property: opacity, scale, translate;
+
+      &:is([data-starting-style], [data-ending-style]) {
+        scale: 0.96;
+      }
+    }
+
+    :is(
+        [data-slot="accordion-trigger"],
+        [data-slot="collapsible-trigger"]
+      ) > svg {
+      transition: rotate 200ms var(--motion-ease);
+    }
+
+    :is(
+      [data-slot="accordion-panel"],
+      [data-slot="collapsible-panel"]
+    ) {
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: height 200ms var(--motion-ease);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        height: 0;
+      }
+    }
+
+    [data-slot="accordion-panel"]:not([data-starting-style], [data-ending-style]) {
+      height: var(--accordion-panel-height);
+    }
+
+    [data-slot="collapsible-panel"]:not([data-starting-style], [data-ending-style]) {
+      height: var(--collapsible-panel-height);
+    }
+  }
+}

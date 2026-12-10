@@ -33,10 +33,13 @@ classes.
 
 **Every rule in `update` shows on screen.** A refusal, a clamp, a rewrite or a
 change `update` makes to another control writes a line to the demo's status
-text, like `showcase-settings.ts`'s "Refused: mentions need email on." A
-switch that doesn't move with nothing said reads as a bug.
+text, like `showcase-settings.ts`'s "Refused: mentions need email on."
 
-Keep copy plain and specific: say what happened, with the values.
+Keep copy plain and specific: say what happened, with the values. Match the
+noun to its count, like "1 owner" and "2 owners", and test both.
+
+`site/src/motion.css` opens and closes popups, dialogs and panels in demos and
+cards, so a demo needs no transitions of its own for them.
 
 ## 3. Test it
 
