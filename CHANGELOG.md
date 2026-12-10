@@ -1,5 +1,11 @@
 # ui-effect-sdk
 
+## 0.1.4
+
+### Patch Changes
+
+- 2a637b8: The styling guide and the skill cover motion: how popups, dialogs and panels open and close with ui-sdk's state attributes, in CSS and Tailwind.
+
 ## 0.1.3
 
 ### Patch Changes
