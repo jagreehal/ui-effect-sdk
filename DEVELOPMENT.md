@@ -92,6 +92,10 @@ suites run in Chromium only.
   Preferences, Workspace and Schedule pages hydrate without rebuilding a node.
   The Payment suite also runs on the page `pnpm prerender` builds.
 
+`pnpm eval` is separate: it has coding agents build things with the package and
+grades them. It costs money and CI doesn't run it; see
+[`evals/README.md`](evals/README.md).
+
 ## Browser notes
 
 The suites pin these behaviours exactly, so a change in ui-sdk or a browser

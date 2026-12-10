@@ -13,7 +13,7 @@ export default defineConfig({
     ...autoAntiSlop.overrides,
     // The generator is a build script: it reports what it wrote.
     {
-      files: ["scripts/**", "site/scripts/**"],
+      files: ["scripts/**", "site/scripts/**", "evals/run.ts"],
       rules: { "no-console": "off" }
     },
     // Registry components follow shadcn-effect's shape: each part returns the

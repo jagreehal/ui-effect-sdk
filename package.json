@@ -39,6 +39,7 @@
     "lint": "oxlint && dprint check && pnpm lint:effect",
     "test": "vitest run",
     "dev": "vite example",
+    "eval": "node evals/run.ts",
     "quality": "pnpm check && pnpm lint && pnpm test && pnpm test:e2e",
     "format": "dprint fmt",
     "prerender": "node example/scripts/prerender.ts",

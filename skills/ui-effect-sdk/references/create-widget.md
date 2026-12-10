@@ -186,6 +186,10 @@ export const Checkout = Html.component({
   cancels every change, then writes the Model's value back. Don't clear a
   selection or move focus on `true`. React to the new value or the new items,
   like `createRovingFocus`'s `onItemsChange` and `createFocusRecovery`.
+- **Two presses can come before one render.** Each `change` starts from the
+  state the last render wrote, so a widget that sends a whole new list loses the
+  first press. Have each press report what was pressed, and let `update` apply
+  it to the Model.
 - **Writing the property fires no event**, so a render can't loop.
 - **Pass `{ reason, event }` to `change`.** `source` comes from the event.
 - **`closed: true` on `agent` guards `setValue` only.** An action of your own
