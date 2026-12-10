@@ -78,6 +78,8 @@ const inside = (el: HTMLElement | null | undefined, x: number, y: number) => {
     x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
 }
 
+const block = (event: Event) => event.preventDefault()
+
 export const transferList = definePrimitive({
   name: "transfer-list",
   options: {
@@ -359,6 +361,12 @@ export const transferList = definePrimitive({
         const to = other(side)
         let preview: DragPreview | undefined
 
+        // Safari selects the page's text as the pointer moves, and a press on
+        // selected text starts the browser's own drag, which cancels this one.
+        const doc = el.ownerDocument
+        doc.addEventListener("selectstart", block)
+        doc.addEventListener("dragstart", block)
+
         const release = bindDrag(el, event, {
           threshold: dragThreshold,
           cancelOnEscape: true,
@@ -396,6 +404,8 @@ export const transferList = definePrimitive({
         stopDrag = () => {
           stopDrag = undefined
           release()
+          doc.removeEventListener("selectstart", block)
+          doc.removeEventListener("dragstart", block)
           preview?.remove()
           store.set({ drag: null })
         }

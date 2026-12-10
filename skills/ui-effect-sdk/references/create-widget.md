@@ -70,7 +70,7 @@ export const stepper = definePrimitive({
 
 Put `role`, `focus`, `press` and `keys` on the slot, not in `attrs`. For a
 list that moves focus with the arrow keys, use `createRovingFocus`. To move a
-selection between lists, use `createSelection` with `bindDrag`;
+selection between lists, use `createSelection` with `bindDrag`, and cancel the document's `selectstart` and `dragstart` while it drags, or Safari selects the page's text;
 `createTransfer` moves one item at a time.
 
 ## 2. The elements

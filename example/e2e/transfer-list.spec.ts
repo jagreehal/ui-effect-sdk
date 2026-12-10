@@ -336,6 +336,8 @@ test("dragging moves the selected people", async ({ page }) => {
   await dragTo(page, option(page, "barbara"), assigned(page))
   await expect(preview).toHaveAttribute("data-count", "2")
   await expect(assigned(page)).toHaveAttribute("data-over", "")
+  // Text selected by a drag would start the browser's own drag on the next press.
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe("")
   await page.keyboard.press("Escape")
   await page.mouse.up()
   await expect(preview).toHaveCount(0)
