@@ -106,7 +106,7 @@ const MobileNavGroup = <Msg>(
   )
 
 const bar =
-  "bg-foreground absolute left-0 block h-0.5 w-4 transition-all duration-100 group-has-[:popover-open]:top-[0.4rem]"
+  "bg-foreground absolute left-0 block h-0.5 w-4 transition-[top,rotate] duration-100 group-has-[:popover-open]:top-[0.4rem]"
 
 /**
  * The small-screen menu, as on shadcn-remix: Menu, Sections and Components

@@ -225,7 +225,7 @@ export const SearchMenu = Html.component({
           dialog
             .popup(
               h.div.class(
-                "bg-background dark:bg-[oklch(0.205_0_0)] fixed top-1/2 left-1/2 z-50 flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 outline-none sm:max-w-lg dark:ring-neutral-800 data-[open]:animate-in data-[open]:fade-in-0 data-[open]:zoom-in-95 data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95"
+                "bg-background dark:bg-[oklch(0.205_0_0)] fixed top-1/2 left-1/2 z-50 flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 outline-none sm:max-w-lg dark:ring-neutral-800"
               )
             )
             .attr("data-slot", "search-menu")
@@ -239,7 +239,7 @@ export const SearchMenu = Html.component({
               return portal.children(
                 dialog.backdrop(
                   h.div.class(
-                    "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs data-[open]:animate-in data-[open]:fade-in-0 data-[closed]:animate-out data-[closed]:fade-out-0"
+                    "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs"
                   )
                 ),
                 popup.children(

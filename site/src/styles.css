@@ -2,7 +2,6 @@
 @import "goeist/sans.css";
 @import "goeist/mono.css";
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "./ui-sdk/tokens.css";
 @import "./ui-sdk/base.css";
 @import "./ui-sdk/components/accordion.css";
@@ -59,6 +58,7 @@
 @import "./ui-sdk/components/tree.css";
 @import "./ui-sdk/components/trigger-menu.css";
 @import "./ui-sdk/components/waterfall.css";
+@import "./motion.css";
 
 @custom-variant dark (&:is(.dark *));
 

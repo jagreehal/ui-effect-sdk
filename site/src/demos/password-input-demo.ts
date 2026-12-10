@@ -87,7 +87,9 @@ export const Demo = Html.component({
         FieldDescription(h)("Use at least 8 characters.")
       ),
       h.output.attr("data-slot", "output").children(
-        `Model: ${model.password.length} characters, ${
+        `Model: ${model.password.length} ${
+          model.password.length === 1 ? "character" : "characters"
+        }, ${
           model.visible ? "shown" : "hidden"
         }, last toggle from ${model.source}`
       )

@@ -79,8 +79,21 @@ test.describe("the showcase cards", () => {
   test("update keeps an owner on the team", async ({ page }) => {
     await open(page, "/")
 
-    await page.getByRole("combobox", { name: "Role for Maya Chen" }).click()
-    await page.getByRole("option", { name: "Viewer" }).click()
+    const choose = async (name: string, role: string) => {
+      await page.getByRole("combobox", { name: `Role for ${name}` }).click()
+      await page.getByRole("option", { name: role }).click()
+      await expect(page.getByRole("option", { name: "Owner" })).toHaveCount(0)
+    }
+
+    await expect(page.getByText("3 members, 1 owner", { exact: true }))
+      .toBeVisible()
+    await choose("Omar Haddad", "Owner")
+    await expect(page.getByText("3 members, 2 owners", { exact: true }))
+      .toBeVisible()
+    await choose("Omar Haddad", "Editor")
+    await expect(page.getByText("3 members, 1 owner", { exact: true }))
+      .toBeVisible()
+    await choose("Maya Chen", "Viewer")
 
     await expect(page.getByText("Refused: the team needs an owner."))
       .toBeVisible()
@@ -121,7 +134,9 @@ test.describe("the showcase cards", () => {
     const otp = page.locator("ui-otp-input")
 
     await otp.locator("input").first().focus()
-    await page.keyboard.type("42a4x242")
+    await page.keyboard.type("42a4x24")
+    await expect(page.getByText("1 digit to go", { exact: true })).toBeVisible()
+    await page.keyboard.type("2")
     await expect(otp).toHaveJSProperty("value", "424242")
   })
 

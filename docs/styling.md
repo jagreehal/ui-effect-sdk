@@ -28,6 +28,50 @@ never matches. The component pages name the element for each part, like
 `ui-select-trigger > button`. With Tailwind, put the classes on the native
 child: `SelectTrigger(h).children(h.button.class("data-open:bg-accent"))`.
 
+## Motion
+
+A popup, dialog or panel carries `data-starting-style` for its first frame and
+`data-ending-style` while it closes. Style the hidden look on both and add a
+transition. ui-sdk keeps the element on the page until the transition ends:
+
+```css
+[data-slot="popover-content"] {
+  transform-origin: var(--transform-origin);
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: opacity, scale;
+
+    &:is([data-starting-style], [data-ending-style]) {
+      scale: 0.96;
+    }
+  }
+}
+```
+
+The same in Tailwind:
+
+```ts
+PopoverContent(h).class(
+  "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-96 motion-safe:data-ending-style:scale-96"
+)
+```
+
+- **Popups** grow from their trigger: ui-sdk sets `--transform-origin`. A
+  dialog keeps the default center origin and can take 200ms.
+- **Accordion and Collapsible panels** transition `height` between `0` and
+  `var(--accordion-panel-height)` or `var(--collapsible-panel-height)`, with
+  `overflow: hidden`.
+- **Use transitions** over keyframes, so a popup closed halfway through opening
+  turns back from where it is.
+- **Skip motion** on suggestion lists, submenus and anything you open with a
+  keyboard shortcut.
+- **For reduced motion**, keep the fade and drop the movement.
+
 ## ui-sdk's example CSS
 
 [ui-sdk's repository](https://github.com/vercel-labs/ui) styles every example

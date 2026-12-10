@@ -24,6 +24,22 @@ native child: `SelectTrigger(h).children(h.button.class("data-open:bg-accent"))`
 
 Never write inline styles for state, and never target generated ids.
 
+## Motion
+
+Put the hidden look on `data-starting-style` and `data-ending-style`, and a
+transition on the element. ui-sdk waits for the transition before it hides the
+element. The **Motion** section of `node_modules/ui-effect-sdk/docs/styling.md`
+has the CSS and the Tailwind classes.
+
+- Popups: `opacity` and `scale: 0.96`, 150ms, with
+  `transform-origin: var(--transform-origin)`. Dialogs: 200ms from the center.
+- Accordion and Collapsible panels: `height`, to
+  `var(--accordion-panel-height)` or `var(--collapsible-panel-height)`.
+- Name the properties you transition. Use transitions over keyframes, so a
+  popup can turn back halfway.
+- Skip motion on suggestion lists, submenus and anything a shortcut opens.
+- With `prefers-reduced-motion: reduce`, keep the fade and drop the movement.
+
 ## ui-sdk's CSS
 
 - `@ui-sdk/core/web.css` gives every element an optional default look. Read

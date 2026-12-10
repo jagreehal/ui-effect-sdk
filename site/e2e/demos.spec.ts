@@ -58,3 +58,32 @@ test("every component page with a demo hydrates it without errors", async ({ pag
 
   await expect(page.locator("[data-demo=tree]").first()).toBeVisible()
 })
+
+for (const { entry, label } of [
+  { entry: "textarea", label: "Feedback" },
+  { entry: "password-input", label: "Password" }
+]) {
+  test(`${entry}: the readout counts 1 character, then 2 characters`, async ({ page }) => {
+    await open(page, `/docs/components/${entry}`)
+
+    const preview = page.getByRole("tabpanel", { name: "Preview" })
+    const field = preview.getByRole("textbox", { name: label })
+
+    await field.pressSequentially("a")
+    await expect(preview.getByText(/Model: 1 character,/)).toBeVisible()
+    await field.pressSequentially("b")
+    await expect(preview.getByText(/Model: 2 characters,/)).toBeVisible()
+  })
+}
+
+test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
+  await open(page, "/docs/components/toast")
+
+  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const create = preview.getByRole("button", { name: "Create event" })
+
+  await create.click()
+  await expect(preview.getByText(/Model: 1 event,/)).toBeVisible()
+  await create.click()
+  await expect(preview.getByText(/Model: 2 events,/)).toBeVisible()
+})
