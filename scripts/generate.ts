@@ -418,6 +418,11 @@ const plainSentence = (el: Element | undefined): string => {
 const templateNote =
   "**In Effect UI:** the children of `h.el(\"template\")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`)."
 
+// Typing opens ui-sdk's list only when nothing cancels the text change, and a
+// binding always does, so update decides.
+const autocompleteNote =
+  "**In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: \"input-change\"` when someone types, so set `open` to `text !== \"\"` for that reason."
+
 const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
   const usedBy = examples.filter((e) =>
     e.text.includes(`from "ui-effect-sdk/${entry}"`)
@@ -455,6 +460,7 @@ const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
     ...(elements.some((el) => rootText(el).includes("── template"))
       ? [templateNote, ""]
       : []),
+    ...(entry === "autocomplete" ? [autocompleteNote, ""] : []),
     "## Bindings",
     "",
     "| Binding | Element | Controlled by the Model |",

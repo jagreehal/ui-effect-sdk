@@ -27,7 +27,11 @@ const cities = [
 ]
 
 const Message = UiSchema.TaggedEnum({
-  TypedCity: { city: Schema.String, source: Schema.String },
+  ChangedCity: {
+    city: Schema.String,
+    reason: Schema.String,
+    source: Schema.String
+  },
   ToggledOpen: { open: Schema.Boolean }
 })
 
@@ -42,8 +46,14 @@ export const Demo = Html.component({
 }).make({
   init: () => ({ city: "", open: false, source: "none yet" }),
   update: {
-    TypedCity: ($, { city, source }) =>
-      $.evolve({ city: () => city, source: () => source }),
+    // Typing opens the list. ui-sdk only opens it for a change it made itself,
+    // and here update makes every change.
+    ChangedCity: ($, { city, reason, source }) =>
+      $.evolve({
+        city: () => city,
+        open: (open) => reason === "input-change" ? city !== "" : open,
+        source: () => source
+      }),
     ToggledOpen: ($, { open }) => $.evolve({ open: () => open })
   },
   view: (h, model) =>
@@ -52,7 +62,8 @@ export const Demo = Html.component({
         .pipe(
           Autocomplete.value(
             model.city,
-            (city, { source }) => Message.TypedCity({ city, source })
+            (city, { reason, source }) =>
+              Message.ChangedCity({ city, reason, source })
           ),
           Autocomplete.open(model.open, (open) => Message.ToggledOpen({ open }))
         )

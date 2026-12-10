@@ -222,8 +222,14 @@ export const transferList = definePrimitive({
 
     /** Rejects with the status part's text when the app refuses the move. */
     const answered = async (before: ReadonlyArray<string>) => {
+      // One frame: the Model has answered by then, and the bridge waits two. A
+      // hidden page has no frames, so the bridge uses a longer timer there.
       await new Promise((resolve) => {
-        setTimeout(resolve, 0)
+        if (document.hidden) {
+          setTimeout(resolve, 0)
+        } else {
+          requestAnimationFrame(resolve)
+        }
       })
 
       const status = context.element("status")

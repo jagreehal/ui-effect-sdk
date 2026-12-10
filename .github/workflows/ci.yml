@@ -17,15 +17,16 @@ concurrency:
 
 jobs:
   # Which parts a pull request touches, so the browser suites run only when
-  # they can change. Pushes to main run everything.
+  # they can change. Pushes to main run everything. The release pull request
+  # only changes versions and the changelog, so it skips them.
   changes:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
     outputs:
-      example: ${{ github.event_name == 'push' || steps.filter.outputs.example == 'true' }}
-      site: ${{ github.event_name == 'push' || steps.filter.outputs.site == 'true' }}
+      example: ${{ github.event_name == 'push' || (github.head_ref != 'changeset-release/main' && steps.filter.outputs.example == 'true') }}
+      site: ${{ github.event_name == 'push' || (github.head_ref != 'changeset-release/main' && steps.filter.outputs.site == 'true') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -125,11 +126,16 @@ jobs:
           if-no-files-found: ignore
 
   # The suites where browsers differ: the contract suite, text editing, the
-  # Token Input and the combinations, in Firefox and WebKit.
+  # Token Input, the combinations and the transfer list, in Firefox and WebKit
+  # side by side.
   browsers:
     needs: changes
     if: needs.changes.outputs.example == 'true'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -137,15 +143,15 @@ jobs:
 
       - uses: ./.github/actions/playwright
         with:
-          browsers: firefox webkit
+          browsers: ${{ matrix.browser }}
 
-      - name: Browser tests (Firefox, WebKit)
-        run: pnpm test:browsers
+      - name: Browser tests (${{ matrix.browser }})
+        run: pnpm exec playwright test --project=${{ matrix.browser }}
 
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@v5
         with:
-          name: playwright-report-firefox-webkit
+          name: playwright-report-${{ matrix.browser }}
           path: playwright-report
           if-no-files-found: ignore

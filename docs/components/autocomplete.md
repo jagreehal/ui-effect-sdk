@@ -47,6 +47,8 @@ ui-autocomplete
 
 Name the input, then put suggestions in a list inside the popup. `ui-autocomplete-input` wraps a native input. Each suggestion needs a unique value.
 
+**In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: "input-change"` when someone types, so set `open` to `text !== ""` for that reason.
+
 ## Bindings
 
 | Binding                  | Element                         | Controlled by the Model                                                        |

@@ -191,8 +191,10 @@ export const Checkout = Html.component({
 - **`closed: true` on `agent` guards `setValue` only.** An action of your own
   gets unknown items as the agent sent them, so check them yourself.
 - **An agent reads only "didn't take" when `update` refuses.** To give it the
-  reason, have the action return a promise that rejects with the text of your
-  status part once the Model has answered. Its accepted steps then report
+  reason, have the action return a promise that waits one
+  `requestAnimationFrame`, then rejects with the text of your status part if the
+  value didn't change. The bridge answers after two frames, so a timer can be
+  late: use one only when `document.hidden`. Accepted steps then report
   `result: "pending"`.
 
 ## 4. Make it agent-ready and test it

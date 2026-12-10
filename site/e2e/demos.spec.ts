@@ -76,6 +76,56 @@ for (const { entry, label } of [
   })
 }
 
+test("Autocomplete: typing opens the suggestions, and one can be chosen", async ({ page }) => {
+  await open(page, "/docs/components/autocomplete")
+
+  const field = page.getByRole("combobox", { name: "Office city" })
+  const options = page.getByRole("option")
+
+  const expectState = async (
+    value: string,
+    cities: ReadonlyArray<string>,
+    source: string
+  ) => {
+    const shown = cities.length > 0 ? "open" : "closed"
+
+    await expect(field).toHaveValue(value)
+    await expect(field).toHaveAttribute(
+      "aria-expanded",
+      String(shown === "open")
+    )
+    await expect(options.filter({ visible: true })).toHaveText([...cities])
+    await expect(
+      page.getByText(`Model: "${value}", ${shown}, last change from ${source}`)
+    ).toBeVisible()
+  }
+
+  await field.click()
+  await expectState("", [], "none yet")
+
+  await field.pressSequentially("li")
+  await expectState("li", ["Berlin", "Dublin", "Lisbon"], "keyboard")
+  await page.getByRole("option", { name: "Lisbon" }).click()
+  await expectState("Lisbon", [], "mouse")
+
+  await field.fill("")
+  await expectState("", [], "keyboard")
+  await field.pressSequentially("par")
+  await expectState("par", ["Paris"], "keyboard")
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  await expectState("Paris", [], "keyboard")
+
+  await field.fill("mad")
+  await expectState("mad", ["Madrid"], "keyboard")
+  await page.keyboard.press("Escape")
+  await expectState("mad", [], "keyboard")
+
+  await field.fill("zzz")
+  await expect(page.getByText("No cities found.", { exact: true }))
+    .toBeVisible()
+})
+
 test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
   await open(page, "/docs/components/toast")
 
