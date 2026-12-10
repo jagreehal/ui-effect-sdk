@@ -9,7 +9,7 @@ import { cases } from "./contract-cases.ts"
 import { expect, test } from "./fixtures.ts"
 
 interface Field {
-  readonly tag: "ui-input" | "ui-textarea" | "ui-otp-input"
+  readonly tag: "ui-autocomplete" | "ui-input" | "ui-textarea" | "ui-otp-input"
   readonly mode: Mount["mode"]
   readonly initial: string
 }
@@ -25,11 +25,15 @@ const mount = async (page: Page, { initial, mode, tag }: Field) => {
       html: cases[tag].html,
       initial,
       rewrite: "",
-      mode
+      mode,
+      nestedText: tag === "ui-autocomplete"
     } satisfies Mount
   )
 
-  const field = page.getByRole("textbox", { name: cases[tag].label })
+  const field = page.getByRole(
+    tag === "ui-autocomplete" ? "combobox" : "textbox",
+    { name: cases[tag].label }
+  )
 
   await expect(field).toHaveValue(initial)
 
@@ -55,7 +59,7 @@ const caretAt = (field: Locator, at: number) =>
     at
   )
 
-for (const tag of ["ui-input", "ui-textarea"] as const) {
+for (const tag of ["ui-autocomplete", "ui-input", "ui-textarea"] as const) {
   test(`<${tag}>: an accepted edit mid-text keeps the caret after it`, async ({ page }) => {
     const field = await mount(page, { tag, mode: "accept", initial: "" })
 
@@ -71,7 +75,9 @@ for (const tag of ["ui-input", "ui-textarea"] as const) {
     await expect.poll(() => model(page)).toBe("heXYllo")
     await expect.poll(() => caret(field)).toBe(4)
   })
+}
 
+for (const tag of ["ui-input", "ui-textarea"] as const) {
   test(`<${tag}>: a refused edit mid-text shows the Model and keeps the caret`, async ({ page }) => {
     const field = await mount(page, { tag, mode: "refuse", initial: "hello" })
 
@@ -125,4 +131,20 @@ test("<ui-otp-input>: a refused digit leaves the slots showing the Model", async
   await expect(field).toHaveValue("12")
   await expect.poll(() => model(page)).toBe("12")
   await expect.poll(() => slots(page)).toEqual(["1", "2", "", ""])
+})
+
+test("<ui-autocomplete>: typing opens the suggestions, and a choice fills the field", async ({ page }) => {
+  const field = await mount(page, {
+    tag: "ui-autocomplete",
+    mode: "accept",
+    initial: ""
+  })
+
+  await field.click()
+  await page.keyboard.type("an")
+  await expect(page.getByRole("option")).toHaveText(["Banana"])
+  await page.getByRole("option", { name: "Banana" }).click()
+  await expect(field).toHaveValue("Banana")
+  await expect.poll(() => model(page)).toBe("Banana")
+  await expect(page.getByRole("option")).toBeHidden()
 })

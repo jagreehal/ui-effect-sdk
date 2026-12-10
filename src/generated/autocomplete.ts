@@ -3,6 +3,7 @@
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
 import { change } from "../Change.ts"
+import type { NativeText, NestedTextField } from "../Controlled.ts"
 import { controlled } from "../Controlled.ts"
 
 const AutocompleteValueSchema = Schema.String
@@ -40,7 +41,7 @@ const AutocompleteElement = Html.customElement({
  */
 export const Autocomplete = Object.assign(AutocompleteElement, {
   /**
-   * Binds `value` to the Model: `Autocomplete(h).pipe(Autocomplete.value(model.x, (x) => Msg.Changed({ x })))`.
+   * Binds `value` to the Model: `Autocomplete(h).pipe(Autocomplete.value(model.x, (x) => Msg.Changed({ x })))`. For an `update` that can refuse text: it moves the caret to the end after each edit, which `Autocomplete.text` doesn't.
    *
    * @stability experimental
    */
@@ -58,7 +59,24 @@ export const Autocomplete = Object.assign(AutocompleteElement, {
   open: controlled<"open", "openchange", typeof AutocompleteOpenSchema.Type>(
     "open",
     "openchange"
-  )
+  ),
+
+  /**
+   * The text the Model owns, with its own <input>: `Autocomplete.text(h, { input: h.input, value, onChange, children: (input) => [AutocompleteInput(h)(input), ...] })`. For an `update` that accepts every text: edits aren't canceled, so the caret stays where the person typed and the suggestions open. If `update` refuses text, use `Autocomplete.value`.
+   *
+   * @stability experimental
+   */
+  text: <Msg, N extends NativeText<Msg>>(
+    h: Html.H<Msg>,
+    field: NestedTextField<Msg, N>
+  ) =>
+    AutocompleteElement(h)
+      .prop("value", field.value)
+      .on(
+        "valuechange",
+        ({ reason, source, value }) => field.onChange(value, { reason, source })
+      )
+      .children(...field.children(field.input.value(field.value)))
 })
 
 /**

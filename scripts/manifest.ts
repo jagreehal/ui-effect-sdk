@@ -127,6 +127,12 @@ export const textFields = new Map([
   ["ui-textarea", "textarea"]
 ])
 
+/**
+ * Elements that take text in a native `input` inside one of their parts, so they
+ * also get a `text` binding, which keeps the caret.
+ */
+export const nestedTextFields = new Set(["ui-autocomplete"])
+
 /** Whether ui-sdk keeps a key: text being typed, or a highlight. */
 export const leftToUiSdk = (
   tag: string | undefined,

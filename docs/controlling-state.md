@@ -42,6 +42,11 @@ Input.text(h, {
 })
 ```
 
+`Autocomplete.text` does the same, and hands the input to `children`, as it
+goes inside `AutocompleteInput`. Its `update` has to accept the text; one that
+refuses some needs `Autocomplete.value`, which moves the caret to the end after
+each edit.
+
 **Several keys.** Pipe more than one combinator:
 `Tree(h).pipe(Tree.value(...), Tree.expanded(...), Tree.checked(...))`.
 
@@ -66,9 +71,9 @@ Switch.checked(model.notify, (on, { source }) => Msg.Toggled({ on, source }))
 
 ## How it keeps the Model in charge
 
-| State                                                     | How                                                                                                                                                                                                                                               |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`, `checked`, `open`, `pressed`, `page`, ...        | The combinator writes the property and handles its change event with `preventDefault: "always"`. ui-sdk cancels its own change, `update` decides, and the render writes the result. ui-sdk fires no event for a property write, so nothing loops. |
-| Text in `Input`, `PasswordInput`, `Textarea`              | The Model writes the native control, and the change isn't cancelled. Effect UI controls an input's value itself, so the caret stays where the person typed.                                                                                       |
-| Search text (`query`) and a Command's highlighted `value` | ui-sdk keeps it: it's mid-interaction state, like a list's highlight. A Command's `action` event reports what runs.                                                                                                                               |
-| Focus, animation, popover placement                       | ui-sdk.                                                                                                                                                                                                                                           |
+| State                                                             | How                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`, `checked`, `open`, `pressed`, `page`, ...                | The combinator writes the property and handles its change event with `preventDefault: "always"`. ui-sdk cancels its own change, `update` decides, and the render writes the result. ui-sdk fires no event for a property write, so nothing loops. |
+| Text in `Input`, `PasswordInput`, `Textarea`, `Autocomplete.text` | The Model writes the native control, and the change isn't cancelled. Effect UI controls an input's value itself, so the caret stays where the person typed.                                                                                       |
+| Search text (`query`) and a Command's highlighted `value`         | ui-sdk keeps it: it's mid-interaction state, like a list's highlight. A Command's `action` event reports what runs.                                                                                                                               |
+| Focus, animation, popover placement                               | ui-sdk.                                                                                                                                                                                                                                           |

@@ -37,6 +37,6 @@ claude-opus-5-5, two runs of each, $15.48 in all.
   `seat-picker` is from two runs, too few to rely on.
 - **Not compared:** building without ui-effect-sdk at all, or with other agents
   and models.
-- **Found on the way:** all four `booking` agents hit the same bug: with
+- **Found on the way, and fixed since with `Autocomplete.text`:** all four `booking` agents hit the same bug: with
   `Autocomplete.value`, typing in the middle of the text moves the caret to the
   end.

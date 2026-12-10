@@ -13,7 +13,13 @@ import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { byEntry, version } from "./elements.ts"
 import type { Element, Key, ManifestEvent } from "./manifest.ts"
-import { changeValue, pascal, textFields, valueSchema } from "./manifest.ts"
+import {
+  changeValue,
+  nestedTextFields,
+  pascal,
+  textFields,
+  valueSchema
+} from "./manifest.ts"
 import {
   Acknowledged,
   compare,
@@ -103,7 +109,11 @@ const combinator = (el: Element, key: Key): string => {
     ? `Binds \`${key.property}\` to the Model; \`schema\` decodes what <${name}> sends.`
     : `Binds \`${key.property}\` to the Model: \`${name}(h).pipe(${name}.${key.property}(model.x, (x) => Msg.Changed({ x })))\`.`
 
-  return `${doc(what, "  ")}\n  ${key.property}: ${body}`
+  const caret = nestedTextFields.has(el.tag) && key.property === "value"
+    ? ` For an \`update\` that can refuse text: it moves the caret to the end after each edit, which \`${name}.text\` doesn't.`
+    : ""
+
+  return `${doc(`${what}${caret}`, "  ")}\n  ${key.property}: ${body}`
 }
 
 const textMethod = (name: string, native: string): string => `${
@@ -117,10 +127,23 @@ const textMethod = (name: string, native: string): string => `${
       .on("valuechange", ({ reason, source, value }) => field.onChange(value, { reason, source }))
       .children(field.input.value(field.value), ...(field.children ?? []))`
 
+const nestedTextMethod = (name: string): string => `${
+  doc(
+    `The text the Model owns, with its own <input>: \`${name}.text(h, { input: h.input, value, onChange, children: (input) => [${name}Input(h)(input), ...] })\`. For an \`update\` that accepts every text: edits aren't canceled, so the caret stays where the person typed and the suggestions open. If \`update\` refuses text, use \`${name}.value\`.`,
+    "  "
+  )
+}
+  text: <Msg, N extends NativeText<Msg>>(h: Html.H<Msg>, field: NestedTextField<Msg, N>) =>
+    ${name}Element(h)
+      .prop("value", field.value)
+      .on("valuechange", ({ reason, source, value }) => field.onChange(value, { reason, source }))
+      .children(...field.children(field.input.value(field.value)))`
+
 const element = (el: Element): string => {
   const methods = [
     ...el.keys.map((key) => combinator(el, key)),
-    ...(el.native === undefined ? [] : [textMethod(el.name, el.native)])
+    ...(el.native === undefined ? [] : [textMethod(el.name, el.native)]),
+    ...(nestedTextFields.has(el.tag) ? [nestedTextMethod(el.name)] : [])
   ]
 
   const consts = schemaConsts(el).map((line) => `${line}\n\n`).join("")
@@ -175,6 +198,9 @@ const header = (
       : []),
     ...(any((el) => el.native !== undefined)
       ? [`import type { NativeText, TextField } from "../Controlled.ts"`]
+      : []),
+    ...(any((el) => nestedTextFields.has(el.tag))
+      ? [`import type { NativeText, NestedTextField } from "../Controlled.ts"`]
       : []),
     ``
   ]
@@ -380,7 +406,10 @@ const keyCell = (el: Element): string =>
     }),
     ...(el.native === undefined
       ? []
-      : [`\`${el.name}.text\`, with a native \`<${el.native}>\``])
+      : [`\`${el.name}.text\`, with a native \`<${el.native}>\``]),
+    ...(nestedTextFields.has(el.tag)
+      ? [`\`${el.name}.text\`, with a native \`<input>\``]
+      : [])
   ].join("<br>")
 
 const titleOf = (entry: string): string =>
@@ -423,7 +452,7 @@ const templateNote =
 const openNotes: ReadonlyMap<string, string> = new Map([
   [
     "autocomplete",
-    "**In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: \"input-change\"` when someone types, so set `open` to `text !== \"\"` for that reason.\n\n**Known limit:** `Autocomplete.value` moves the caret to the end after each edit, so typing in the middle of the text goes wrong. If `update` accepts any text, use `.prop(\"value\", model.city).on(\"valuechange\", ({ reason, value }) => Message.ChangedCity({ city: value, reason }))` instead, which keeps the caret. Don't use it when `update` refuses or rewrites text: the field would keep showing what was typed."
+    "**In Effect UI:** bind the text with `Autocomplete.text(h, { input: h.input, value, onChange, children: (input) => [AutocompleteInput(h)(input), ...] })`. The caret stays where someone types, and the suggestions open as they do.\n\nUse `Autocomplete.value` only when `update` refuses some text. Every change waits for `update`, so a refused one leaves no trace, but the caret moves to the end after each edit and typing doesn't open the suggestions. Open them in `update` when the handler's `reason` is `\"input-change\"`."
   ],
   [
     "date-picker",

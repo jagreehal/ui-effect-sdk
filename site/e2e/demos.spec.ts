@@ -108,8 +108,13 @@ test("Autocomplete: typing opens the suggestions, and one can be chosen", async 
   await page.getByRole("option", { name: "Lisbon" }).click()
   await expectState("Lisbon", [], "mouse")
 
+  // Typing in the middle of the text keeps the caret there.
+  await field.evaluate((el: HTMLInputElement) => el.setSelectionRange(2, 2))
+  await page.keyboard.type("XYZ")
+  await expect(field).toHaveValue("LiXYZsbon")
+  await expect(page.getByText("Model: \"LiXYZsbon\"")).toBeVisible()
+
   await field.fill("")
-  await expectState("", [], "keyboard")
   await field.pressSequentially("par")
   await expectState("par", ["Paris"], "keyboard")
   await page.keyboard.press("ArrowDown")
