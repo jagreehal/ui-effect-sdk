@@ -50,6 +50,9 @@ jobs:
               - *shared
               - site/**
               - docs/**
+              # The home page shows the example's transfer list.
+              - example/src/ProjectTeam.ts
+              - example/src/transfer-list/**
 
   check:
     needs: changes

@@ -52,6 +52,8 @@ to define its elements. With server rendering, import them after
   entry, in the registry's shape.
 - **A new widget** that ui-sdk doesn't ship: build it with `@ui-sdk/core`, then
   bind it with `controlled` and `decoded` from `ui-effect-sdk`.
+  `skills/ui-effect-sdk/references/create-widget.md` builds one, start to
+  finish.
 
 ## Verify
 

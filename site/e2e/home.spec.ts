@@ -81,8 +81,9 @@ test.describe("the showcase cards", () => {
 
     const choose = async (name: string, role: string) => {
       await page.getByRole("combobox", { name: `Role for ${name}` }).click()
-      await page.getByRole("option", { name: role }).click()
-      await expect(page.getByRole("option", { name: "Owner" })).toHaveCount(0)
+      await page.getByRole("option", { name: role, exact: true }).click()
+      await expect(page.getByRole("option", { name: "Owner", exact: true }))
+        .toHaveCount(0)
     }
 
     await expect(page.getByText("3 members, 1 owner", { exact: true }))
@@ -99,6 +100,53 @@ test.describe("the showcase cards", () => {
       .toBeVisible()
     await expect(page.getByRole("combobox", { name: "Role for Maya Chen" }))
       .toContainText("Owner")
+  })
+
+  test("transfer: update caps the team at 4 and keeps the owner", async ({ page }) => {
+    await open(page, "/")
+
+    const card = page.locator("[data-demo='showcase-transfer']")
+    const available = card.getByRole("listbox", { name: "Available" })
+    const assigned = card.getByRole("listbox", { name: "Assigned" })
+    const status = card.getByRole("status")
+    const assign = card.getByRole("button", { name: "Assign selected" })
+    const remove = card.getByRole("button", { name: "Remove selected" })
+
+    const pick = (name: string) => card.getByRole("option", { name }).click()
+
+    const expectState = async (team: ReadonlyArray<string>, text: string) => {
+      await expect(assigned.getByRole("option")).toContainText(team)
+      await expect(available.getByRole("option")).toHaveCount(7 - team.length)
+      await expect(card.getByTestId("count")).toHaveText(
+        `${team.length} of 4 assigned`
+      )
+      await expect(status).toHaveText(text)
+    }
+
+    await expectState(["Ada", "Grace"], "Assign up to 4 people.")
+    await pick("Alan Turing")
+    await pick("Barbara Liskov")
+    await assign.click()
+    await expectState(
+      ["Ada", "Grace", "Alan", "Barbara"],
+      "Assigned Alan Turing and Barbara Liskov."
+    )
+    await card.getByRole("option", { name: "Edsger Dijkstra" }).focus()
+    await page.keyboard.press("Enter")
+    await expectState(
+      ["Ada", "Grace", "Alan", "Barbara"],
+      "Nobody moved: at most 4 people can be assigned, and this would make 5."
+    )
+    await pick("Ada Lovelace")
+    await remove.click()
+    await expectState(
+      ["Ada", "Grace", "Alan", "Barbara"],
+      "Nobody moved: Ada Lovelace is the owner and can't be removed."
+    )
+    await pick("Ada Lovelace")
+    await pick("Grace Hopper")
+    await remove.click()
+    await expectState(["Ada", "Alan", "Barbara"], "Removed Grace Hopper.")
   })
 
   test("usage: update caps seats at 25 and storage at the plan", async ({ page }) => {
@@ -233,6 +281,8 @@ test("the agent prompt button copies the prompt", async ({ page, context }) => {
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible()
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain("/llms-full.txt")
+  expect(await page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("create-widget.md")
 })
 
 test.describe("on a phone", () => {

@@ -29,6 +29,7 @@ const Live = <Msg>(h: Html.H<Msg>, name: string, className = "") => {
 const showcase = [
   "showcase-settings",
   "showcase-team",
+  "showcase-transfer",
   "showcase-verify",
   "showcase-schedule",
   "showcase-command",
@@ -116,11 +117,13 @@ export const HomePage = Html.component({
             .class(
               "from-foreground via-foreground to-foreground/65 max-w-4xl bg-linear-to-b bg-clip-text text-4xl leading-tight font-semibold tracking-tight text-balance text-transparent lg:leading-[1.1] xl:text-6xl xl:tracking-tighter"
             )
-            .children("ui-sdk's components, with your Effect Model in charge"),
+            .children(
+              "Build your own Effect UI components, with your coding agent"
+            ),
           h.p.class(
             "text-foreground/80 max-w-2xl text-base text-balance sm:text-lg"
           ).children(
-            "ui-effect-sdk is the glue: it binds each of ui-sdk's 56 entries to Effect UI. ui-sdk handles keyboard, focus, ARIA and the agent bridge. Your update decides each value, whether a person or an agent asked. Hand your agent this foundation and build the rest."
+            "ui-effect-sdk is the glue between Effect UI and ui-sdk. Your agent gets typed bindings for ui-sdk's 56 entries, and recipes for styled components and new widgets. ui-sdk handles keyboard, focus and ARIA. Your update decides every change, whether a person or an agent asked."
           ),
           h.div.class("mt-4 w-full max-w-xl text-left").children(
             CommandLine(h, {
@@ -180,7 +183,7 @@ export const HomePage = Html.component({
             ),
             h.p.class("text-muted-foreground mx-auto max-w-xl text-balance")
               .children(
-                "Each card is an Effect UI Component with its own Model, styled with ui-sdk's example CSS. Try them."
+                "Each card is an Effect UI Component with its own Model. Try them."
               )
           ),
           h.div

@@ -45,8 +45,12 @@ Input.text(h, {
 **Several keys.** Pipe more than one combinator:
 `Tree(h).pipe(Tree.value(...), Tree.expanded(...), Tree.checked(...))`.
 
-**Your own elements.** `controlled` and `decoded` bind a component you built
-with `@ui-sdk/core` the same way.
+## Your own elements
+
+`controlled` and `decoded` bind a widget you built with `@ui-sdk/core` the same
+way. Your agent's recipe is in the package, at
+`skills/ui-effect-sdk/references/create-widget.md`: a whole stepper, from its
+primitive to its binding.
 
 ## Who asked
 

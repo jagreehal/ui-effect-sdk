@@ -1,7 +1,7 @@
 {
   "name": "ui-effect-sdk",
   "version": "0.1.4",
-  "description": "ui-sdk's accessible components in Effect UI, with the Effect Model as the only source of truth. Generated from @ui-sdk/web's custom-elements.json.",
+  "description": "Build your own Effect UI components with your coding agent: typed bindings for ui-sdk's 56 entries, recipes for styled components and new widgets, and your Effect Model in charge.",
   "keywords": [
     "effect",
     "effect-ui",
@@ -14,7 +14,9 @@
     "url": "git+https://github.com/jagreehal/ui-effect-sdk.git"
   },
   "license": "Apache-2.0",
-  "sideEffects": false,
+  "sideEffects": [
+    "./example/**"
+  ],
   "type": "module",
   "exports": {
     "./package.json": "./package.json",

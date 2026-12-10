@@ -60,7 +60,7 @@ const pages = (base: string): ReadonlyArray<Page> => [
 const intro = [
   "# ui-effect-sdk",
   "",
-  "> The glue between Effect UI and ui-sdk: ui-sdk's accessible web components as Effect UI bindings, with the Effect Model as the only source of truth. Build styled components, design systems and new widgets on top; don't re-implement keyboard, focus, ARIA or popups, ui-sdk owns them.",
+  "> The glue between Effect UI and ui-sdk: ui-sdk's accessible web components as Effect UI bindings, with the Effect Model as the only source of truth. It's for coding agents to build on: styled components, design systems and widgets ui-sdk doesn't ship; don't re-implement keyboard, focus, ARIA or popups, ui-sdk owns them.",
   ""
 ]
 

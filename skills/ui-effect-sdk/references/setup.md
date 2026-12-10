@@ -21,7 +21,7 @@ Then the tools, at the versions ui-effect-sdk is tested with:
 
 ```sh
 pnpm add -D typescript@^7.0.2 vite@^8.4.2 vitest@^5.1.2 @effect/vitest@^4.2.1 @playwright/test@^1.65.2
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 ```
 
 Run tools with `pnpm exec` (or your package manager's exec), not `npx`: npx
@@ -89,7 +89,7 @@ export default defineConfig({ test: { include: ["src/**/*.test.ts"] } })
 
 ## Playwright
 
-Playwright starts Vite itself and drives the page in Chromium:
+Playwright starts Vite itself and drives the page in all three browsers:
 
 ```ts playwright.config.ts
 import { defineConfig, devices } from "@playwright/test"
@@ -97,7 +97,11 @@ import { defineConfig, devices } from "@playwright/test"
 export default defineConfig({
   testDir: "e2e",
   use: { baseURL: "http://localhost:5179" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } }
+  ],
   webServer: {
     command: "pnpm exec vite --port 5179 --strictPort",
     url: "http://localhost:5179",

@@ -59,6 +59,7 @@
 @import "./ui-sdk/components/trigger-menu.css";
 @import "./ui-sdk/components/waterfall.css";
 @import "./motion.css";
+@import "../../example/src/transfer-list/transfer-list.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -185,6 +186,36 @@
     display: flex;
     justify-content: flex-end;
     gap: var(--space-2);
+  }
+}
+
+/* The transfer list in the site's theme, stacked to fit a card. */
+:root {
+  --transfer-surface: var(--card);
+  --transfer-panel: var(--card);
+  --transfer-text: var(--foreground);
+  --transfer-muted: var(--muted-foreground);
+  --transfer-border: var(--input);
+  --transfer-accent: var(--primary);
+  --transfer-on-accent: var(--primary-foreground);
+  --transfer-danger: var(--destructive);
+  --transfer-danger-surface: transparent;
+}
+
+[data-example="showcase/showcase-transfer"] {
+  font-size: 0.875rem;
+
+  & transfer-list {
+    grid-template-columns: 1fr;
+  }
+
+  & :is(transfer-list-available, transfer-list-assigned) {
+    height: auto;
+    min-height: 4.5rem;
+  }
+
+  & .moves {
+    flex-direction: row;
   }
 }
 

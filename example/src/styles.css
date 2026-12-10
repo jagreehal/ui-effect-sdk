@@ -60,3 +60,4 @@ ui-token-input-editor { display: block; min-height: 2rem; border: 1px solid #999
 .shop ui-drawer-title { font-weight: 600; }
 .shop ui-drawer-content ul { margin: 0; padding: 0; list-style: none; }
 .shop ui-drawer-content li { display: flex; justify-content: space-between; }
+.team { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; }

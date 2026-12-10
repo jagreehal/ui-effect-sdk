@@ -22,7 +22,8 @@ export const agentPrompt = (origin: string): string =>
     "Build new components by composing the bindings. Leave keyboard, focus, ARIA and popups to ui-sdk.",
     `For a styled component in the app's look, follow the skill's compose-component recipe (node_modules/ui-effect-sdk/skills/ui-effect-sdk/references/compose-component.md): one file per entry that re-exports the binding and exports styled parts taking (h, { class }). Copy the shape of ${origin}${
       fileHref("r/tree.json")
-    }.`
+    }.`,
+    "For a widget ui-sdk doesn't ship, like a stepper or a transfer list, follow create-widget.md in the same folder: a primitive with @ui-sdk/core, its custom elements, then a binding with controlled or decoded."
   ].join("\n")
 
 const CopyPromptMessage = UiSchema.TaggedEnum({

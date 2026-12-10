@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "The glue between Effect UI and ui-sdk: ui-sdk's elements, with your Effect Model in charge."
+description: "Build your own Effect UI components with your coding agent: typed bindings for ui-sdk, with your Effect Model in charge."
 ---
 
 # ui-effect-sdk docs
@@ -10,7 +10,8 @@ ui-effect-sdk is the glue between [Effect UI](https://ui.effect.website) and
 UI, and your Model holds the state: `update` decides each `value`,
 `checked` and `open`, whether a person or an agent asked. Your coding agent
 gets everything it needs to build the rest on top: styled components, a design
-system, new widgets.
+system, and [new widgets](controlling-state.md#your-own-elements) ui-sdk
+doesn't ship.
 
 An independent project. Not affiliated with Effect or Vercel.
 
@@ -40,14 +41,15 @@ pages and adds the rules and tests an app needs. With pnpm 12,
 In the ui-effect-sdk repository, `pnpm dev` serves the examples on
 http://localhost:5173:
 
-| Page                | Shows                                                                                          | Source                       |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------- |
-| `/`                 | Payment: Select, Switch, Slider, Input and Dialog, with refused, clamped and rewritten changes | `example/src/Payment.ts`     |
-| `/preferences.html` | Accordion, Checkbox, Toggle, Tabs, Radio Group, Popover, Combobox, Number Input, Textarea      | `example/src/Preferences.ts` |
-| `/schedule.html`    | Calendar, Date Picker, Drawer, Carousel, Command, Token Input                                  | `example/src/Schedule.ts`    |
-| `/workspace.html`   | Menu, Tree, Number Input                                                                       | `example/src/Workspace.ts`   |
-| `/shop.html`        | Drawer, with a shop's products and cart loaded by queries and added to by a Command            | `example/src/Shop.ts`        |
-| `/ssr.html`         | Payment, server-rendered and hydrated (run `pnpm prerender` first)                             | `example/src/ssr-main.ts`    |
+| Page                  | Shows                                                                                          | Source                       |
+| --------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------- |
+| `/`                   | Payment: Select, Switch, Slider, Input and Dialog, with refused, clamped and rewritten changes | `example/src/Payment.ts`     |
+| `/preferences.html`   | Accordion, Checkbox, Toggle, Tabs, Radio Group, Popover, Combobox, Number Input, Textarea      | `example/src/Preferences.ts` |
+| `/schedule.html`      | Calendar, Date Picker, Drawer, Carousel, Command, Token Input                                  | `example/src/Schedule.ts`    |
+| `/workspace.html`     | Menu, Tree, Number Input                                                                       | `example/src/Workspace.ts`   |
+| `/shop.html`          | Drawer, with a shop's products and cart loaded by queries and added to by a Command            | `example/src/Shop.ts`        |
+| `/transfer-list.html` | A transfer list, a widget ui-sdk doesn't ship, built with `@ui-sdk/core` and `controlled`      | `example/src/ProjectTeam.ts` |
+| `/ssr.html`           | Payment, server-rendered and hydrated (run `pnpm prerender` first)                             | `example/src/ssr-main.ts`    |
 
 Each page puts ui-sdk's agent bridge on `globalThis.agent` and shows Effect UI's
 DevTools, so you can drive it from the console and watch each message.
