@@ -1,6 +1,6 @@
 {
   "name": "ui-effect-sdk",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Build your own Effect UI components with your coding agent: typed bindings for ui-sdk's 56 entries, recipes for styled components and new widgets, and your Effect Model in charge.",
   "keywords": [
     "effect",

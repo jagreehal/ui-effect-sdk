@@ -1,5 +1,14 @@
 # ui-effect-sdk
 
+## 0.2.0
+
+### Minor Changes
+
+- 96f3c05: The skill's recipe for a widget ui-sdk doesn't ship now builds a whole stepper: its primitive, its custom elements and its binding, with what the Model changes inside a primitive. The README, docs and site lead with building your own components with your coding agent.
+- 96f3c05: `Autocomplete.text` binds an Autocomplete's text and keeps the caret where someone types, and the suggestions open as they do. `Autocomplete.value` moves the caret to the end after each edit, so keep it for an `update` that refuses text.
+  
+  The Date Picker page says how `update` closes the calendar when someone picks a day. ui-sdk doesn't once the Model controls `value`.
+
 ## 0.1.4
 
 ### Patch Changes
