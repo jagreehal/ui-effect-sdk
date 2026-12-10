@@ -9,7 +9,8 @@ const crossBrowser = [
   "contract.spec.ts",
   "token-input.spec.ts",
   "text-editing.spec.ts",
-  "combos.spec.ts"
+  "combos.spec.ts",
+  "transfer-list.spec.ts"
 ]
 
 export default defineConfig({

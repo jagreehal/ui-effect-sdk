@@ -99,13 +99,14 @@ export const Notifications = Html.component({
 
 ## 3. Bind each kind of key
 
-| Key                                                                           | How                                                                                                                                |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Typed (`checked`, `open`, `pressed`, `page`, ...)                             | `Switch.checked(model.x, (x) => Message.Changed({ x }))`                                                                           |
-| Untyped (Select, Combobox, Calendar, Date Picker, Listbox, Token Input value) | `Select.value(Role, model.role, (role) => Message.ChoseRole({ role }))`, where `Role` is a Schema such as `Schema.Literals([...])` |
-| Typed, but wider than you need                                                | `Slider.value.as(Schema.Finite, model.amount, (amount) => Message.SetAmount({ amount }))`                                          |
-| Text in `Input`, `PasswordInput`, `Textarea`                                  | `Input.text(h, { input: h.input.attr("aria-label", "Reference"), value: model.reference, onChange })`                              |
-| Several keys on one element                                                   | `Tree(h).pipe(Tree.value(...), Tree.expanded(...), Tree.checked(...))`                                                             |
+| Key                                                                           | How                                                                                                                                                                                  |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Typed (`checked`, `open`, `pressed`, `page`, ...)                             | `Switch.checked(model.x, (x) => Message.Changed({ x }))`                                                                                                                             |
+| Untyped (Select, Combobox, Calendar, Date Picker, Listbox, Token Input value) | `Select.value(Role, model.role, (role) => Message.ChoseRole({ role }))`, where `Role` is a Schema such as `Schema.Literals([...])`                                                   |
+| Typed, but wider than you need                                                | `Slider.value.as(Schema.Finite, model.amount, (amount) => Message.SetAmount({ amount }))`                                                                                            |
+| Text in `Input`, `PasswordInput`, `Textarea`                                  | `Input.text(h, { input: h.input.attr("aria-label", "Reference"), value: model.reference, onChange })`                                                                                |
+| Text in an Autocomplete                                                       | `Autocomplete.text(h, { input: h.input, value: model.city, onChange, children: (input) => [AutocompleteInput(h)(input), ...] })`; `Autocomplete.value` only if `update` refuses text |
+| Several keys on one element                                                   | `Tree(h).pipe(Tree.value(...), Tree.expanded(...), Tree.checked(...))`                                                                                                               |
 
 A value the Schema rejects sends no message and logs a console error, so the
 element keeps the Model's value. A Combobox's search text (`query`) and a

@@ -38,6 +38,8 @@ to define its elements. With server rendering, import them after
 - **Untyped values take a Schema**: Select, Combobox, Calendar, Date Picker,
   Listbox and Token Input. `.as(schema, ...)` narrows a typed key, like a
   one-thumb Slider's `number | number[]`.
+- **Autocomplete** text takes `Autocomplete.text`, which keeps the caret. Keep
+  `Autocomplete.value` for an `update` that refuses text.
 - **Text fields** (`Input`, `PasswordInput`, `Textarea`) take their native
   control: `Input.text(h, { input: h.input, value, onChange })`.
 - **Compose the parts in ui-sdk's order.** Each component page shows the tree,
@@ -52,6 +54,8 @@ to define its elements. With server rendering, import them after
   entry, in the registry's shape.
 - **A new widget** that ui-sdk doesn't ship: build it with `@ui-sdk/core`, then
   bind it with `controlled` and `decoded` from `ui-effect-sdk`.
+  `skills/ui-effect-sdk/references/create-widget.md` builds one, start to
+  finish.
 
 ## Verify
 

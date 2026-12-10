@@ -58,9 +58,10 @@ element matches the Model. It fails on any console or page error.
 
 `pnpm test:browsers` runs the suites where browsers differ in Firefox and
 WebKit: the contract suite, typing and the caret
-(`example/e2e/text-editing.spec.ts`, `token-input.spec.ts`) and the
-combinations (`combos.spec.ts`). The five example page suites run in
-Chromium only.
+(`example/e2e/text-editing.spec.ts`, `token-input.spec.ts`), the
+combinations (`combos.spec.ts`) and the transfer list, whose keyboard, focus
+and drag are this repo's (`transfer-list.spec.ts`). The other example page
+suites run in Chromium only.
 
 - **Every controlled key:** `pnpm test:contract`
   (`example/e2e/contract.spec.ts`) reads the keys from ui-sdk's manifest the
@@ -90,6 +91,10 @@ Chromium only.
 - **Server rendering:** `example/src/ssr.test.ts` checks that the Payment,
   Preferences, Workspace and Schedule pages hydrate without rebuilding a node.
   The Payment suite also runs on the page `pnpm prerender` builds.
+
+`pnpm eval` is separate: it has coding agents build things with the package and
+grades them. It costs money and CI doesn't run it; see
+[`evals/README.md`](evals/README.md).
 
 ## Browser notes
 

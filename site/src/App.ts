@@ -10,7 +10,7 @@ import { Head } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 
 const description =
-  "The glue between Effect UI and ui-sdk: accessible components with the Effect Model as the only source of truth."
+  "Build your own Effect UI components with your coding agent: typed bindings for ui-sdk and recipes for new widgets, with your Effect Model in charge."
 
 /**
  * The site. Every page is prerendered and every link loads a page, so the
@@ -29,7 +29,7 @@ export const App = Html.component({
     Head.title(
       props.route._tag === "NotFound"
         ? "Page not found | ui-effect-sdk"
-        : "ui-effect-sdk: Effect UI bindings for ui-sdk"
+        : "ui-effect-sdk: build your own Effect UI components"
     ),
     Head.titleTemplate((title) => `${title} | ui-effect-sdk`),
     HtmlHead.meta({ name: "description", content: description })

@@ -101,6 +101,8 @@ export interface Mount {
   readonly initial: unknown
   readonly rewrite: unknown
   readonly mode: "refuse" | "accept" | "rewrite"
+  /** Binds the value with `.text`, like `Autocomplete.text`, not `.value`. */
+  readonly nestedText?: boolean | undefined
   /** Properties set on the element once it mounts, like a list's `items`. */
   readonly props?: object | undefined
 }
@@ -177,6 +179,8 @@ interface Context {
   readonly subject: Element | null
   readonly h: unknown
   readonly value: unknown
+  /** A nested text field's native input, and how it renders with the Model's value. */
+  readonly field?: { readonly node: Element; readonly view: unknown }
 }
 
 const onChange = (requested: unknown) => Message.Requested({ value: requested })
@@ -192,7 +196,9 @@ const renderAll = (
   nodes: Iterable<ChildNode>
 ): Array<unknown> =>
   [...nodes].flatMap((node) => {
-    const rendered = render(context, node)
+    const rendered = node === context.field?.node
+      ? context.field.view
+      : render(context, node)
 
     return rendered === undefined ? [] : [rendered]
   })
@@ -219,7 +225,38 @@ const renderTextField = (context: Context, node: Element): Builder => {
   )
 }
 
+// The same, for a native control inside a part.
+const renderNestedTextField = (context: Context, node: Element): Builder => {
+  const native = node.querySelector("input")
+
+  const binding = bindingOf(node.localName) as unknown as {
+    text(h: unknown, field: unknown): Builder
+  }
+
+  if (native === null) {
+    throw new Error(`<${node.localName}> needs an <input> in its case`)
+  }
+
+  return withAttrs(
+    node,
+    binding.text(context.h, {
+      input: renderAll(context, [native])[0],
+      value: context.value,
+      onChange,
+      children: (view: unknown) =>
+        renderAll(
+          { ...context, field: { node: native, view } },
+          node.childNodes
+        )
+    })
+  )
+}
+
 const renderSubject = (context: Context, node: Element): Builder => {
+  if (context.config.nestedText === true) {
+    return renderNestedTextField(context, node)
+  }
+
   if (textFields.has(node.localName) && context.config.key === "value") {
     return renderTextField(context, node)
   }

@@ -28,7 +28,7 @@ export const entries = ["date-picker"]
 const Due = Schema.NullOr(Schema.String)
 
 const Message = UiSchema.TaggedEnum({
-  PickedDueDate: { due: Due, source: Schema.String },
+  PickedDueDate: { due: Due, reason: Schema.String, source: Schema.String },
   ToggledCalendar: { open: Schema.Boolean }
 })
 
@@ -43,8 +43,14 @@ export const Demo = Html.component({
 }).make({
   init: () => ({ due: "2026-10-16", open: false, source: "none yet" }),
   update: {
-    PickedDueDate: ($, { due, source }) =>
-      $.evolve({ due: () => due, source: () => source }),
+    // Picking a day closes the calendar. ui-sdk only closes it for a change it
+    // made itself, and here update makes every change.
+    PickedDueDate: ($, { due, reason, source }) =>
+      $.evolve({
+        due: () => due,
+        open: (open) => reason === "item-press" ? false : open,
+        source: () => source
+      }),
     ToggledCalendar: ($, { open }) => $.evolve({ open: () => open })
   },
   view: (h, model) =>
@@ -55,7 +61,8 @@ export const Demo = Html.component({
           DatePicker.value(
             Due,
             model.due,
-            (due, { source }) => Message.PickedDueDate({ due, source })
+            (due, { reason, source }) =>
+              Message.PickedDueDate({ due, reason, source })
           ),
           DatePicker.open(
             model.open,

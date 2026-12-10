@@ -56,7 +56,12 @@ const loaders = new Map<string, () => Promise<object>>([
   ["tooltip", () => import("@ui-sdk/web/tooltip")],
   ["tree", () => import("@ui-sdk/web/tree")],
   ["trigger-menu", () => import("@ui-sdk/web/trigger-menu")],
-  ["waterfall", () => import("@ui-sdk/web/waterfall")]
+  ["waterfall", () => import("@ui-sdk/web/waterfall")],
+  // Not ui-sdk's: the widget example/src/transfer-list/ builds.
+  [
+    "transfer-list",
+    () => import("../../example/src/transfer-list/elements.ts")
+  ]
 ])
 
 /** Defines the elements of the given entries, such as `["switch", "field"]`. */

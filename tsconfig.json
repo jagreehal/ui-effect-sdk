@@ -30,6 +30,7 @@
     "scripts",
     "test",
     "example",
+    "evals/run.ts",
     "vitest.config.ts",
     "oxlint.config.ts",
     "playwright.config.ts"

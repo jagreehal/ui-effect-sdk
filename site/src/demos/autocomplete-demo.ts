@@ -27,7 +27,7 @@ const cities = [
 ]
 
 const Message = UiSchema.TaggedEnum({
-  TypedCity: { city: Schema.String, source: Schema.String },
+  ChangedCity: { city: Schema.String, source: Schema.String },
   ToggledOpen: { open: Schema.Boolean }
 })
 
@@ -42,24 +42,20 @@ export const Demo = Html.component({
 }).make({
   init: () => ({ city: "", open: false, source: "none yet" }),
   update: {
-    TypedCity: ($, { city, source }) =>
+    ChangedCity: ($, { city, source }) =>
       $.evolve({ city: () => city, source: () => source }),
     ToggledOpen: ($, { open }) => $.evolve({ open: () => open })
   },
   view: (h, model) =>
     h.div.attr("data-slot", "stack").children(
-      Autocomplete(h)
-        .pipe(
-          Autocomplete.value(
-            model.city,
-            (city, { source }) => Message.TypedCity({ city, source })
-          ),
-          Autocomplete.open(model.open, (open) => Message.ToggledOpen({ open }))
-        )
-        .children(
+      Autocomplete.text(h, {
+        input: h.input.attr("placeholder", "e.g. Lisbon"),
+        value: model.city,
+        onChange: (city, { source }) => Message.ChangedCity({ city, source }),
+        children: (input) => [
           h.div.attr("data-slot", "stack").children(
             AutocompleteLabel(h)("Office city"),
-            AutocompleteInput(h)(h.input.attr("placeholder", "e.g. Lisbon"))
+            AutocompleteInput(h)(input)
           ),
           AutocompleteContent(h)(
             AutocompleteEmpty(h)("No cities found."),
@@ -69,6 +65,10 @@ export const Demo = Html.component({
               )
             )
           )
+        ]
+      })
+        .pipe(
+          Autocomplete.open(model.open, (open) => Message.ToggledOpen({ open }))
         ),
       h.output.attr("data-slot", "output").children(
         `Model: "${model.city}", ${

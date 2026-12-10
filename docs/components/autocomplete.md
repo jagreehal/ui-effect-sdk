@@ -47,26 +47,30 @@ ui-autocomplete
 
 Name the input, then put suggestions in a list inside the popup. `ui-autocomplete-input` wraps a native input. Each suggestion needs a unique value.
 
+**In Effect UI:** bind the text with `Autocomplete.text(h, { input: h.input, value, onChange, children: (input) => [AutocompleteInput(h)(input), ...] })`. The caret stays where someone types, and the suggestions open as they do.
+
+Use `Autocomplete.value` only when `update` refuses some text. Every change waits for `update`, so a refused one leaves no trace, but the caret moves to the end after each edit and typing doesn't open the suggestions. Open them in `update` when the handler's `reason` is `"input-change"`.
+
 ## Bindings
 
-| Binding                  | Element                         | Controlled by the Model                                                        |
-| ------------------------ | ------------------------------- | ------------------------------------------------------------------------------ |
-| `Autocomplete`           | `<ui-autocomplete>`             | `Autocomplete.value`: `Schema.String`<br>`Autocomplete.open`: `Schema.Boolean` |
-| `AutocompleteLabel`      | `<ui-autocomplete-label>`       | –                                                                              |
-| `AutocompleteInput`      | `<ui-autocomplete-input>`       | –                                                                              |
-| `AutocompleteTrigger`    | `<ui-autocomplete-trigger>`     | –                                                                              |
-| `AutocompleteClear`      | `<ui-autocomplete-clear>`       | –                                                                              |
-| `AutocompleteContent`    | `<ui-autocomplete-content>`     | –                                                                              |
-| `AutocompleteList`       | `<ui-autocomplete-list>`        | –                                                                              |
-| `AutocompleteItem`       | `<ui-autocomplete-item>`        | –                                                                              |
-| `AutocompleteItemText`   | `<ui-autocomplete-item-text>`   | –                                                                              |
-| `AutocompleteItemIcon`   | `<ui-autocomplete-item-icon>`   | –                                                                              |
-| `AutocompleteGroup`      | `<ui-autocomplete-group>`       | –                                                                              |
-| `AutocompleteGroupLabel` | `<ui-autocomplete-group-label>` | –                                                                              |
-| `AutocompleteSeparator`  | `<ui-autocomplete-separator>`   | –                                                                              |
-| `AutocompleteEmpty`      | `<ui-autocomplete-empty>`       | –                                                                              |
-| `AutocompleteStatus`     | `<ui-autocomplete-status>`      | –                                                                              |
-| `AutocompleteArrow`      | `<ui-autocomplete-arrow>`       | –                                                                              |
+| Binding                  | Element                         | Controlled by the Model                                                                                                        |
+| ------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `Autocomplete`           | `<ui-autocomplete>`             | `Autocomplete.value`: `Schema.String`<br>`Autocomplete.open`: `Schema.Boolean`<br>`Autocomplete.text`, with a native `<input>` |
+| `AutocompleteLabel`      | `<ui-autocomplete-label>`       | –                                                                                                                              |
+| `AutocompleteInput`      | `<ui-autocomplete-input>`       | –                                                                                                                              |
+| `AutocompleteTrigger`    | `<ui-autocomplete-trigger>`     | –                                                                                                                              |
+| `AutocompleteClear`      | `<ui-autocomplete-clear>`       | –                                                                                                                              |
+| `AutocompleteContent`    | `<ui-autocomplete-content>`     | –                                                                                                                              |
+| `AutocompleteList`       | `<ui-autocomplete-list>`        | –                                                                                                                              |
+| `AutocompleteItem`       | `<ui-autocomplete-item>`        | –                                                                                                                              |
+| `AutocompleteItemText`   | `<ui-autocomplete-item-text>`   | –                                                                                                                              |
+| `AutocompleteItemIcon`   | `<ui-autocomplete-item-icon>`   | –                                                                                                                              |
+| `AutocompleteGroup`      | `<ui-autocomplete-group>`       | –                                                                                                                              |
+| `AutocompleteGroupLabel` | `<ui-autocomplete-group-label>` | –                                                                                                                              |
+| `AutocompleteSeparator`  | `<ui-autocomplete-separator>`   | –                                                                                                                              |
+| `AutocompleteEmpty`      | `<ui-autocomplete-empty>`       | –                                                                                                                              |
+| `AutocompleteStatus`     | `<ui-autocomplete-status>`      | –                                                                                                                              |
+| `AutocompleteArrow`      | `<ui-autocomplete-arrow>`       | –                                                                                                                              |
 
 ## Styling hooks
 

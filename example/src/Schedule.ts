@@ -67,7 +67,7 @@ export const ScheduleModel = Schema.Struct({
 export const ScheduleMessage = UiSchema.TaggedEnum({
   PickedDay: { day: Date, source: Schema.String },
   ShowedMonth: { month: Schema.String, source: Schema.String },
-  PickedDue: { due: Date, source: Schema.String },
+  PickedDue: { due: Date, reason: Schema.String, source: Schema.String },
   OpenedPicker: { open: Schema.Boolean, source: Schema.String },
   OpenedDrawer: {
     open: Schema.Boolean,
@@ -114,13 +114,17 @@ export const Schedule = Html.component({
       $,
       { month }
     ) => (month > "2027-01" ? $.model : $.evolve({ month: () => month })),
-    // Refused: nothing due before December.
+    // Refused: nothing due before December, and the picker stays open. Picking
+    // any other day closes it.
     PickedDue: (
       $,
-      { due }
+      { due, reason }
     ) => (due !== null && due < FIRST_DAY
       ? $.model
-      : $.evolve({ due: () => due })),
+      : $.evolve({
+        due: () => due,
+        pickerOpen: (open) => reason === "item-press" ? false : open
+      })),
     OpenedPicker: ($, { open }) => $.evolve({ pickerOpen: () => open }),
     // Refused: an outside press doesn't close the drawer; Escape and Done do.
     OpenedDrawer: ($, { open, reason }) =>
@@ -170,7 +174,8 @@ export const Schedule = Html.component({
           DatePicker.value(
             Date,
             model.due,
-            (due, { source }) => ScheduleMessage.PickedDue({ due, source })
+            (due, { reason, source }) =>
+              ScheduleMessage.PickedDue({ due, reason, source })
           ),
           DatePicker.open(
             model.pickerOpen,

@@ -180,6 +180,26 @@ export interface TextField<Msg, N> {
 }
 
 /**
+ * What `Autocomplete.text` takes: a `TextField` whose native `input` sits
+ * inside a part. `children` gets that input with the Model's value on it, to
+ * place in the part that holds it.
+ *
+ * The Model writes the element's value and the native input, and no change is
+ * canceled, so `update` has to accept the text: a refused edit would stay in
+ * the element.
+ *
+ * @stability experimental
+ */
+export interface NestedTextField<Msg, N> {
+  readonly input: N
+  readonly value: string
+  readonly onChange: OnChange<string, Msg>
+  readonly children: (
+    input: View.Input<Msg, never>
+  ) => ReadonlyArray<View.Input<Msg, never>>
+}
+
+/**
  * A native text control Effect UI controls: `h.input` or `h.textarea`.
  *
  * @stability experimental

@@ -13,7 +13,13 @@ import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { byEntry, version } from "./elements.ts"
 import type { Element, Key, ManifestEvent } from "./manifest.ts"
-import { changeValue, pascal, textFields, valueSchema } from "./manifest.ts"
+import {
+  changeValue,
+  nestedTextFields,
+  pascal,
+  textFields,
+  valueSchema
+} from "./manifest.ts"
 import {
   Acknowledged,
   compare,
@@ -103,7 +109,11 @@ const combinator = (el: Element, key: Key): string => {
     ? `Binds \`${key.property}\` to the Model; \`schema\` decodes what <${name}> sends.`
     : `Binds \`${key.property}\` to the Model: \`${name}(h).pipe(${name}.${key.property}(model.x, (x) => Msg.Changed({ x })))\`.`
 
-  return `${doc(what, "  ")}\n  ${key.property}: ${body}`
+  const caret = nestedTextFields.has(el.tag) && key.property === "value"
+    ? ` For an \`update\` that can refuse text: it moves the caret to the end after each edit, which \`${name}.text\` doesn't.`
+    : ""
+
+  return `${doc(`${what}${caret}`, "  ")}\n  ${key.property}: ${body}`
 }
 
 const textMethod = (name: string, native: string): string => `${
@@ -117,10 +127,23 @@ const textMethod = (name: string, native: string): string => `${
       .on("valuechange", ({ reason, source, value }) => field.onChange(value, { reason, source }))
       .children(field.input.value(field.value), ...(field.children ?? []))`
 
+const nestedTextMethod = (name: string): string => `${
+  doc(
+    `The text the Model owns, with its own <input>: \`${name}.text(h, { input: h.input, value, onChange, children: (input) => [${name}Input(h)(input), ...] })\`. For an \`update\` that accepts every text: edits aren't canceled, so the caret stays where the person typed and the suggestions open. If \`update\` refuses text, use \`${name}.value\`.`,
+    "  "
+  )
+}
+  text: <Msg, N extends NativeText<Msg>>(h: Html.H<Msg>, field: NestedTextField<Msg, N>) =>
+    ${name}Element(h)
+      .prop("value", field.value)
+      .on("valuechange", ({ reason, source, value }) => field.onChange(value, { reason, source }))
+      .children(...field.children(field.input.value(field.value)))`
+
 const element = (el: Element): string => {
   const methods = [
     ...el.keys.map((key) => combinator(el, key)),
-    ...(el.native === undefined ? [] : [textMethod(el.name, el.native)])
+    ...(el.native === undefined ? [] : [textMethod(el.name, el.native)]),
+    ...(nestedTextFields.has(el.tag) ? [nestedTextMethod(el.name)] : [])
   ]
 
   const consts = schemaConsts(el).map((line) => `${line}\n\n`).join("")
@@ -175,6 +198,9 @@ const header = (
       : []),
     ...(any((el) => el.native !== undefined)
       ? [`import type { NativeText, TextField } from "../Controlled.ts"`]
+      : []),
+    ...(any((el) => nestedTextFields.has(el.tag))
+      ? [`import type { NativeText, NestedTextField } from "../Controlled.ts"`]
       : []),
     ``
   ]
@@ -380,7 +406,10 @@ const keyCell = (el: Element): string =>
     }),
     ...(el.native === undefined
       ? []
-      : [`\`${el.name}.text\`, with a native \`<${el.native}>\``])
+      : [`\`${el.name}.text\`, with a native \`<${el.native}>\``]),
+    ...(nestedTextFields.has(el.tag)
+      ? [`\`${el.name}.text\`, with a native \`<input>\``]
+      : [])
   ].join("<br>")
 
 const titleOf = (entry: string): string =>
@@ -417,6 +446,19 @@ const plainSentence = (el: Element | undefined): string => {
 // Effect UI puts a <template>'s children on the element, not in its content.
 const templateNote =
   "**In Effect UI:** the children of `h.el(\"template\")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`)."
+
+// ui-sdk opens or closes these only after a change nothing cancels, and a
+// binding cancels every change, so update does it.
+const openNotes: ReadonlyMap<string, string> = new Map([
+  [
+    "autocomplete",
+    "**In Effect UI:** bind the text with `Autocomplete.text(h, { input: h.input, value, onChange, children: (input) => [AutocompleteInput(h)(input), ...] })`. The caret stays where someone types, and the suggestions open as they do.\n\nUse `Autocomplete.value` only when `update` refuses some text. Every change waits for `update`, so a refused one leaves no trace, but the caret moves to the end after each edit and typing doesn't open the suggestions. Open them in `update` when the handler's `reason` is `\"input-change\"`."
+  ],
+  [
+    "date-picker",
+    "**In Effect UI:** once the Model controls `value`, picking a day doesn't close the calendar by itself. Bind `open` too, and close it in `update`: `DatePicker.value`'s handler gets `reason: \"item-press\"` when someone picks a day, so set `open` to `false` for that reason."
+  ]
+])
 
 const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
   const usedBy = examples.filter((e) =>
@@ -455,6 +497,7 @@ const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
     ...(elements.some((el) => rootText(el).includes("── template"))
       ? [templateNote, ""]
       : []),
+    ...[openNotes.get(entry) ?? []].flat().flatMap((note) => [note, ""]),
     "## Bindings",
     "",
     "| Binding | Element | Controlled by the Model |",

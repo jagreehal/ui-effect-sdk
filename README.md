@@ -5,8 +5,13 @@
 <h1 align="center">ui-effect-sdk</h1>
 
 <p align="center">
-  <a href="https://ui-sdk.dev">ui-sdk</a>'s accessible components for
-  <a href="https://ui.effect.website">Effect UI</a>, with your Effect Model in charge.
+  <strong>Build your own Effect UI components, with your coding agent.</strong>
+</p>
+
+<p align="center">
+  The glue between <a href="https://ui.effect.website">Effect UI</a> and
+  <a href="https://ui-sdk.dev">ui-sdk</a>: typed bindings, and recipes your agent follows to<br />
+  build styled components and new widgets, with your Effect Model in charge.
 </p>
 
 <p align="center">
@@ -26,16 +31,26 @@
 
 ## Why use it
 
-**You write Effect UI.** You get ui-sdk's 56 entries as typed bindings:
-Select, Combobox, Date Picker, Menu, Dialog, Slider, Tree, Token Input and
-more. ui-sdk handles keyboard, focus, ARIA and popups, so you write state,
-markup and styles.
+**You build with agents.** Your agent gets typed bindings for ui-sdk's 56
+entries and a skill with three recipes: build an interface, compose a styled
+component in your app's look, and make a widget ui-sdk doesn't ship. ui-sdk
+handles keyboard, focus, ARIA and popups, so your agent writes state, markup
+and styles.
+
+A fresh agent built the
+[transfer list](example/src/transfer-list) from the packed package and its
+skill. It has selection, drag and typeahead, and its tests run in Chromium,
+Firefox and WebKit. Try it on the
+[live site](https://jagreehal.github.io/ui-effect-sdk/#showcase).
+
+**You write Effect UI.** You get Select, Combobox, Date Picker, Menu, Dialog,
+Slider, Tree, Token Input and the rest of ui-sdk, as typed bindings.
 
 **You use ui-sdk.** You get Effect's architecture around it: Schema-typed
 values, a pure `update` that decides every change, Commands for side effects,
 and Scene tests for the view.
 
-**You build with agents.** ui-sdk's agent bridge lets an AI agent read and
+**Agents use your app.** ui-sdk's agent bridge lets an AI agent read and
 drive the page. Its requests reach the same `update` as a person's click, tagged
 `source: "agent"`, so you decide what an agent may change.
 

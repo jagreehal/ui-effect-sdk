@@ -8,6 +8,7 @@ export type {
   Controlled,
   Decoded,
   NativeText,
+  NestedTextField,
   OnChange,
   TextField
 } from "./Controlled.ts"
