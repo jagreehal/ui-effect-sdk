@@ -150,16 +150,20 @@ test("Schedule stays in sync with its Model", async ({ page }) => {
   await page.getByRole("button", { name: "Choose date" }).click()
   await check(page, "date picker: person opens", { pickerOpen: true })
   await (await pickerDay(page, "2026-11-20")).click()
-  await check(page, "date picker: a November date is refused", { due: null })
-
-  if (!(await readPage(page)).elements.pickerOpen) {
-    await page.getByRole("button", { name: "Choose date" }).click()
-  }
+  await check(page, "date picker: a November date is refused", {
+    due: null,
+    pickerOpen: true
+  })
 
   await (await pickerDay(page, "2026-12-10")).click()
-  await check(page, "date picker: person picks December 10th", {
-    due: "2026-12-10"
-  })
+  await check(
+    page,
+    "date picker: person picks December 10th, which closes it",
+    {
+      due: "2026-12-10",
+      pickerOpen: false
+    }
+  )
   note(
     `date picker text after a pick: ${
       JSON.stringify(
@@ -167,12 +171,6 @@ test("Schedule stays in sync with its Model", async ({ page }) => {
       )
     }`
   )
-
-  if ((await readPage(page)).elements.pickerOpen) {
-    await page.keyboard.press("Escape")
-  }
-
-  await check(page, "date picker: closed", { pickerOpen: false })
   await act(page, { ref: "Due date", action: "setValue", args: ["2026-11-02"] })
   await check(page, "date picker: agent's November date is refused", {
     due: "2026-12-10"

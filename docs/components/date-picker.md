@@ -40,6 +40,8 @@ Every Calendar part also works inside `ui-date-picker-content` and is defined by
 
 An empty `ui-date-picker` renders the input, trigger, and calendar too. In range mode, it renders an input for each end. An input element wraps your native `<input>` or creates one. The trigger, Clear, and presets wrap a `<button>` or create one around their content.
 
+**In Effect UI:** once the Model controls `value`, picking a day doesn't close the calendar by itself. Bind `open` too, and close it in `update`: `DatePicker.value`'s handler gets `reason: "item-press"` when someone picks a day, so set `open` to `false` for that reason.
+
 ## Bindings
 
 | Binding             | Element                    | Controlled by the Model                                                                               |

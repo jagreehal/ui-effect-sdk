@@ -126,6 +126,29 @@ test("Autocomplete: typing opens the suggestions, and one can be chosen", async 
     .toBeVisible()
 })
 
+test("Date Picker: picking a day closes the calendar and returns focus", async ({ page }) => {
+  await open(page, "/docs/components/date-picker")
+
+  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const trigger = preview.locator("ui-date-picker-trigger button")
+  const calendar = page.getByRole("dialog")
+
+  await trigger.click()
+  await expect(calendar).toBeVisible()
+  await calendar.locator("ui-calendar-day[data-value='2026-10-20']").click()
+  await expect(calendar).toBeHidden()
+  await expect(preview.getByText("Model: 2026-10-20, closed, from mouse"))
+    .toBeVisible()
+  await expect(trigger).toBeFocused()
+
+  await trigger.click()
+  await page.keyboard.press("ArrowRight")
+  await page.keyboard.press("Enter")
+  await expect(calendar).toBeHidden()
+  await expect(preview.getByText("Model: 2026-10-21, closed, from keyboard"))
+    .toBeVisible()
+})
+
 test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
   await open(page, "/docs/components/toast")
 

@@ -418,10 +418,18 @@ const plainSentence = (el: Element | undefined): string => {
 const templateNote =
   "**In Effect UI:** the children of `h.el(\"template\")` land on the template element, not in its `content`, so ui-sdk never copies them. Render the copies yourself where the element reuses the ones it finds (a Rating's stars: one `RatingItem` per star, each with a `.key`), or leave the template out where the element has a default (a Calendar's `CalendarGrid`)."
 
-// Typing opens ui-sdk's list only when nothing cancels the text change, and a
-// binding always does, so update decides.
-const autocompleteNote =
-  "**In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: \"input-change\"` when someone types, so set `open` to `text !== \"\"` for that reason."
+// ui-sdk opens or closes these only after a change nothing cancels, and a
+// binding cancels every change, so update does it.
+const openNotes: ReadonlyMap<string, string> = new Map([
+  [
+    "autocomplete",
+    "**In Effect UI:** once the Model controls `value`, typing doesn't open the suggestions by itself. Bind `open` too, and open them in `update`: `Autocomplete.value`'s handler gets `reason: \"input-change\"` when someone types, so set `open` to `text !== \"\"` for that reason."
+  ],
+  [
+    "date-picker",
+    "**In Effect UI:** once the Model controls `value`, picking a day doesn't close the calendar by itself. Bind `open` too, and close it in `update`: `DatePicker.value`'s handler gets `reason: \"item-press\"` when someone picks a day, so set `open` to `false` for that reason."
+  ]
+])
 
 const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
   const usedBy = examples.filter((e) =>
@@ -460,7 +468,7 @@ const entryDoc = (entry: string, elements: ReadonlyArray<Element>): string => {
     ...(elements.some((el) => rootText(el).includes("── template"))
       ? [templateNote, ""]
       : []),
-    ...(entry === "autocomplete" ? [autocompleteNote, ""] : []),
+    ...[openNotes.get(entry) ?? []].flat().flatMap((note) => [note, ""]),
     "## Bindings",
     "",
     "| Binding | Element | Controlled by the Model |",
