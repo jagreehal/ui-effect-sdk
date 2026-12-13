@@ -60,7 +60,7 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@ui-sdk/core": "0.1.0-beta.24",
-    "@ui-sdk/web": "0.1.0-beta.24",
+    "@ui-sdk/web": "0.1.0-beta.25",
     "auto-anti-slop": "^0.2.1",
     "dprint": "^0.66.3",
     "effect": "^4.2.1",
@@ -73,7 +73,7 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@ui-sdk/web": "0.1.0-beta.24",
+    "@ui-sdk/web": "0.1.0-beta.25",
     "effect": "^4.2.1"
   },
   "packageManager": "pnpm@12.28.0",

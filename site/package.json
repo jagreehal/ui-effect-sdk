@@ -17,7 +17,7 @@
     "registry:check": "node scripts/check-registry.ts"
   },
   "dependencies": {
-    "@ui-sdk/web": "0.1.0-beta.24",
+    "@ui-sdk/web": "0.1.0-beta.25",
     "clsx": "^2.1.1",
     "effect": "^4.2.1",
     "goeist": "^0.1.0",
