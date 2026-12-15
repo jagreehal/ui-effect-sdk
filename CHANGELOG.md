@@ -1,5 +1,11 @@
 # ui-effect-sdk
 
+## 0.3.0
+
+### Minor Changes
+
+- 99261fb: Bindings for ui-sdk 0.1.0-beta.25: `DialogViewport` wraps a dialog's content, `MenuArrow` points a menu at its trigger, and `ToastProgress` shows a toast's timer. Install `@ui-sdk/web` and `@ui-sdk/core` at 0.1.0-beta.25.
+
 ## 0.2.0
 
 ### Minor Changes
