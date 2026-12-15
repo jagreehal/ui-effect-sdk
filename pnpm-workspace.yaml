@@ -3,6 +3,7 @@ packages:
   - site
 # Matches CI: install only versions published at least a day ago.
 minimumReleaseAge: 1440
+saveExact: true
 allowBuilds:
   dprint: true
   esbuild: false

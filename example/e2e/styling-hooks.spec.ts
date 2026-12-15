@@ -80,20 +80,16 @@ for (const [entry, elements] of byEntry) {
 
         const all = [...root.querySelectorAll("*")]
 
-        // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs in the browser, inside evaluate
-        const wait = (ms: number) =>
-          new Promise((resolve) => {
-            setTimeout(resolve, ms)
-          })
-
         await Promise.all(
           [...new Set(all.map((el) => el.localName))].flatMap((tag) =>
-            tag.startsWith("ui-")
-              ? [Promise.race([customElements.whenDefined(tag), wait(2000)])]
-              : []
+            tag.startsWith("ui-") ? [customElements.whenDefined(tag)] : []
           )
         )
-        await wait(100)
+
+        // Two frames let the elements write their state attributes.
+        for (let frame = 0; frame < 2; frame++) {
+          await new Promise(requestAnimationFrame)
+        }
 
         // oxlint-disable-next-line unicorn/consistent-function-scoping -- runs in the browser, inside evaluate
         const owner = (el: Element) => {

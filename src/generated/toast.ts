@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/toast"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
@@ -32,6 +32,13 @@ export const ToastTitle = Html.customElement({ tag: "ui-toast-title" })
 export const ToastDescription = Html.customElement({
   tag: "ui-toast-description"
 })
+
+/**
+ * A bar that runs out with the toast's timer. Animate it over `--toast-duration`. Hidden for a toast that stays until it's dismissed.
+ *
+ * @stability experimental
+ */
+export const ToastProgress = Html.customElement({ tag: "ui-toast-progress" })
 
 /**
  * Runs the toast's action. Without one, an `action` attribute fires a cancelable `action` event; pass a Promise to `event.detail.waitUntil()` to keep the toast open, and the button pending, until it settles.

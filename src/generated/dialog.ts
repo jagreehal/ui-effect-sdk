@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/dialog"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
@@ -40,6 +40,13 @@ export const Dialog = Object.assign(DialogElement, {
     "openchange"
   )
 })
+
+/**
+ * Around the content, it goes into the top layer in its stead. One a sheet made for itself isn't the author's.
+ *
+ * @stability experimental
+ */
+export const DialogViewport = Html.customElement({ tag: "ui-dialog-viewport" })
 
 /**
  * With `for="dialog-id"`, it opens that dialog from anywhere on the page.

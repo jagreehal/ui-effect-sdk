@@ -5,7 +5,7 @@ description: "Enter text, add a clear button, and connect the value to your form
 
 # Input
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/input" // registers the elements

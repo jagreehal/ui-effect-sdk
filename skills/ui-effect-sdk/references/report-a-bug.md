@@ -13,12 +13,12 @@ for the feature. If a page describes what you saw, it isn't a bug: fix the app.
 
 Then take layers away until the bug goes or stays:
 
-| It happens                                                                       | It belongs to                                                     |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| With the element in plain HTML and a few lines of script, no Effect UI           | ui-sdk: https://github.com/vercel-labs/ui                         |
-| In an Effect UI component with plain elements (`h.button`, `h.input`), no ui-sdk | Effect UI: https://github.com/Effect-TS/effect                    |
-| Only with the binding: a combinator, `controlled`, `decoded` or a generated file | ui-effect-sdk: tell the user, with the repro; it isn't public yet |
-| Only in the app's code                                                           | The app: fix it                                                   |
+| It happens                                                                       | It belongs to                                |
+| -------------------------------------------------------------------------------- | -------------------------------------------- |
+| With the element in plain HTML and a few lines of script, no Effect UI           | ui-sdk                                       |
+| In an Effect UI component with plain elements (`h.button`, `h.input`), no ui-sdk | Effect UI                                    |
+| Only with the binding: a combinator, `controlled`, `decoded` or a generated file | ui-effect-sdk: tell the user, with the repro |
+| Only in the app's code                                                           | The app: fix it                              |
 
 - **Reproduce it away from the app**, in one small file with nothing from the
   app: for ui-sdk, an HTML page that imports the entry and sets the element's

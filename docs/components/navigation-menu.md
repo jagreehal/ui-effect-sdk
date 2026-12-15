@@ -5,7 +5,7 @@ description: "Groups site links into panels that open from a row of triggers."
 
 # Navigation Menu
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/navigation-menu" // registers the elements
@@ -75,7 +75,7 @@ Each line names the element that carries the attributes. A part that wraps a nat
 - `ui-navigation-menu-content` (`[data-slot="navigation-menu-content"]`): `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while the item's panel is closed, including while it animates out), `data-open` (Present while the item's panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-motion` (Which way the content moves while another item takes over. Order is logical, so in right-to-left layouts the end is on the left), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger).
 - `ui-navigation-menu-link > a` (`[data-slot="navigation-menu-link"]`): `data-has-icon` (Present on a link while it holds an icon part).
 - `ui-navigation-menu-link-icon` (`[data-slot="navigation-menu-link-icon"]`): `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).
-- `ui-navigation-menu-viewport` (`[data-slot="navigation-menu-viewport"]`): `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while every panel is closed, including while it animates out), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger).
+- `ui-navigation-menu-viewport` (`[data-slot="navigation-menu-viewport"]`): `data-closed` (Present while every panel is closed, including while it animates out), `data-orientation` (Which arrow keys move between the items, and where panels open), `data-open` (Present while a panel is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while it animates out. Style the state you animate to), `data-side` (Where the viewport, or a content without one, ended up after flipping away from edges), `data-align` (How it lines up with the trigger).
 - `ui-navigation-menu-indicator` (`[data-slot="navigation-menu-indicator"]`): `data-orientation` (Which arrow keys move between the items, and where panels open), `data-closed` (Present while every panel is closed), `data-open` (Present while a panel is open, so it sits under a trigger), `data-visible` (Present while there's a trigger or a current page's link to sit under).
 
 ## Attributes

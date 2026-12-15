@@ -2,7 +2,7 @@
 
 <!-- Written by `pnpm generate` (scripts/report.ts). Do not edit. -->
 
-@ui-sdk/web@0.1.0-beta.24, compared with the last `pnpm generate` (@ui-sdk/web@0.1.0-beta.24).
+@ui-sdk/web@0.1.0-beta.25, compared with the last `pnpm generate` (@ui-sdk/web@0.1.0-beta.25).
 
 ## Changes
 

@@ -5,7 +5,7 @@ description: "Mix editable text with tokens for files, people, tags, and other r
 
 # Token Input
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/token-input" // registers the elements

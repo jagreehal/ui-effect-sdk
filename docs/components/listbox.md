@@ -5,7 +5,7 @@ description: "Choose one or several options from an always-visible list."
 
 # Listbox
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/listbox" // registers the elements
@@ -52,7 +52,7 @@ You can also name the list with a Field label or `aria-labelledby`. Keep buttons
 
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
-- `ui-listbox` (`[data-slot="listbox"]`): `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
+- `ui-listbox` (`[data-slot="listbox"]`): `data-orientation` (Which arrow keys move between items), `data-disabled` (Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`), `data-readonly` (Present when the listbox is read-only), `data-required` (Present when the listbox is required), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
 - `ui-listbox-item` (`[data-slot="listbox-item"]`): `data-selected` (Present on selected items, and on the check inside them), `data-disabled` (Present when the item can't be chosen. It can still be focused), `data-highlighted` (Present on the item that has focus), `data-has-icon` (Present on an item while it holds an icon part).
 - `ui-listbox-item-indicator` (`[data-slot="listbox-item-indicator"]`): `data-selected` (Present on selected items, and on the check inside them).
 - `ui-listbox-item-icon` (`[data-slot="listbox-item-icon"]`): `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).

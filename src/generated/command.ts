@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/command"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
@@ -74,7 +74,7 @@ export const CommandItemText = Html.customElement({
 export const CommandItem = Html.customElement({
   tag: "ui-command-item",
   events: {
-    /** Runs when the command runs, before `action`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `action` and the page. Return a Promise to mark the command pending until it settles, like `action`. */
+    /** Runs when the command runs, before `action`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `action` and the page. Return a Promise to mark the command pending until it settles, like `action`. `event.detail.source` says how it was chosen, like `"agent"`. */
     "select": Schema.Unknown
   }
 })

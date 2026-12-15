@@ -5,7 +5,7 @@ description: "Show dated events in order, like an activity feed, a changelog or 
 
 # Timeline
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/timeline" // registers the elements

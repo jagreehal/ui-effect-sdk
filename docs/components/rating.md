@@ -5,7 +5,7 @@ description: "Pick a score from a row of stars, whole or half, with a preview as
 
 # Rating
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/rating" // registers the elements
@@ -44,18 +44,19 @@ Each line names the element that carries the attributes. A part that wraps a nat
 
 Set them with `.attr`, like `Slider(h).attr("min", "0")`; a boolean attribute is on when present: `.attr("disabled", "")`. The keys under Bindings are left out: the Model sets them. Parts also take `for` (the id of the root they belong to, when they're outside it) and most take `as-child` (bind to the first child instead).
 
-| Element             | Attribute      | Type      | Default | What it does                                                                                         |
-| ------------------- | -------------- | --------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| `<ui-rating>`       | `max`          | `number`  | `5`     | How many stars there are.                                                                            |
-|                     | `step`         | `number`  | `1`     | The smallest change, as a fraction of a star: `0.5` makes half stars, each half its own radio.       |
-|                     | `deselectable` | `boolean` |         | Lets a press on the checked star clear the score.                                                    |
-|                     | `disabled`     | `boolean` |         | Disables every star: they can't be focused or changed, and the score isn't submitted.                |
-|                     | `read-only`    | `boolean` |         | Shows the score as an image, named by `getValueLabel`, that can't be changed.                        |
-|                     | `required`     | `boolean` |         | Blocks form submission until there's a score, with the browser's own message.                        |
-|                     | `name`         | `string`  |         | The name the score submits under.                                                                    |
-|                     | `form`         | `string`  |         | The id of a form to belong to, when the rating isn't inside that form.                               |
-|                     | `loop`         | `boolean` | `false` | Whether arrow keys wrap from the last star to the first.                                             |
-|                     | `debug`        | `boolean` |         | Logs every change to the console, with its reason and what caused it.                                |
-| `<ui-rating-item>`  | `index`        | `number`  |         | Which star this is, from 1.                                                                          |
-| `<ui-rating-radio>` | `value`        | `string`  |         | What the group's value becomes when this item is checked.                                            |
-|                     | `disabled`     | `boolean` |         | Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked. |
+| Element             | Attribute          | Type      | Default | What it does                                                                                         |
+| ------------------- | ------------------ | --------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| `<ui-rating>`       | `max`              | `number`  | `5`     | How many stars there are.                                                                            |
+|                     | `step`             | `number`  | `1`     | The smallest change, as a fraction of a star: `0.5` makes half stars, each half its own radio.       |
+|                     | `deselectable`     | `boolean` |         | Lets a press on the checked star clear the score.                                                    |
+|                     | `disabled`         | `boolean` |         | Disables every star: they can't be focused or changed, and the score isn't submitted.                |
+|                     | `read-only`        | `boolean` |         | Shows the score as an image, named by `getValueLabel`, that can't be changed.                        |
+|                     | `required`         | `boolean` |         | Blocks form submission until there's a score, with the browser's own message.                        |
+|                     | `name`             | `string`  |         | The name the score submits under.                                                                    |
+|                     | `form`             | `string`  |         | The id of a form to belong to, when the rating isn't inside that form.                               |
+|                     | `loop`             | `boolean` | `false` | Whether arrow keys wrap from the last star to the first.                                             |
+|                     | `preview-on-hover` | `boolean` | `true`  | Whether a pointer over the stars previews the score it would pick.                                   |
+|                     | `debug`            | `boolean` |         | Logs every change to the console, with its reason and what caused it.                                |
+| `<ui-rating-item>`  | `index`            | `number`  |         | Which star this is, from 1.                                                                          |
+| `<ui-rating-radio>` | `value`            | `string`  |         | What the group's value becomes when this item is checked.                                            |
+|                     | `disabled`         | `boolean` |         | Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked. |

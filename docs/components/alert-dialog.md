@@ -5,7 +5,7 @@ description: "Ask someone to confirm an action before you continue."
 
 # Alert Dialog
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/alert-dialog" // registers the elements
@@ -63,7 +63,7 @@ Each line names the element that carries the attributes. A part that wraps a nat
 - `ui-alert-dialog-trigger > button` (`[data-slot="alert-dialog-trigger"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-disabled` (Present when the trigger is disabled), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger).
 - `ui-alert-dialog-close > button` (`[data-slot="alert-dialog-close"]`): `data-disabled`, `data-pending` (Present on a Close part while its action runs).
 - `ui-alert-dialog-backdrop` (`[data-slot="alert-dialog-backdrop"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).
-- `ui-alert-dialog-content` (`[data-slot="alert-dialog-content"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page).
+- `ui-alert-dialog-content` (`[data-slot="alert-dialog-content"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).
 
 ## Attributes
 

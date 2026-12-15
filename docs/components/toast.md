@@ -5,7 +5,7 @@ description: "<ui-toast-region> shows a toaster's toasts."
 
 # Toast
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/toast" // registers the elements
@@ -14,6 +14,7 @@ import {
   ToastAction,
   ToastClose,
   ToastDescription,
+  ToastProgress,
   ToastRegion,
   ToastTitle
 } from "ui-effect-sdk/toast"
@@ -29,6 +30,7 @@ import {
 | `Toast`            | `<ui-toast>`             | –                       |
 | `ToastTitle`       | `<ui-toast-title>`       | –                       |
 | `ToastDescription` | `<ui-toast-description>` | –                       |
+| `ToastProgress`    | `<ui-toast-progress>`    | –                       |
 | `ToastAction`      | `<ui-toast-action>`      | –                       |
 | `ToastClose`       | `<ui-toast-close>`       | –                       |
 
@@ -36,8 +38,9 @@ import {
 
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
-- `ui-toast-region` (`[data-slot="toast-region"]`): `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-keyboard` (Present on the region while the on-screen keyboard covers part of the page).
-- `ui-toast` (`[data-slot="toast"]`): `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to).
+- `ui-toast-region` (`[data-slot="toast-region"]`): `data-side` (The edge of the viewport the region sits on), `data-align` (Where along that edge), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`).
+- `ui-toast` (`[data-slot="toast"]`): `data-type` (What the toast is about), `data-front` (Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out), `data-expanded` (Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`), `data-starting-style` (Present for a toast's first frame. Style the state you animate from), `data-ending-style` (Present while a toast animates out. Style the state you animate to), `data-paused` (Present on a toast while its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Pause a progress animation with it).
+- `ui-toast-progress` (`[data-slot="toast-progress"]`): `data-paused` (Present while the toast's timer is paused, and while the toast closes).
 - `ui-toast-action` (`[data-slot="toast-action"]`): `data-pending` (Present on an action or close button while its handler's Promise runs).
 
 ## Attributes

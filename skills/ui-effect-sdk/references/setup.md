@@ -8,7 +8,7 @@ this skill and checked with typecheck, Vitest and Playwright.
 Install it from npm with ui-sdk and Effect:
 
 ```sh
-pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 ui-effect-sdk
 ```
 
 `@ui-sdk/web` and `@ui-sdk/core` go together at the same exact version.
