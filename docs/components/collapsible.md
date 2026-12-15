@@ -5,7 +5,7 @@ description: "Show and hide a panel, preserve its contents, and animate its heig
 
 # Collapsible
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/collapsible" // registers the elements

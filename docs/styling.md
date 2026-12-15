@@ -74,7 +74,7 @@ PopoverContent(h).class(
 
 ## ui-sdk's example CSS
 
-[ui-sdk's repository](https://github.com/vercel-labs/ui) styles every example
+ui-sdk's repository styles every example
 with plain CSS: shared tokens in `examples/styles/tokens.css` and
 `examples/styles/base.css`, and one file per component in
 `examples/components/<name>/<name>.css`. It targets the same elements and

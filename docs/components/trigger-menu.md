@@ -5,7 +5,7 @@ description: "Opens suggestions at the caret when you type a trigger such as @, 
 
 # Trigger Menu
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/trigger-menu" // registers the elements
@@ -65,7 +65,7 @@ ui-trigger-menu
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
 - `ui-trigger-menu-input > textarea` (`[data-slot="trigger-menu-input"]`): `data-closed` (Present while the list is closed, including while it animates out), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one).
-- `ui-trigger-menu-content` (`[data-slot="trigger-menu-content"]`): `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
+- `ui-trigger-menu-content` (`[data-slot="trigger-menu-content"]`): `data-closed` (Present while the list is closed, including while it animates out), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the list animates out. Style the state you animate to), `data-side` (Where the list ended up, after flipping away from edges), `data-align` (How the list lines up with the trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-open` (Present while the list is open), `data-trigger` (The trigger of the current match, like `@`, while there is one), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
 - `ui-trigger-menu-item` (`[data-slot="trigger-menu-item"]`): `data-disabled` (Present when the item can't be chosen), `data-highlighted` (Present on the highlighted item. Focus stays in the field), `data-has-icon` (Present on an item while it holds an icon part).
 - `ui-trigger-menu-item-icon` (`[data-slot="trigger-menu-item-icon"]`): `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).
 - `ui-trigger-menu-empty` (`[data-slot="trigger-menu-empty"]`): `data-empty` (Present while no item matches), `data-loading` (Present while items load).
@@ -97,6 +97,7 @@ Set them with `.attr`, like `Slider(h).attr("min", "0")`; a boolean attribute is
 |                               | `label`                | `string`                                                                                       |                | The text inserted and matched, when the content isn't plain text.                                                                                         |
 |                               | `keywords`             | `string`                                                                                       |                | More words filtering matches.                                                                                                                             |
 |                               | `disabled`             | `boolean`                                                                                      |                | Keeps the item from being chosen.                                                                                                                         |
+|                               | `index`                | `number`                                                                                       |                | The item's position among all items, for virtualized lists that render only some.                                                                         |
 | `<ui-trigger-menu-item-icon>` | `mirror`               | `boolean`                                                                                      | `false`        | Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons.                                                  |
 
 ## Example

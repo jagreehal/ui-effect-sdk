@@ -36,7 +36,8 @@ test("@ doesn't open the trigger menu in a token input the Model controls", asyn
   await editor(page, "Model value").click()
   await page.keyboard.type("hi @k")
   await expect(model(page)).toContainText("hi @k")
-  // The uncontrolled menu opened within this time above.
+  // The uncontrolled menu opened within this time above; an absence can't be polled.
+  // oxlint-disable-next-line anti-slop/no-fixed-sleep
   await page.waitForTimeout(1000)
   await expect(menu(page, "controlled")).not.toHaveAttribute("data-open")
 })

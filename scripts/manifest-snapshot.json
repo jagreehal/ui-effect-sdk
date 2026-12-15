@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-beta.24",
+  "version": "0.1.0-beta.25",
   "elements": {
     "ui-accordion": "accordion",
     "ui-accordion-item": "accordion",
@@ -119,6 +119,7 @@
     "ui-date-picker-clear": "date-picker",
     "ui-date-picker-preset": "date-picker",
     "ui-dialog": "dialog",
+    "ui-dialog-viewport": "dialog",
     "ui-dialog-trigger": "dialog",
     "ui-dialog-close": "dialog",
     "ui-dialog-shortcut": "dialog",
@@ -191,6 +192,7 @@
     "ui-menu-separator": "menu",
     "ui-menu-shortcut": "menu",
     "ui-menu-item-icon": "menu",
+    "ui-menu-arrow": "menu",
     "ui-menubar": "menubar",
     "ui-meter": "meter",
     "ui-meter-track": "meter",
@@ -315,6 +317,7 @@
     "ui-toast": "toast",
     "ui-toast-title": "toast",
     "ui-toast-description": "toast",
+    "ui-toast-progress": "toast",
     "ui-toast-action": "toast",
     "ui-toast-close": "toast",
     "ui-toggle": "toggle",

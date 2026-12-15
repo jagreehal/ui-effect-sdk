@@ -5,7 +5,7 @@ description: "Add styled scrollbars, edge indicators, and follow-to-end behavior
 
 # Scroll Area
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/scroll-area" // registers the elements

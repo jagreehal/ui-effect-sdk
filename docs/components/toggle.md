@@ -5,7 +5,7 @@ description: "Keep a button pressed, or group toggles with a shared value and ar
 
 # Toggle
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/toggle" // registers the elements
@@ -50,7 +50,7 @@ ui-toggle-group
 
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
-- `ui-toggle > button` (`[data-slot="toggle"]`): `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part).
+- `ui-toggle > button` (`[data-slot="toggle"]`): `data-pressed` (Present while pressed), `data-disabled` (Present when disabled, by its own prop or its group), `data-orientation` (Inside a group, the group's orientation), `data-has-icon` (Present while the toggle holds an icon part), `data-mixed` (Present while `pressed` is `mixed`, partly pressed).
 - `ui-toggle-icon` (`[data-slot="toggle-icon"]`): `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).
 - `ui-toggle-group` (`[data-slot="toggle-group"]`): `data-orientation` (Which arrow keys move between toggles), `data-disabled` (Present when the whole group is disabled), `data-has-icons` (Present while any toggle inside holds an icon part, so toggles without one can line up).
 

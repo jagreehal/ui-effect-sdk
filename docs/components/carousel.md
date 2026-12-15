@@ -5,7 +5,7 @@ description: "Page through slides with native scrolling, keyboard controls, and 
 
 # Carousel
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/carousel" // registers the elements
@@ -40,7 +40,7 @@ ui-carousel
 
 Put the slides inside a viewport, then add the controls you need.
 
-The viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like "Featured products". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon.
+The viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like "Featured products". Previous, Next, the indicators and the play toggle wrap your own `<button>`: give it text, or an `aria-label` when it holds an icon. Screen readers call it a "carousel" and each item a "slide". In another language, set `aria-roledescription` on `ui-carousel` and each `ui-carousel-item`, and leave it off while the carousel is disabled, since it has no role then.
 
 ## Bindings
 

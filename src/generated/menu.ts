@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/menu"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
@@ -130,7 +130,7 @@ export const MenuSubTrigger = Html.customElement({ tag: "ui-menu-sub-trigger" })
 export const MenuItem = Html.customElement({
   tag: "ui-menu-item",
   events: {
-    /** Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `action`. Return a Promise to mark the item pending until it settles, like `action`. */
+    /** Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `action`. Return a Promise to mark the item pending until it settles, like `action`. `event.detail.source` says how it was chosen, like `"agent"`. */
     "select": Schema.Unknown
   }
 })
@@ -247,3 +247,10 @@ export const MenuShortcut = Html.customElement({ tag: "ui-menu-shortcut" })
  * @stability experimental
  */
 export const MenuItemIcon = Html.customElement({ tag: "ui-menu-item-icon" })
+
+/**
+ * Part of `<ui-menu>` or `<ui-menu-sub>`.
+ *
+ * @stability experimental
+ */
+export const MenuArrow = Html.customElement({ tag: "ui-menu-arrow" })

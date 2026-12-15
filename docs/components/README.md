@@ -5,7 +5,7 @@ description: "All 56 ui-sdk components as Effect UI bindings, generated from ui-
 
 # Components
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 All 56 `@ui-sdk/web` entries. A key with a type is typed for you; a key written `(schema, …)` takes a Schema that decodes its value (see [Controlling state](../controlling-state.md)).
 

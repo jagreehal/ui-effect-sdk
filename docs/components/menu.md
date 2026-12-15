@@ -5,12 +5,13 @@ description: "Choose actions and settings from a button or a context menu."
 
 # Menu
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/menu" // registers the elements
 import {
   Menu,
+  MenuArrow,
   MenuCheckboxItem,
   MenuContent,
   MenuContextTrigger,
@@ -70,6 +71,7 @@ A submenu inside the menu: its &lt;ui-menu-sub-trigger&gt; is an item that opens
 | `MenuSeparator`      | `<ui-menu-separator>`       | –                                            |
 | `MenuShortcut`       | `<ui-menu-shortcut>`        | –                                            |
 | `MenuItemIcon`       | `<ui-menu-item-icon>`       | –                                            |
+| `MenuArrow`          | `<ui-menu-arrow>`           | –                                            |
 
 ## Styling hooks
 
@@ -77,12 +79,13 @@ Each line names the element that carries the attributes. A part that wraps a nat
 
 - `ui-menu-trigger > button` (`[data-slot="menu-trigger"]`): `data-closed` (Present on a trigger while the menu isn't open from it), `data-open` (Present on the trigger that opened the menu, while it's open).
 - `ui-menu-context-trigger` (`[data-slot="menu-context-trigger"]`): `data-closed` (Present on an area while the menu isn't open from it), `data-disabled` (Present when the area is disabled), `data-open` (Present on the area that opened the menu, while it's open).
-- `ui-menu-content` (`[data-slot="menu-content"]`): `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
+- `ui-menu-content` (`[data-slot="menu-content"]`): `data-closed` (Present while the menu is closed, including while it animates out), `data-presentation` (How the menu presents this time it's open. Submenus present like their root), `data-nested` (Present on submenus), `data-open` (Present while the menu is open. A submenu trigger has it while its submenu is open), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the menu animates out. Style the state you animate to), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles), `data-has-icons` (Present while any item inside holds an icon part, so items without one can line up).
 - `ui-menu-item` (`[data-slot="menu-item"]`): `data-disabled` (Present when the item can't be chosen), `data-highlighted` (Present on the item with keyboard focus or under the pointer), `data-has-icon` (Present on an item while it holds an icon part).
 - `ui-menu-checkbox-item` (`[data-slot="menu-checkbox-item"]`): `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer).
 - `ui-menu-radio-item` (`[data-slot="menu-radio-item"]`): `data-checked` (Present on checked checkbox items, and on the radio item that's its group's value), `data-unchecked` (Present on items that aren't checked), `data-highlighted` (Present on the item with keyboard focus or under the pointer).
 - `ui-menu-item-indicator` (`[data-slot="menu-item-indicator"]`): `data-checked` (Present while its item is checked), `data-unchecked` (Present while its item isn't checked, with `keepMounted`).
 - `ui-menu-item-icon` (`[data-slot="menu-item-icon"]`): `data-mirror` (Present on an icon that flips in right-to-left text, with `mirror`).
+- `ui-menu-arrow` (`[data-slot="menu-arrow"]`): `data-closed` (Present while the menu is closed, including while it animates out), `data-open` (Present while the menu is open), `data-side` (Where the menu ended up, after flipping away from edges), `data-align` (How the menu lines up with its trigger), `data-arrow-clamped` (Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`).
 
 ## Attributes
 

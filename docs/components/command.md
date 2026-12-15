@@ -5,7 +5,7 @@ description: "Search commands, run actions, and open pages of more choices."
 
 # Command
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/command" // registers the elements
@@ -66,7 +66,7 @@ Use `ui-command-group` and `ui-command-group-label` to name related commands, wi
 
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
-- `ui-command` (`[data-slot="command"]`): `data-loading` (Present while results load, with `status="loading"`).
+- `ui-command` (`[data-slot="command"]`): `data-loading` (Present while results load, with `status="loading"`), `data-modality` (Whether the keyboard or a pointer is in use, for focus styles).
 - `ui-command-list` (`[data-slot="command-list"]`): `data-has-icons` (Present while any command inside holds an icon part, so items without one can line up).
 - `ui-command-item-text` (`[data-slot="command-item-text"]`): `data-matched` (Present on a command's text while the search matched part of it, which is marked).
 - `ui-command-item` (`[data-slot="command-item"]`): `data-disabled` (Present when the command can't run. Arrow keys skip it), `data-highlighted` (Present on the highlighted command, which Enter runs. Focus stays in the field), `data-pending` (Present while the Promise the command's `onSelect` or `onAction` returned is running), `data-has-icon` (Present on a command while it holds an icon part).

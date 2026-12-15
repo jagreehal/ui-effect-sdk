@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/trigger-menu"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"
@@ -21,6 +21,8 @@ const TriggerMenuElement = Html.customElement({
     "querychange": change(Schema.String),
     /** Runs when an item, with every required argument, is chosen. The default insertion follows unless `event.detail.preventDefault()`. Return a Promise and a token is inserted at once as pending, updated with what it resolves to and removed if it rejects; the menu closes either way. */
     "itemselect": Schema.Unknown,
+    /** Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it. */
+    "highlight": Schema.Unknown,
     /** Runs when `dismissible` refused a dismissal made on purpose: Escape, an outside press, back or a swipe. Focus or the window leaving is refused without it. Ask "Discard changes?" here. */
     "dismissattempt": Schema.Unknown
   }

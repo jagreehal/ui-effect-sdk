@@ -5,7 +5,7 @@ description: "Choose, drop, or paste files, validate them, and submit them with 
 
 # File Input
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/file-input" // registers the elements

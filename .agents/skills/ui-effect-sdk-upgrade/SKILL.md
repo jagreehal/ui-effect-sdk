@@ -22,6 +22,9 @@ same version: they're released as a set.
 4. `pnpm generate`. It rewrites `src/generated/`, `docs/components/`,
    `scripts/manifest-snapshot.json` and `scripts/upgrade-report.md`. Never
    edit those by hand; change `scripts/generate.ts` or `scripts/manifest.ts`.
+5. Read the report (step 2), then run `pnpm generate` again before you
+   commit. The second run compares against the new snapshot, and CI fails
+   unless the committed files match it.
 
 ## 2. Read the upgrade report
 

@@ -5,7 +5,7 @@ description: "Pick one of a few options from a row of buttons, with an indicator
 
 # Segmented Control
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/segmented-control" // registers the elements
@@ -27,7 +27,7 @@ ui-segmented-control
 └── ui-segmented-control-item
 ```
 
-Give each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.
+Give each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item. Values are strings, so for numbers, like a range of days, pass `String(days)` and turn the new value back with `Number(value)`.
 
 ## Bindings
 

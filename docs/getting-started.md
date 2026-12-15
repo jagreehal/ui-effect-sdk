@@ -10,7 +10,7 @@ description: "Install the packages, register the elements, bind your first compo
 Install it from npm with its peer dependencies:
 
 ```sh
-pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.24 @ui-sdk/core@0.1.0-beta.24 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 ui-effect-sdk
 ```
 
 `@ui-sdk/web` pins an exact beta. Use the version in this repo's

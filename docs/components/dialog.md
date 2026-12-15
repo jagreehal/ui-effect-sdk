@@ -5,7 +5,7 @@ description: "Open a focused task over the page."
 
 # Dialog
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.24 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/dialog" // registers the elements
@@ -17,7 +17,8 @@ import {
   DialogDescription,
   DialogShortcut,
   DialogTitle,
-  DialogTrigger
+  DialogTrigger,
+  DialogViewport
 } from "ui-effect-sdk/dialog"
 ```
 
@@ -46,6 +47,7 @@ The backdrop is optional. Without one, style the content’s `::backdrop`. For a
 | Binding             | Element                   | Controlled by the Model         |
 | ------------------- | ------------------------- | ------------------------------- |
 | `Dialog`            | `<ui-dialog>`             | `Dialog.open`: `Schema.Boolean` |
+| `DialogViewport`    | `<ui-dialog-viewport>`    | –                               |
 | `DialogTrigger`     | `<ui-dialog-trigger>`     | –                               |
 | `DialogClose`       | `<ui-dialog-close>`       | –                               |
 | `DialogShortcut`    | `<ui-dialog-shortcut>`    | –                               |
@@ -58,10 +60,11 @@ The backdrop is optional. Without one, style the content’s `::backdrop`. For a
 
 Each line names the element that carries the attributes. A part that wraps a native control puts them on that control, not on itself: style `ui-select-trigger > button`, not `ui-select-trigger`. The `data-slot` selector matches the right element either way.
 
+- `ui-dialog-viewport` (`[data-slot="dialog-viewport"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger).
 - `ui-dialog-trigger > button` (`[data-slot="dialog-trigger"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-disabled` (Present when the trigger is disabled), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger).
 - `ui-dialog-close > button` (`[data-slot="dialog-close"]`): `data-disabled`, `data-pending` (Present on a Close part while its action runs).
 - `ui-dialog-backdrop` (`[data-slot="dialog-backdrop"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).
-- `ui-dialog-content` (`[data-slot="dialog-content"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to), `data-keyboard` (Present while the on-screen keyboard covers part of the page).
+- `ui-dialog-content` (`[data-slot="dialog-content"]`): `data-closed` (Present while the dialog is closed, including while it animates out), `data-viewport` (Present on the content while it sits in a viewport), `data-presentation` (How the dialog presents this time it's open), `data-open` (Present while the dialog is open. On a trigger, while it's open from that trigger), `data-starting-style` (Present for the first frame. Style the state you animate from), `data-ending-style` (Present while the dialog animates out. Style the state you animate to).
 
 ## Attributes
 
@@ -77,6 +80,7 @@ Set them with `.attr`, like `Slider(h).attr("min", "0")`; a boolean attribute is
 |                        | `close-on-outside-press`  | `boolean`                                 | `true, or false when `modal` is false` | Whether pressing outside the dialog, like on its backdrop, closes it.                                                                   |
 |                        | `presentation`            | `"dialog" \| "sheet" \| "auto"`           | `"dialog"`                             | How the dialog presents.                                                                                                                |
 |                        | `debug`                   | `boolean`                                 |                                        | Logs every change to the console, with its reason and what caused it.                                                                   |
+| `<ui-dialog-viewport>` | `keep-mounted`            | `boolean`                                 | `false`                                | Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.                                    |
 | `<ui-dialog-trigger>`  | `disabled`                | `boolean`                                 | `false`                                | Stops the trigger from opening the dialog.                                                                                              |
 |                        | `focusable-when-disabled` | `boolean`                                 | `false`                                | Keeps a disabled trigger in the tab order with `aria-disabled` instead of the native attribute, so it can host a tooltip that says why. |
 |                        | `shortcut`                | `string`                                  |                                        | A keyboard shortcut that presses the trigger, like `"mod+k"`.                                                                           |

@@ -84,7 +84,7 @@ test("the registry serves every item with its packages", async ({ request }) => 
     await (await request.get("/r/tree.json")).json()
   )
 
-  expect(tree.dependencies).toContain("@ui-sdk/web@0.1.0-beta.24")
+  expect(tree.dependencies).toContain("@ui-sdk/web@0.1.0-beta.25")
   expect(tree.dependencies.some((name) => name.startsWith("ui-effect-sdk@^")))
     .toBe(true)
   expect(tree.files[0]?.content).toContain("export const TreeRoot")
