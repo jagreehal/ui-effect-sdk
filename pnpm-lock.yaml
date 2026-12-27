@@ -189,8 +189,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0
       '@effect/ui-devtools':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.1)
       '@effect/vitest':
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
@@ -508,12 +508,12 @@ packages:
     resolution: {integrity: sha512-IzF38vGxb71R1kAHDkYlQKxgVDtA0DbFJQI5sj9DG2tW6KSSy2lCNa8wHojw9NfBGaMCqLT3vIAhkX10kNuHRg==}
     hasBin: true
 
-  '@effect/ui-devtools@4.2.1':
-    resolution: {integrity: sha512-xiVobha7xTKz8WDRn3BK6tNOBsJynsbGFlo1VCbhpxxQ1vLa6ToBoWELySnMHvlNji1k6KRfg0BZkCJ/v0WuYA==}
+  '@effect/ui-devtools@4.2.2':
+    resolution: {integrity: sha512-HduWQ/q8k29Sp44oo6lyrWt8DlN1Q3VQ4C4hFTo2JIqI1q9x50hJjJeLwltQqHXPmpfq/1VeBwxZbKkz4iL/FA==}
     hasBin: true
     peerDependencies:
-      '@effect/platform-node': ^4.2.1
-      effect: ^4.2.1
+      '@effect/platform-node': ^4.2.2
+      effect: ^4.2.2
     peerDependenciesMeta:
       '@effect/platform-node':
         optional: true
@@ -2490,7 +2490,7 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.76.2
       '@effect/tsgo-win32-x64': 0.76.2
 
-  '@effect/ui-devtools@4.2.1(effect@4.2.1)':
+  '@effect/ui-devtools@4.2.2(effect@4.2.1)':
     dependencies:
       effect: 4.2.1
 
