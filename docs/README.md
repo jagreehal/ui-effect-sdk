@@ -6,7 +6,7 @@ description: "Build your own Effect UI components with your coding agent: typed 
 # ui-effect-sdk docs
 
 ui-effect-sdk is the glue between [Effect UI](https://ui.effect.website) and
-[ui-sdk](https://ui-sdk.dev). It binds each of ui-sdk's 56 entries to Effect
+[ui-sdk](https://ui-sdk.dev). It binds each of ui-sdk's 57 entries to Effect
 UI, and your Model holds the state: `update` decides each `value`,
 `checked` and `open`, whether a person or an agent asked. Your coding agent
 gets everything it needs to build the rest on top: styled components, a design
@@ -27,7 +27,7 @@ An independent project. Not affiliated with Effect or Vercel.
   look, added with the shadcn CLI beside shadcn-effect's components.
 - [Server rendering](server-rendering.md): render on the server, hydrate in the
   browser.
-- [Components](components/README.md): all 56 entries, generated from ui-sdk's
+- [Components](components/README.md): all 57 entries, generated from ui-sdk's
   manifest.
 
 For your coding agent, the package ships a skill at

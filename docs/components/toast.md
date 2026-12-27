@@ -5,7 +5,7 @@ description: "<ui-toast-region> shows a toaster's toasts."
 
 # Toast
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.26 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/toast" // registers the elements
@@ -54,6 +54,8 @@ Set them with `.attr`, like `Slider(h).attr("min", "0")`; a boolean attribute is
 |                     | `max-visible`          | `number`                       | `3`                                       | How many toasts show at once.                                                                                                           |
 |                     | `expanded`             | `boolean`                      | `false`                                   | Whether the stack is always expanded.                                                                                                   |
 |                     | `shortcut`             | `string`                       | `"F6"`                                    | The key that moves focus into the region and back, like `"F6"` or `"alt+t"`.                                                            |
+|                     | `pause-on-hover`       | `boolean`                      | `true`                                    | Whether the pointer resting on the region pauses its toasts' timers.                                                                    |
+|                     | `pause-on-window-blur` | `boolean`                      | `true`                                    | Whether the window losing focus, like to another app, pauses the timers.                                                                |
 |                     | `pending-announcement` | `string`                       | `"Loading"`                               | What screen readers hear once a toast's action or close button has been pending for a second, so a slow action doesn't pass in silence. |
 |                     | `debug`                | `boolean`                      |                                           | Logs every change to the console, with its reason and what caused it.                                                                   |
 | `<ui-toast-action>` | `dismiss`              | `boolean`                      | `the toast's `action.dismiss`, else true` | Whether pressing it dismisses the toast.                                                                                                |

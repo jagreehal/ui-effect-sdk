@@ -86,7 +86,7 @@ const facts: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     "Generated from ui-sdk's manifest",
-    "pnpm generate reads custom-elements.json and writes all 56 entries. Rerun it for each ui-sdk release."
+    "pnpm generate reads custom-elements.json and writes all 57 entries. Rerun it for each ui-sdk release."
   ],
   [
     "Server rendering",
@@ -123,13 +123,13 @@ export const HomePage = Html.component({
           h.p.class(
             "text-foreground/80 max-w-2xl text-base text-balance sm:text-lg"
           ).children(
-            "ui-effect-sdk is the glue between Effect UI and ui-sdk. Your agent gets typed bindings for ui-sdk's 56 entries, and recipes for styled components and new widgets. ui-sdk handles keyboard, focus and ARIA. Your update decides every change, whether a person or an agent asked."
+            "ui-effect-sdk is the glue between Effect UI and ui-sdk. Your agent gets typed bindings for ui-sdk's 57 entries, and recipes for styled components and new widgets. ui-sdk handles keyboard, focus and ARIA. Your update decides every change, whether a person or an agent asked."
           ),
           h.div.class("mt-4 w-full max-w-xl text-left").children(
             CommandLine(h, {
               props: {
                 args:
-                  "effect@^4.2.1 @ui-sdk/web@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 ui-effect-sdk",
+                  "effect@^4.2.1 @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26 ui-effect-sdk",
                 mode: "install"
               }
             })

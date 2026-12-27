@@ -73,7 +73,7 @@ their yes.
 
 ## 5. Update the words
 
-- **Counts**: "56 entries" in `README.md`, the key count in
+- **Counts**: "57 entries" in `README.md`, the key count in
   `DEVELOPMENT.md`, and both in `docs/README.md` and
   `site/src/pages/HomePage.ts`.
 - **Versions**: the install line, in every file `test/install.test.ts` lists,

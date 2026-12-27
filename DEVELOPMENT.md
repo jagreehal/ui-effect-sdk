@@ -65,11 +65,11 @@ suites run in Chromium only.
 
 - **Every controlled key:** `pnpm test:contract`
   (`example/e2e/contract.spec.ts`) reads the keys from ui-sdk's manifest the
-  way `pnpm generate` does: 59 keys (56 combinators and 3 text fields) on 47
-  elements in 42 entries. It binds each key to a Model whose `update`
+  way `pnpm generate` does: 60 keys (57 combinators and 3 text fields) on 48
+  elements in 43 entries. It binds each key to a Model whose `update`
   refuses, accepts or rewrites the change, has the agent bridge ask for one,
   and checks that the element, and the agent's next snapshot where it shows
-  the key, hold the Model's value. 48 keys also get a person's click or key
+  the key, hold the Model's value. 49 keys also get a person's click or key
   press. Keys with two values, like `open`, have no rewrite. A key with no
   case in `example/e2e/contract-cases.ts` fails the suite, so an upgrade
   can't add one untested.
@@ -102,9 +102,6 @@ The suites pin these behaviours exactly, so a change in ui-sdk or a browser
 shows up as a test to update. None of them use `test.fail`, which would
 accept any failure.
 
-- **Token Input with a Trigger Menu:** when the Model controls the Token
-  Input's `value`, typing `@` leaves the menu closed; a Token Input that
-  keeps its own value opens it. `token-input.spec.ts` checks both.
 - **Person path only:** the contract suite runs File Input `value` and
   Trigger Menu `open` from the person's side (marked `fixme` for the agent).
   An agent can't send a `File`, and ui-sdk opens the Trigger Menu once a

@@ -13,8 +13,8 @@ export const agentPrompt = (origin: string): string =>
     "Build this app's UI on ui-effect-sdk, the glue between Effect UI and ui-sdk.",
     `Read ${origin}${
       fileHref("llms-full.txt")
-    } first: the guides and all 56 component references.`,
-    "Install: pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 ui-effect-sdk",
+    } first: the guides and all 57 component references.`,
+    "Install: pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26 ui-effect-sdk",
     "Register each element once at the entry point: import \"@ui-sdk/web/<entry>\". With server rendering, import them after HtmlHydrate.hydrate starts.",
     "Bind keys with the combinators and keep the state in the Model: Switch(h).pipe(Switch.checked(model.on, (on, { source }) => Msg.Toggled({ on, source }))).children(SwitchThumb(h)).",
     "update decides each change. Return the Model unchanged to refuse one. A change from ui-sdk's agent bridge arrives with source \"agent\".",
@@ -23,7 +23,7 @@ export const agentPrompt = (origin: string): string =>
     `For a styled component in the app's look, follow the skill's compose-component recipe (node_modules/ui-effect-sdk/skills/ui-effect-sdk/references/compose-component.md): one file per entry that re-exports the binding and exports styled parts taking (h, { class }). Copy the shape of ${origin}${
       fileHref("r/tree.json")
     }.`,
-    "For a widget ui-sdk doesn't ship, like a stepper or a transfer list, follow create-widget.md in the same folder: a primitive with @ui-sdk/core, its custom elements, then a binding with controlled or decoded."
+    "For a widget ui-sdk doesn't ship, like a transfer list, follow create-widget.md in the same folder: a primitive with @ui-sdk/core, its custom elements, then a binding with controlled or decoded."
   ].join("\n")
 
 const CopyPromptMessage = UiSchema.TaggedEnum({

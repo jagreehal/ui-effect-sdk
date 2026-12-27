@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-beta.25",
+  "version": "0.1.0-beta.26",
   "elements": {
     "ui-accordion": "accordion",
     "ui-accordion-item": "accordion",
@@ -295,6 +295,17 @@
     "ui-slider-thumb": "slider",
     "ui-slider-thumb-input": "slider",
     "ui-slider-value": "slider",
+    "ui-stepper": "stepper",
+    "ui-stepper-list": "stepper",
+    "ui-stepper-item": "stepper",
+    "ui-stepper-trigger": "stepper",
+    "ui-stepper-indicator": "stepper",
+    "ui-stepper-separator": "stepper",
+    "ui-stepper-title": "stepper",
+    "ui-stepper-description": "stepper",
+    "ui-stepper-panel": "stepper",
+    "ui-stepper-previous": "stepper",
+    "ui-stepper-next": "stepper",
     "ui-switch": "switch",
     "ui-switch-thumb": "switch",
     "ui-tabs": "tabs",
@@ -563,6 +574,10 @@
     },
     "ui-slider.value": {
       "type": "number | number[]",
+      "kind": "typed"
+    },
+    "ui-stepper.value": {
+      "type": "string | null",
       "kind": "typed"
     },
     "ui-switch.checked": {

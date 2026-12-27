@@ -452,8 +452,7 @@ combos("Switch in an Accordion", async ({ page }) => {
 })
 
 // The Token Input with a Trigger Menu inside: token-input.spec.ts holds the
-// person's path, including how a Model-controlled Token Input keeps its menu
-// closed.
+// person's path.
 test("the agent drives a Token Input with a Trigger Menu inside, and typing goes on after a refusal", async ({ page }) => {
   const field = page.getByRole("textbox", { name: "Model value", exact: true })
   const model = page.getByTestId("model")

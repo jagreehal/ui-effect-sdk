@@ -141,6 +141,15 @@
   "ui-slider-thumb-input": [
     "input"
   ],
+  "ui-stepper-next": [
+    "button"
+  ],
+  "ui-stepper-previous": [
+    "button"
+  ],
+  "ui-stepper-trigger": [
+    "button"
+  ],
   "ui-tabs-tab": [
     "button"
   ],
