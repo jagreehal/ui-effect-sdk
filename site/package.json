@@ -19,7 +19,7 @@
   "dependencies": {
     "@ui-sdk/web": "0.1.0-beta.25",
     "clsx": "2.1.1",
-    "effect": "4.2.1",
+    "effect": "4.2.2",
     "goeist": "0.1.0",
     "tailwind-merge": "3.7.3",
     "ui-effect-sdk": "workspace:*"

@@ -190,10 +190,10 @@ importers:
         version: 3.2.0
       '@effect/ui-devtools':
         specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
+        version: 4.2.1(effect@4.2.2)
       '@effect/vitest':
         specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+        version: 4.2.1(effect@4.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
@@ -213,11 +213,11 @@ importers:
         specifier: 0.67.1
         version: 0.67.1
       effect:
-        specifier: 4.2.1
-        version: 4.2.1
+        specifier: 4.2.2
+        version: 4.2.2
       effect-analyzer:
         specifier: 4.4.5
-        version: 4.4.5(effect@4.2.1)
+        version: 4.4.5(effect@4.2.2)
       happy-dom:
         specifier: 21.0.4
         version: 21.0.4
@@ -246,8 +246,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.2.1
-        version: 4.2.1
+        specifier: 4.2.2
+        version: 4.2.2
       goeist:
         specifier: 0.1.0
         version: 0.1.0
@@ -1540,8 +1540,8 @@ packages:
     peerDependencies:
       effect: ^4.0.7
 
-  effect@4.2.1:
-    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   enhanced-resolve@5.27.2:
     resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
@@ -2490,13 +2490,13 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.76.2
       '@effect/tsgo-win32-x64': 0.76.2
 
-  '@effect/ui-devtools@4.2.1(effect@4.2.1)':
+  '@effect/ui-devtools@4.2.1(effect@4.2.2)':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
 
-  '@effect/vitest@4.2.1(effect@4.2.1)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
+  '@effect/vitest@4.2.1(effect@4.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -3157,11 +3157,11 @@ snapshots:
       '@dprint/win32-arm64': 0.67.1
       '@dprint/win32-x64': 0.67.1
 
-  effect-analyzer@4.4.5(effect@4.2.1):
+  effect-analyzer@4.4.5(effect@4.2.2):
     dependencies:
       '@effect/tsgo': 0.76.2
       '@statelyai/graph': 2.7.1(zod@4.6.7)
-      effect: 4.2.1
+      effect: 4.2.2
       semver: 7.8.6
       ts-morph: 28.0.0
       tsx: 4.23.15
@@ -3187,7 +3187,7 @@ snapshots:
       - webcola
       - xstate
 
-  effect@4.2.1: {}
+  effect@4.2.2: {}
 
   enhanced-resolve@5.27.2:
     dependencies:
