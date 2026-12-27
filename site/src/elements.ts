@@ -44,6 +44,7 @@ const loaders = new Map<string, () => Promise<object>>([
   ["select", () => import("@ui-sdk/web/select")],
   ["separator", () => import("@ui-sdk/web/separator")],
   ["slider", () => import("@ui-sdk/web/slider")],
+  ["stepper", () => import("@ui-sdk/web/stepper")],
   ["switch", () => import("@ui-sdk/web/switch")],
   ["tabs", () => import("@ui-sdk/web/tabs")],
   ["textarea", () => import("@ui-sdk/web/textarea")],

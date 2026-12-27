@@ -31,7 +31,7 @@
 
 ## Why use it
 
-**You build with agents.** Your agent gets typed bindings for ui-sdk's 56
+**You build with agents.** Your agent gets typed bindings for ui-sdk's 57
 entries and a skill with three recipes: build an interface, compose a styled
 component in your app's look, and make a widget ui-sdk doesn't ship. ui-sdk
 handles keyboard, focus, ARIA and popups, so your agent writes state, markup
@@ -92,7 +92,7 @@ Try them on the [live site](https://jagreehal.github.io/ui-effect-sdk/#showcase)
 
 ## What you get
 
-- **56 entries, generated.** The bindings come from `@ui-sdk/web`'s
+- **57 entries, generated.** The bindings come from `@ui-sdk/web`'s
   `custom-elements.json`, so a ui-sdk release is a version bump and
   `pnpm generate`.
 - **Typed values.** Untyped keys, like a Select's value, take a Schema and
@@ -122,7 +122,7 @@ controls and its styling hooks.
 Install it from npm with ui-sdk and Effect. It's at 0.x and tracks ui-sdk's beta.
 
 ```sh
-pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 ui-effect-sdk
+pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26 ui-effect-sdk
 ```
 
 Effect UI ships inside `effect` 4.2+ as `effect/ui`, `effect/ui/html` and

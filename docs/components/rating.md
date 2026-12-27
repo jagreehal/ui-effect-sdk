@@ -5,7 +5,7 @@ description: "Pick a score from a row of stars, whole or half, with a preview as
 
 # Rating
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.26 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/rating" // registers the elements

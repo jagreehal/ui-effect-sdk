@@ -100,7 +100,7 @@ The classes read shadcn/ui's theme variables (`--card`, `--accent`,
 
 ## Compose your own with your agent
 
-The registry holds three components; ui-effect-sdk binds 56 entries. For the
+The registry holds three components; ui-effect-sdk binds 57 entries. For the
 rest, ask your coding agent. The skill the package ships has a recipe,
 `skills/ui-effect-sdk/references/compose-component.md`, that writes any entry
 as a styled file in this shape: it reads the entry's parts and styling hooks,

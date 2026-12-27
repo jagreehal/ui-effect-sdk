@@ -2,7 +2,7 @@
 
 ## 1. Find the entries
 
-`node_modules/ui-effect-sdk/docs/components/README.md` lists all 56 entries.
+`node_modules/ui-effect-sdk/docs/components/README.md` lists all 57 entries.
 To pick one for a job (a Switch to turn a setting on or off, a Select for one
 of several options in a popup), use the table in ui-sdk's
 `node_modules/@ui-sdk/core/skills/ui-sdk/references/build-interface.md`.

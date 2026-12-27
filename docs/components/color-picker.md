@@ -5,7 +5,7 @@ description: "Choose a color by dragging across an area and along sliders, typin
 
 # Color Picker
 
-<!-- Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit. -->
+<!-- Generated from @ui-sdk/web@0.1.0-beta.26 custom-elements.json by scripts/generate.ts. Do not edit. -->
 
 ```ts
 import "@ui-sdk/web/color-picker" // registers the elements
@@ -53,7 +53,7 @@ Every part is optional, so use the ones your picker needs.
 - **ui-color-picker-area** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.
 - **ui-color-picker-area-canvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.
 - **ui-color-picker-area-thumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.
-- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`.
+- **ui-color-picker-slider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`. A hue slider also sets `--color-slider-spectrum`, every hue at full saturation.
 - **ui-color-picker-slider-thumb** shows where the channel sits along its slider.
 - **ui-color-picker-swatch** shows the color, named for screen readers, like "vivid blue".
 - **ui-color-picker-input** wraps an `<input>`, which reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.

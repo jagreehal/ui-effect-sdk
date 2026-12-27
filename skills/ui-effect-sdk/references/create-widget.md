@@ -1,10 +1,10 @@
 # Build a widget ui-sdk doesn't ship
 
-A widget ui-sdk doesn't have, like a stepper or a transfer list, takes three
+A widget ui-sdk doesn't have, like a transfer list, takes three
 files: a primitive made with `@ui-sdk/core`, the custom elements made from it,
 and the binding to Effect UI, like ui-effect-sdk's own.
 
-Check first that no entry covers it: `docs/components/README.md` lists all 56.
+Check first that no entry covers it: `docs/components/README.md` lists all 57.
 If one covers part of it, compose that entry rather than rewriting its
 behaviour. A primitive that needs its own options, like two lists that share a
 selection, writes `role: "option"` on its own slots instead.
@@ -17,7 +17,8 @@ the spec, then the primitive with `definePrimitive`, from ui-sdk's behaviours.
 
 Each key the Model controls takes four things: an option, its name in
 `controlled`, a `sync` that copies the option into state, and a
-`createChange` call that asks for a new value. This is a whole stepper:
+`createChange` call that asks for a new value. This is a whole stepper, kept small
+to show the parts (for a real one, use `ui-effect-sdk/stepper`):
 
 ```ts stepper-primitive.ts
 import { type ChangeDetails, createChange, definePrimitive } from "@ui-sdk/core"

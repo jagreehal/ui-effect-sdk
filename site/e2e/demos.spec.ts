@@ -165,3 +165,54 @@ test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
   await create.click()
   await expect(preview.getByText(/Model: 2 events,/)).toBeVisible()
 })
+
+test("Stepper: Next, Back and the steps move the Model in order", async ({ page }) => {
+  await open(page, "/docs/components/stepper")
+
+  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const titles = ["Address", "Shipping", "Payment"]
+  const step = (name: string) => preview.getByRole("button", { name })
+  const back = step("Back")
+  const next = step("Next")
+
+  const expectState = async (current: number, source: string) => {
+    for (const [index, title] of titles.entries()) {
+      const button = step(title)
+
+      await (index === current
+        ? expect(button).toHaveAttribute("aria-current", "step")
+        : expect(button).not.toHaveAttribute("aria-current", "step"))
+      // Steps are taken in order: only the next one ahead is in reach.
+      await (index > current + 1
+        ? expect(button).toHaveAttribute("aria-disabled", "true")
+        : expect(button).not.toHaveAttribute("aria-disabled", "true"))
+    }
+
+    await (current === 0
+      ? expect(back).toHaveAttribute("aria-disabled", "true")
+      : expect(back).not.toHaveAttribute("aria-disabled", "true"))
+    await (current === titles.length - 1
+      ? expect(next).toHaveAttribute("aria-disabled", "true")
+      : expect(next).not.toHaveAttribute("aria-disabled", "true"))
+    await expect(
+      preview.getByText(
+        `Model: ${titles[current]?.toLowerCase()}, last change from ${source}`
+      )
+    ).toBeVisible()
+  }
+
+  await expectState(0, "none yet")
+  await next.click()
+  await expectState(1, "mouse")
+  await step("Payment").click()
+  await expectState(2, "mouse")
+  await back.click()
+  await expectState(1, "mouse")
+  await step("Address").click()
+  await expectState(0, "mouse")
+
+  await step("Address").focus()
+  await page.keyboard.press("ArrowRight")
+  await page.keyboard.press("Enter")
+  await expectState(1, "keyboard")
+})

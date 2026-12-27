@@ -592,6 +592,26 @@ export const cases = {
       }
     }
   },
+  "ui-stepper": {
+    label: "Setup",
+    html: `<ui-stepper aria-label="Setup"><ui-stepper-list>${
+      ["account", "workspace", "invite"].map((v) =>
+        `<ui-stepper-item value="${v}"><ui-stepper-trigger><button type="button"><ui-stepper-indicator></ui-stepper-indicator></button></ui-stepper-trigger><ui-stepper-title>${v}</ui-stepper-title></ui-stepper-item>`
+      ).join("")
+    }</ui-stepper-list>${
+      ["account", "workspace", "invite"].map((v) =>
+        `<ui-stepper-panel value="${v}">${v} settings</ui-stepper-panel>`
+      ).join("")
+    }<ui-stepper-next><button type="button">Next</button></ui-stepper-next></ui-stepper>`,
+    keys: {
+      value: {
+        initial: "account",
+        request: "workspace",
+        rewrite: "invite",
+        person: click("ui-stepper-next button")
+      }
+    }
+  },
   "ui-switch": {
     label: "Airplane mode",
     html:

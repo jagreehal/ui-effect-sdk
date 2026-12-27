@@ -1,4 +1,4 @@
-// Generated from @ui-sdk/web@0.1.0-beta.25 custom-elements.json by scripts/generate.ts. Do not edit.
+// Generated from @ui-sdk/web@0.1.0-beta.26 custom-elements.json by scripts/generate.ts. Do not edit.
 // Register the elements with `import "@ui-sdk/web/trigger-menu"`.
 import * as Schema from "effect/Schema"
 import { Html } from "effect/ui/html"

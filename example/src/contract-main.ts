@@ -67,6 +67,8 @@ import "@ui-sdk/web/select"
 // oxlint-disable-next-line import/no-unassigned-import -- registers the elements
 import "@ui-sdk/web/slider"
 // oxlint-disable-next-line import/no-unassigned-import -- registers the elements
+import "@ui-sdk/web/stepper"
+// oxlint-disable-next-line import/no-unassigned-import -- registers the elements
 import "@ui-sdk/web/switch"
 // oxlint-disable-next-line import/no-unassigned-import -- registers the elements
 import "@ui-sdk/web/tabs"
