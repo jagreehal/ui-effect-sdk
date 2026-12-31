@@ -1,4 +1,5 @@
 import { cn } from "@/registry/new-york/lib/utils"
+import { inputClass } from "@/registry/new-york/ui/input"
 import type { Html } from "effect/ui/html"
 import {
   ColorPicker,
@@ -110,9 +111,7 @@ export const ColorPickerInput = <Msg>(
 ) =>
   ColorPickerInputElement(h).class(cn("block w-full", options.class)).children(
     h.input
-      .class(
-        "border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 font-mono text-sm shadow-xs outline-none focus-visible:ring-[3px]"
-      )
+      .class(cn(inputClass, "font-mono"))
       .attr("aria-label", options.label ?? "Color")
   )
 

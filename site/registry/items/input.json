@@ -1,0 +1,7 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "A one-line text field, styled for hints, errors and a disabled state.",
+  "category": "Inputs",
+  "entries": ["input", "field"]
+}

@@ -1,7 +1,8 @@
 # Third-party notices
 
-The docs site reuses code from two projects. Each copied or adapted file
-starts with a comment naming its source.
+The docs site reuses code from two projects. This file is the notice for the
+site's own files. A registry component that needs a notice carries its own
+copyright line, because it's copied into other projects without this file.
 
 ## shadcn-effect
 
@@ -37,7 +38,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The icon data in `src/lib/icons.ts` comes from [Lucide](https://lucide.dev)
+The icon data in `src/lib/icons.ts` and
+`registry/new-york/lib/more-icons.ts` comes from [Lucide](https://lucide.dev)
 (ISC License, Copyright (c) for portions of Lucide are held by Cole Bemis
 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are
 held by Lucide Contributors 2022).

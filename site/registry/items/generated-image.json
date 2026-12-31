@@ -1,0 +1,19 @@
+{
+  "name": "generated-image",
+  "title": "Generated Image",
+  "description": "A frame that holds an image's shape while it generates, then shows it or says what went wrong.",
+  "category": "AI",
+  "entries": [
+    "input"
+  ],
+  "css": {
+    "@keyframes generated-image-sweep": {
+      "from": {
+        "transform": "translateX(-100%)"
+      },
+      "to": {
+        "transform": "translateX(100%)"
+      }
+    }
+  }
+}

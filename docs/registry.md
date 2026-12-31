@@ -12,13 +12,10 @@ ui-effect-sdk's bindings. It's built to sit beside
 [shadcn-effect](https://www.shadcn-effect.com), which ports shadcn/ui to Effect
 UI's kit: the components share its theme, its `cn` helper and its icons.
 
-| Item           | Example             |
-| -------------- | ------------------- |
-| `tree`         | `tree-demo`         |
-| `token-input`  | `token-input-demo`  |
-| `color-picker` | `color-picker-demo` |
-
-Each component page shows its styled example under **Styled with shadcn/ui**.
+Browse them in the [gallery](https://jagreehal.github.io/ui-effect-sdk/docs/gallery).
+Each item, such as `tree`, has an example that uses it, `tree-demo`. Some are
+styled parts over a ui-effect-sdk binding, some build on Effect UI's kit, and
+some are plain markup. In all of them, your Model holds the state.
 
 ## Set up the project
 
@@ -64,8 +61,9 @@ pnpm dlx shadcn@latest add @ui-effect-sdk/tree @ui-effect-sdk/color-picker
 
 ## Register the elements and mount
 
-Import each ui-sdk entry once at your entry point, as [Getting
-started](getting-started.md) shows, then mount the example:
+Import each ui-sdk entry the component uses once at your entry point, as
+[Getting started](getting-started.md) shows. Its gallery page lists them. Then
+mount the example:
 
 ```ts
 import "./style.css"
@@ -81,8 +79,9 @@ Layer.launch(Main).pipe(Effect.runFork)
 
 ## How a component looks
 
-Each file re-exports the binding that holds the Model's keys, like `Tree`,
-and exports styled parts that take `h` and an optional `class`, as
+A file built on a binding exports it too, as it holds the Model's keys: `Tree`
+under its own name, or `SwitchElement` where the styled part is `Switch`. The
+styled parts take `h` and an optional `class`, as
 shadcn-effect's do. They return the element, so you keep chaining `.attr`,
 `.pipe` and `.children`:
 
@@ -100,14 +99,13 @@ The classes read shadcn/ui's theme variables (`--card`, `--accent`,
 
 ## Compose your own with your agent
 
-The registry holds three components; ui-effect-sdk binds 57 entries. For the
-rest, ask your coding agent. The skill the package ships has a recipe,
-`skills/ui-effect-sdk/references/compose-component.md`, that writes any entry
-as a styled file in this shape: it reads the entry's parts and styling hooks,
-takes shadcn/ui's classes, re-exports the binding and checks the result in a
-browser. Ask:
+For any other component, ask your coding agent. The skill in the package has a
+recipe, `skills/ui-effect-sdk/references/compose-component.md`, for writing an
+entry as a styled file in this shape. Your agent reads the entry's parts and
+styling hooks, takes shadcn/ui's classes, re-exports the binding and checks the
+result in a browser. Ask:
 
-> Compose a styled Rating with the ui-effect-sdk skill.
+> Compose a styled Meter with the ui-effect-sdk skill.
 
-The agent writes `components/ui/rating.ts` next to the ones from the registry,
+The agent writes `components/ui/meter.ts` next to the ones from the registry,
 and it's yours to change like them.

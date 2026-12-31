@@ -1,0 +1,14 @@
+{
+  "name": "menu-dock",
+  "title": "Menu Dock",
+  "description": "A bar of labeled icons with an underline that slides to the chosen one.",
+  "category": "Navigation",
+  "entries": [],
+  "css": {
+    "@keyframes menu-dock-hop": {
+      "40%": {
+        "transform": "translateY(-4px)"
+      }
+    }
+  }
+}

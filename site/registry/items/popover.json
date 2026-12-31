@@ -1,0 +1,10 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "A small panel beside its button, for a quick edit or a few details.",
+  "category": "Overlays",
+  "entries": [
+    "popover",
+    "input"
+  ]
+}

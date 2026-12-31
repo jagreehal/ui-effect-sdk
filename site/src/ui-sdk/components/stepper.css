@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/stepper/stepper.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="stack"]:has(> [data-slot="stepper"]) {
     max-width: 100%;

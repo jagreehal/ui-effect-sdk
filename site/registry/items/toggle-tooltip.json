@@ -1,0 +1,9 @@
+{
+  "name": "toggle-tooltip",
+  "title": "Toggle Tooltip",
+  "description": "A tooltip that a press opens and closes, so it works on touch screens.",
+  "category": "Buttons",
+  "entries": [
+    "tooltip"
+  ]
+}

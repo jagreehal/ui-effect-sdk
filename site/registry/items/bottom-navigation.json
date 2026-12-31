@@ -1,0 +1,9 @@
+{
+  "name": "bottom-navigation",
+  "title": "Bottom Navigation",
+  "description": "A phone's tab bar, with an icon, a label and a badge for each section.",
+  "category": "Navigation",
+  "entries": [
+    "tabs"
+  ]
+}

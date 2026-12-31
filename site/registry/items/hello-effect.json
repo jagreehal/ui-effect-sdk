@@ -1,0 +1,17 @@
+{
+  "name": "hello-effect",
+  "title": "Hello Effect",
+  "description": "The word hello, written in one cursive line, with a message once the pen lifts.",
+  "category": "Effects",
+  "entries": [],
+  "css": {
+    "@keyframes hello-effect-draw": {
+      "from": {
+        "stroke-dashoffset": "1"
+      },
+      "to": {
+        "stroke-dashoffset": "0"
+      }
+    }
+  }
+}

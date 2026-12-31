@@ -1,0 +1,17 @@
+{
+  "name": "animated-beam",
+  "title": "Animated Beam",
+  "description": "A line between two nodes with a light running along it, redrawn when the layout changes size.",
+  "category": "Effects",
+  "entries": [],
+  "css": {
+    "@keyframes animated-beam-run": {
+      "from": {
+        "stroke-dashoffset": "var(--beam-light)"
+      },
+      "to": {
+        "stroke-dashoffset": "-1.2"
+      }
+    }
+  }
+}

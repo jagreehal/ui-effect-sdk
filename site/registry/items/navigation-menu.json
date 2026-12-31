@@ -1,0 +1,7 @@
+{
+  "name": "navigation-menu",
+  "title": "Navigation Menu",
+  "description": "The links across a site's header, some of which open a panel of related pages.",
+  "category": "Navigation",
+  "entries": ["navigation-menu"]
+}

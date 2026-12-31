@@ -79,7 +79,11 @@ const check = (page: Page, step: string, expect: Partial<Model>) =>
       model.reference,
       `${step}: native input drifted`
     )
-    assert.equal(elements.reviewing, model.reviewing, `${step}: dialog drifted`)
+    assert.equal(
+      elements.reviewing,
+      model.status === "reviewing",
+      `${step}: dialog drifted`
+    )
   })
 
 interface Step {
@@ -261,18 +265,40 @@ for (const path of ["/", "/ssr.html"]) {
 
     // Dialog
     await page.getByRole("button", { name: "Review payment" }).click()
-    await check(page, "person opens review", { reviewing: true })
+    await check(page, "person opens review", { status: "reviewing" })
     await page.keyboard.press("Escape")
-    await check(page, "person presses Escape", { reviewing: false })
+    await check(page, "person presses Escape", { status: "editing" })
     await page.getByRole("button", { name: "Review payment" }).click()
     await page.getByRole("button", { name: "Pay", exact: true }).click()
     await check(page, "person pays: dialog closed by the Model", {
-      paid: true,
-      reviewing: false
+      status: "paid"
     })
-    await act(page, { ref: "Confirm payment", action: "open", args: [] })
-    await check(page, "agent opens review after paying: refused", {
-      reviewing: false
-    })
+    // Paid locks the terms, for a person and for the agent.
+    const locked = decodeModel((await readPage(page)).model)
+
+    await expect(page.getByRole("combobox", { name: "Payment currency" }))
+      .toBeDisabled()
+    await expect(page.getByRole("switch", { name: "Allow USD" }))
+      .toBeDisabled()
+    await expect(page.getByRole("slider", { name: "Amount" })).toBeDisabled()
+    await expect(input).toBeDisabled()
+    await expect(page.getByRole("button", { name: "Review payment" }))
+      .toBeDisabled()
+
+    for (
+      const step of [
+        { ref: "Payment currency", action: "setValue", args: ["GBP"] },
+        { ref: "Allow USD", action: "setChecked", args: [true] },
+        { ref: "Amount", action: "setValue", args: [100] },
+        { ref: "Reference", action: "setValue", args: ["late"] },
+        { ref: "Review payment", action: "setOpen", args: [true] }
+      ]
+    ) {
+      const result = await act(page, step)
+
+      // The control is found but disabled, not missing.
+      assert.match(result.error?.message ?? "", /takes no set/, step.ref)
+      await check(page, `agent sets ${step.ref} once paid: refused`, locked)
+    }
   })
 }

@@ -1,0 +1,10 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "A dialog that slides in from an edge of the screen, for a form or details beside the page.",
+  "category": "Overlays",
+  "entries": [
+    "dialog",
+    "input"
+  ]
+}

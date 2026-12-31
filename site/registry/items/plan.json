@@ -1,0 +1,9 @@
+{
+  "name": "plan",
+  "title": "Plan",
+  "description": "The steps an agent settled on, with how many are done and which one it's on.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

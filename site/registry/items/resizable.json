@@ -1,0 +1,7 @@
+{
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Panels that trade room when people drag the line between them or press an arrow key.",
+  "category": "Layout",
+  "entries": ["resizable"]
+}

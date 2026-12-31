@@ -1,0 +1,9 @@
+{
+  "name": "stack-trace",
+  "title": "Stack Trace",
+  "description": "A crash with your own frames in view and the framework's folded behind a count.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

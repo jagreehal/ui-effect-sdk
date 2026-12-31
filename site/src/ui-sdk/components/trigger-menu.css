@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/trigger-menu/trigger-menu.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* Room below the field for the open list, above the console. */
   :scope:is(

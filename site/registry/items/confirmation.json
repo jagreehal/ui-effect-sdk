@@ -1,0 +1,7 @@
+{
+  "name": "confirmation",
+  "title": "Confirmation",
+  "description": "The question an agent asks before a risky command runs, with Deny and Approve.",
+  "category": "AI",
+  "entries": []
+}

@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { buttonClass } from "#site/lib/button"
 import { Icon } from "#site/lib/icon"
 import { CheckIcon, SparklesIcon } from "#site/lib/icons"

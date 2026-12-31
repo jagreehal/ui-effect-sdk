@@ -1,0 +1,9 @@
+{
+  "name": "schema-display",
+  "title": "Schema Display",
+  "description": "An API endpoint's method and path, with its parameters, body and response.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

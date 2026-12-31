@@ -1,0 +1,7 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A round picture of a person, with initials when there is none, a status dot and overlapping groups.",
+  "category": "Media",
+  "entries": ["avatar"]
+}

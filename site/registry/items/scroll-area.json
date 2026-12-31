@@ -1,0 +1,7 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "A box that scrolls its own content, with a thin scrollbar that shows when it is needed.",
+  "category": "Layout",
+  "entries": ["scroll-area"]
+}

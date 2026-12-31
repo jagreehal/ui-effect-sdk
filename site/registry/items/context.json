@@ -1,0 +1,7 @@
+{
+  "name": "context",
+  "title": "Context",
+  "description": "How full a chat's context window is, on a button that opens the token counts and warns near the limit.",
+  "category": "AI",
+  "entries": ["popover", "progress"]
+}

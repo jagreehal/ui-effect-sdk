@@ -1,0 +1,9 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "A menu of actions at the pointer, opened by a right-click, a long press or Shift+F10.",
+  "category": "Menus",
+  "entries": [
+    "menu"
+  ]
+}

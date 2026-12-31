@@ -1,0 +1,7 @@
+{
+  "name": "voice-selector",
+  "title": "Voice Selector",
+  "description": "A searchable dialog of text-to-speech voices, with a sample to play on each row.",
+  "category": "AI",
+  "entries": ["dialog", "command"]
+}

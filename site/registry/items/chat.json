@@ -1,0 +1,7 @@
+{
+  "name": "chat",
+  "title": "Chat",
+  "description": "A whole conversation with an agent: streamed Markdown replies, their reasoning, and a field that sends or stops.",
+  "category": "AI",
+  "entries": ["input", "textarea", "collapsible"]
+}

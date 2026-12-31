@@ -1,0 +1,9 @@
+{
+  "name": "commit",
+  "title": "Commit",
+  "description": "A commit's message, author and hash, opening onto the files it changed.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

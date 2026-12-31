@@ -1,0 +1,9 @@
+{
+  "name": "queue",
+  "title": "Queue",
+  "description": "An agent's to-do list in two sections, where items move to Completed as it works.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

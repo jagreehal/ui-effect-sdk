@@ -1,0 +1,7 @@
+{
+  "name": "model-selector",
+  "title": "Model Selector",
+  "description": "A small menu in a composer that picks the model for the next message, or how hard it thinks.",
+  "category": "AI",
+  "entries": ["menu", "input", "textarea"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "float",
+  "title": "Float",
+  "description": "Pin a count, a dot or a button to a corner or edge of another element.",
+  "category": "Layout",
+  "entries": []
+}

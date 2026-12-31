@@ -1,0 +1,7 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "The trail from the home page to the page people are on, with a menu for the levels that don't fit.",
+  "category": "Navigation",
+  "entries": ["menu"]
+}

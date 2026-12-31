@@ -1,0 +1,7 @@
+{
+  "name": "qr-code",
+  "title": "QR Code",
+  "description": "A link or short text as a QR code, with four levels of error correction, a logo and downloads.",
+  "category": "Media",
+  "entries": ["input"]
+}

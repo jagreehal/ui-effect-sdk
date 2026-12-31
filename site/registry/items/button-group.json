@@ -1,0 +1,7 @@
+{
+  "name": "button-group",
+  "title": "Button Group",
+  "description": "Joins buttons and a menu into one control.",
+  "category": "Buttons",
+  "entries": ["menu"]
+}

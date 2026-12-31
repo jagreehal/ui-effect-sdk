@@ -1,0 +1,9 @@
+{
+  "name": "tool",
+  "title": "Tool",
+  "description": "A tool call an agent made, as a line that says how it went and opens onto its output.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

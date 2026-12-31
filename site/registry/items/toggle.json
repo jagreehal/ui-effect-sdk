@@ -1,0 +1,7 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A button that stays pressed until it's pressed again.",
+  "category": "Selection",
+  "entries": ["toggle"]
+}

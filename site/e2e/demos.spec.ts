@@ -3,7 +3,7 @@ import { expect, open, test } from "./fixtures.ts"
 test("Switch: a click flips aria-checked and the Model's readout", async ({ page }) => {
   await open(page, "/docs/components/switch")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
   const toggle = preview.getByRole("switch", { name: "Airplane mode" })
 
   await expect(toggle).toHaveAttribute("aria-checked", "false")
@@ -15,7 +15,7 @@ test("Switch: a click flips aria-checked and the Model's readout", async ({ page
 test("Switch: Space on the focused switch goes through update", async ({ page }) => {
   await open(page, "/docs/components/switch")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
   const toggle = preview.getByRole("switch", { name: "Airplane mode" })
 
   await toggle.focus()
@@ -27,15 +27,15 @@ test("Switch: Space on the focused switch goes through update", async ({ page })
 test("the Code tab shows the demo's source", async ({ page }) => {
   await open(page, "/docs/components/switch")
 
-  await page.getByRole("tab", { name: "Code" }).click()
-  await expect(page.getByText("switch-demo.ts")).toBeVisible()
+  await page.getByRole("tab", { name: "Code" }).first().click()
+  await expect(page.getByText("switch-demo.ts").first()).toBeVisible()
   await expect(page.getByText(/Switch\.checked\(/)).toBeVisible()
 })
 
 test("Dialog: the trigger opens it and Escape closes it", async ({ page }) => {
   await open(page, "/docs/components/dialog")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
 
   await preview.getByRole("button", { name: "Share" }).click()
   await expect(page.getByRole("dialog")).toBeVisible()
@@ -46,7 +46,7 @@ test("Dialog: the trigger opens it and Escape closes it", async ({ page }) => {
 test("Select: choosing Editor reaches the Model", async ({ page }) => {
   await open(page, "/docs/components/select")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
 
   await preview.getByRole("combobox").click()
   await page.getByRole("option", { name: "Editor" }).click()
@@ -66,7 +66,7 @@ for (const { entry, label } of [
   test(`${entry}: the readout counts 1 character, then 2 characters`, async ({ page }) => {
     await open(page, `/docs/components/${entry}`)
 
-    const preview = page.getByRole("tabpanel", { name: "Preview" })
+    const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
     const field = preview.getByRole("textbox", { name: label })
 
     await field.pressSequentially("a")
@@ -134,7 +134,7 @@ test("Autocomplete: typing opens the suggestions, and one can be chosen", async 
 test("Date Picker: picking a day closes the calendar and returns focus", async ({ page }) => {
   await open(page, "/docs/components/date-picker")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
   const trigger = preview.locator("ui-date-picker-trigger button")
   const calendar = page.getByRole("dialog")
 
@@ -157,7 +157,7 @@ test("Date Picker: picking a day closes the calendar and returns focus", async (
 test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
   await open(page, "/docs/components/toast")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
   const create = preview.getByRole("button", { name: "Create event" })
 
   await create.click()
@@ -169,7 +169,7 @@ test("Toast: the readout counts 1 event, then 2 events", async ({ page }) => {
 test("Stepper: Next, Back and the steps move the Model in order", async ({ page }) => {
   await open(page, "/docs/components/stepper")
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
   const titles = ["Address", "Shipping", "Payment"]
   const step = (name: string) => preview.getByRole("button", { name })
   const back = step("Back")

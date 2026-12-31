@@ -1,0 +1,7 @@
+{
+  "name": "item",
+  "title": "Item",
+  "description": "A row with an icon, a title, a line of detail and its actions.",
+  "category": "Layout",
+  "entries": []
+}

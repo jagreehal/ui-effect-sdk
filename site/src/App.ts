@@ -1,8 +1,8 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { SiteFooter, SiteHeader } from "#site/components/SiteHeader"
 import { ComponentPage } from "#site/pages/ComponentPage"
 import { ComponentsPage } from "#site/pages/ComponentsPage"
 import { DocPage } from "#site/pages/DocPage"
+import { GalleryItemPage, GalleryPage } from "#site/pages/GalleryPage"
 import { HomePage } from "#site/pages/HomePage"
 import { AppRoute } from "#site/routes"
 import { Schema } from "effect"
@@ -42,6 +42,12 @@ export const App = Html.component({
       Components: (route) => ComponentsPage(h, { props: { route } }),
       Component: (route) =>
         ComponentPage(h, {
+          key: route.params.name,
+          props: { route, name: route.params.name }
+        }),
+      Gallery: (route) => GalleryPage(h, { props: { route } }),
+      GalleryItem: (route) =>
+        GalleryItemPage(h, {
           key: route.params.name,
           props: { route, name: route.params.name }
         }),

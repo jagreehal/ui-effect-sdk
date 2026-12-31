@@ -1,0 +1,7 @@
+{
+  "name": "listbox",
+  "title": "Listbox",
+  "description": "A list that keeps every option on screen, for one choice or several.",
+  "category": "Selection",
+  "entries": ["listbox"]
+}

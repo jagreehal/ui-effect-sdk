@@ -1,0 +1,7 @@
+{
+  "name": "autocomplete",
+  "title": "Autocomplete",
+  "description": "A text field that suggests matches and accepts any other text too.",
+  "category": "Selection",
+  "entries": ["autocomplete", "field"]
+}

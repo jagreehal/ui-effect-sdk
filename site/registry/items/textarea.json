@@ -1,0 +1,7 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A field for longer text that grows as it's written.",
+  "category": "Inputs",
+  "entries": ["textarea", "field"]
+}

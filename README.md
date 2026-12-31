@@ -100,8 +100,9 @@ Try them on the [live site](https://jagreehal.github.io/ui-effect-sdk/#showcase)
 - **Styling your way.** Style the `data-*` state attributes (`data-open`,
   `data-checked`, `data-highlighted`) with CSS or Tailwind. shadcn/ui's classes
   fit as they are; [Styling](https://jagreehal.github.io/ui-effect-sdk/docs/styling) shows a Switch.
-- **A shadcn registry.** Tree, Token Input and Color Picker in shadcn/ui's
-  look, added with the shadcn CLI as files you own, beside
+- **A shadcn registry.** A [gallery](https://jagreehal.github.io/ui-effect-sdk/docs/gallery)
+  of 174 components in shadcn/ui's look, from buttons to a kanban board. The
+  shadcn CLI adds each one as a file you own, beside
   [shadcn-effect](https://www.shadcn-effect.com)'s components. See
   [Registry](https://jagreehal.github.io/ui-effect-sdk/docs/registry).
 - **Server rendering.** Pages render on the server and hydrate in place.

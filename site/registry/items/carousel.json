@@ -1,0 +1,7 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "Slides people page through with arrows, dots, the keyboard or a swipe.",
+  "category": "Media",
+  "entries": ["carousel"]
+}

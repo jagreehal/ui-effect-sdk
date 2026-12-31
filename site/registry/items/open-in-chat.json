@@ -1,0 +1,7 @@
+{
+  "name": "open-in-chat",
+  "title": "Open in Chat",
+  "description": "A menu of AI apps that each open a new chat with your question already typed in.",
+  "category": "AI",
+  "entries": ["menu", "input"]
+}

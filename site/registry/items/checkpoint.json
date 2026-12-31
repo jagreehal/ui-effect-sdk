@@ -1,0 +1,7 @@
+{
+  "name": "checkpoint",
+  "title": "Checkpoint",
+  "description": "A labeled rule after an agent's turn, with a button that takes the chat back to it.",
+  "category": "AI",
+  "entries": []
+}

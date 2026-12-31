@@ -1,0 +1,10 @@
+{
+  "name": "sandbox-run",
+  "title": "Sandbox Run",
+  "description": "Code an agent ran, with its state, the code and what it printed.",
+  "category": "AI",
+  "entries": [
+    "collapsible",
+    "tabs"
+  ]
+}

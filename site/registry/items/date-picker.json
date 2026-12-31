@@ -1,0 +1,7 @@
+{
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "A button that opens a month of days and closes once a date is picked.",
+  "category": "Dates",
+  "entries": ["date-picker"]
+}

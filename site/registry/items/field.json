@@ -1,0 +1,7 @@
+{
+  "name": "field",
+  "title": "Field",
+  "description": "Lays out a control with its label, hint and error, and ties them together for screen readers.",
+  "category": "Inputs",
+  "entries": ["field", "input", "select", "switch"]
+}

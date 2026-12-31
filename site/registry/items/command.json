@@ -1,0 +1,10 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "A search field over a list of commands, inline or in a dialog, run with the arrow keys and Enter.",
+  "category": "Overlays",
+  "entries": [
+    "command",
+    "dialog"
+  ]
+}

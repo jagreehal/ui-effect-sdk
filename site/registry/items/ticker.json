@@ -1,0 +1,19 @@
+{
+  "name": "ticker",
+  "title": "Ticker",
+  "description": "A symbol, its price and its change on one line, formatted for any currency and language.",
+  "category": "Data",
+  "entries": [],
+  "css": {
+    "@keyframes ticker-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(50%)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "none"
+      }
+    }
+  }
+}

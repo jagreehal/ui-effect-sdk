@@ -1,0 +1,7 @@
+{
+  "name": "mic-selector",
+  "title": "Mic Selector",
+  "description": "A searchable list of your microphones that follows them as they come and go, and asks for access only when pressed.",
+  "category": "AI",
+  "entries": ["popover", "command"]
+}

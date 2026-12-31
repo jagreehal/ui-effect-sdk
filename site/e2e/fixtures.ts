@@ -1,8 +1,9 @@
 // Every test fails on an unexpected console error or page error.
-import type { Page } from "@playwright/test"
+import type { Locator, Page } from "@playwright/test"
 import { expect, test as base } from "@playwright/test"
 import { readdirSync } from "node:fs"
 import { join } from "node:path"
+import { registryItems } from "../scripts/registry-items.ts"
 
 export { expect }
 
@@ -16,12 +17,27 @@ export const test = base.extend<{ errorCollector: ReadonlyArray<string> }>({
         (error) => errors.push(`pageerror: ${error.message}`)
       )
       page.on("console", (message) => {
-        if (message.type() === "error") {
-          errors.push(`console.error: ${message.text()}`)
+        // Effect logs a failed view or command as "ERROR (#12)", at any level.
+        if (
+          message.type() === "error" ||
+          /(?:ERROR|FATAL)(?:%c)? \(#\d+\)/.test(message.text())
+        ) {
+          errors.push(`console.${message.type()}: ${message.text()}`)
         }
       })
 
       await use(errors)
+
+      // Checked last, once the test has opened what it opens, and polled, since
+      // a page may still be loading.
+      await expect.poll(
+        () =>
+          page.evaluate(() =>
+            [...document.querySelectorAll(":not(:defined)")]
+              .map((element) => element.localName)
+          ),
+        { message: "Every element is registered" }
+      ).toEqual([])
 
       expect(errors, `Unexpected browser errors:\n${errors.join("\n")}`)
         .toEqual([])
@@ -42,6 +58,17 @@ export const open = async (page: Page, path: string): Promise<void> => {
   await page.waitForFunction(() => "agent" in globalThis)
 }
 
+/** The styled example on a component or gallery page. */
+export const styledPreview = (page: Page): Locator =>
+  page.getByRole("tabpanel", { name: "Styled preview", exact: true })
+
+/** Opens an item's gallery page, and gives its live example. */
+export const openDemo = async (page: Page, name: string): Promise<Locator> => {
+  await open(page, `/docs/gallery/${name}`)
+
+  return styledPreview(page)
+}
+
 const docs = join(import.meta.dirname, "..", "..", "docs")
 
 const names = (dir: string): Array<string> =>
@@ -56,5 +83,7 @@ export const routes: ReadonlyArray<string> = [
   "/docs/components",
   "/docs/introduction",
   ...names(docs).map((name) => `/docs/${name}`),
-  ...names(join(docs, "components")).map((name) => `/docs/components/${name}`)
+  ...names(join(docs, "components")).map((name) => `/docs/components/${name}`),
+  "/docs/gallery",
+  ...registryItems.map(({ name }) => `/docs/gallery/${name}`)
 ]

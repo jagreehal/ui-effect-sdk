@@ -1,0 +1,7 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A modal window that keeps focus inside until people save or cancel.",
+  "category": "Overlays",
+  "entries": ["dialog", "input"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "audio-player",
+  "title": "Audio Player",
+  "description": "Play, skip, seek and volume controls for the browser's own audio element, with keyboard shortcuts.",
+  "category": "AI",
+  "entries": []
+}

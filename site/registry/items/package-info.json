@@ -1,0 +1,7 @@
+{
+  "name": "package-info",
+  "title": "Package Info",
+  "description": "A dependency's change on a card: its versions, the kind of change and what it pulls in.",
+  "category": "AI",
+  "entries": []
+}

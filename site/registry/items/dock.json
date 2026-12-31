@@ -1,0 +1,9 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "description": "A shelf of icons that grow as the pointer comes near.",
+  "category": "Navigation",
+  "entries": [
+    "toolbar"
+  ]
+}

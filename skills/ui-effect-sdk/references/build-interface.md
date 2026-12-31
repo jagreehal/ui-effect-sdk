@@ -97,6 +97,85 @@ export const Notifications = Html.component({
 - Return `undefined` from a handler to send no message at all.
 - `h.output` is a live region, so screen readers announce the status too.
 
+### Name every state
+
+Before you write `update`, look for states the Model only implies. This one
+allows a payment that is paid and still in review:
+
+```ts payment-before.ts
+import { Schema } from "effect"
+
+export const PaymentModel = Schema.Struct({
+  amount: Schema.String,
+  reviewing: Schema.Boolean,
+  paid: Schema.Boolean
+})
+```
+
+One `status` field makes that impossible:
+
+```ts payment-after.ts
+import { Schema } from "effect"
+
+export const PaymentModel = Schema.Struct({
+  amount: Schema.String,
+  status: Schema.Literals(["editing", "reviewing", "paid"])
+})
+```
+
+If a state has its own data, like a paid payment's receipt number, make
+`status` a `Schema.TaggedUnion` and put the data in that case.
+
+Then go through every message for each status, and accept, refuse or change
+it. That finds what the types can't: here, that the amount could still change
+once paid. An agent can send a request your view never offers, so refuse it in
+`update`, and disable the control too so people see why:
+
+```ts payment-update.ts
+import { Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Input } from "ui-effect-sdk/input"
+import { PaymentModel } from "./payment-after.ts"
+
+const Message = UiSchema.TaggedEnum({
+  ChangedAmount: { amount: Schema.String },
+  Paid: {}
+})
+
+export const Payment = Html.component({
+  name: "Payment",
+  model: PaymentModel,
+  message: Message
+}).make({
+  init: () => ({ amount: "10", status: "editing" as const }),
+  update: {
+    ChangedAmount: ($, { amount }) =>
+      $.model.status === "paid" ? $.model : $.evolve({ amount }),
+    Paid: ($) =>
+      Number($.model.amount) > 0 ? $.evolve({ status: "paid" }) : $.model
+  },
+  view: (h, model) =>
+    h.div(
+      Input.text(h, {
+        input: h.input.attr("aria-label", "Amount").attr("inputmode", "decimal")
+          .prop("disabled", model.status === "paid"),
+        value: model.amount,
+        onChange: (amount) => Message.ChangedAmount({ amount })
+      }),
+      h.button.attr("type", "button")
+        .disabled(model.status === "paid")
+        .on("click", Message.Paid())
+        .children("Pay")
+    )
+})
+```
+
+The amount is the text as typed. Turn it into a number on each key and `10.05`
+can't be typed, because `10.0` becomes `10`. Parse it when it's paid.
+
+Check the rules that are left with `Story.explore`: [testing.md](testing.md).
+
 ## 3. Bind each kind of key
 
 | Key                                                                           | How                                                                                                                                                                                  |

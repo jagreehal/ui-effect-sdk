@@ -1,0 +1,10 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A row of menus, as in a desktop app, that the arrow keys move between.",
+  "category": "Menus",
+  "entries": [
+    "menubar",
+    "menu"
+  ]
+}

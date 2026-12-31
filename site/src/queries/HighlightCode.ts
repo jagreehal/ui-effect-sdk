@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { Effect, Schema } from "effect"
 import { Query } from "effect/ui"
 import type { HighlighterCore } from "shiki/core"

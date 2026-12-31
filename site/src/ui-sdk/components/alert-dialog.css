@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/alert-dialog/alert-dialog.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   :scope[data-example^="alert-dialog/"] > *,
   :scope[data-example^="alert-dialog/"] > * > [data-slot="stack"] {

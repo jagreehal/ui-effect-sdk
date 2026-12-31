@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/checkbox/checkbox.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="checkbox"] {
     display: inline-grid;

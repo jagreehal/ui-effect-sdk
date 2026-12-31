@@ -1,0 +1,7 @@
+{
+  "name": "message",
+  "title": "Message",
+  "description": "One turn of a chat, laid out on the sender's side with a picture, a name, a bubble and a line of actions.",
+  "category": "AI",
+  "entries": ["avatar"]
+}

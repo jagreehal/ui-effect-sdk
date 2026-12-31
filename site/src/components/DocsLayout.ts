@@ -1,4 +1,4 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
+import { gallery } from "#site/demos/registry"
 import { components, guides } from "#site/docs/content"
 import { Icon } from "#site/lib/icon"
 import { ArrowLeftIcon, ArrowRightIcon, FileTextIcon } from "#site/lib/icons"
@@ -8,7 +8,9 @@ import {
   componentHref,
   componentsHref,
   docHref,
-  fileHref
+  fileHref,
+  galleryHref,
+  galleryItemHref
 } from "#site/routes"
 import { Effect, Queue, Schema, Stream } from "effect"
 import type { View } from "effect/ui"
@@ -31,6 +33,7 @@ const componentsLink: NavLink = { title: "Components", href: componentsHref }
 export const docsSections: ReadonlyArray<NavLink> = [
   ...guideLinks.slice(0, 1),
   componentsLink,
+  { title: "Gallery", href: galleryHref },
   ...guideLinks.slice(1),
   { title: "llms.txt", href: fileHref("llms.txt") }
 ]
@@ -40,11 +43,22 @@ export const docsComponents: ReadonlyArray<NavLink> = components.map((doc) => ({
   href: componentHref(doc.slug)
 }))
 
-/** Every docs page in reading order, for the previous and next links: the guides, the component list, each component. */
+const galleryLinks: ReadonlyArray<readonly [string, ReadonlyArray<NavLink>]> =
+  gallery.map(([category, list]) => [
+    category,
+    list.map((item) => ({
+      title: item.title,
+      href: galleryItemHref(item.name)
+    }))
+  ])
+
+/** Every docs page in reading order, for the previous and next links: the guides, the component list, each component, the gallery. */
 const pages: ReadonlyArray<NavLink> = [
   ...guideLinks,
   componentsLink,
-  ...docsComponents
+  ...docsComponents,
+  { title: "Gallery", href: galleryHref },
+  ...galleryLinks.flatMap(([, links]) => links)
 ]
 
 const hrefOf = (route: AppRoute) => AppRoute.print(route)
@@ -89,7 +103,15 @@ const DocsNav = <Msg>(h: Html.H<Msg>, route: AppRoute) => {
     .attr("aria-label", "Docs")
     .children(
       SidebarGroup(h, { label: "Sections", links: docsSections, active }),
-      SidebarGroup(h, { label: "Components", links: docsComponents, active })
+      ...(route._tag === "Gallery" || route._tag === "GalleryItem"
+        ? galleryLinks.map(([label, links]) =>
+          SidebarGroup(h, { label, links, active })
+        )
+        : [SidebarGroup(h, {
+          label: "Components",
+          links: docsComponents,
+          active
+        })])
     )
 }
 

@@ -1,0 +1,7 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A month of days for picking a date, a range or several dates, with days that can't be picked.",
+  "category": "Dates",
+  "entries": ["calendar"]
+}

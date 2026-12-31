@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/textarea/textarea.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="textarea"] + [data-slot="field-description"] {
     font-variant-numeric: tabular-nums;

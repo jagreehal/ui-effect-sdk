@@ -1,4 +1,3 @@
-// Copied from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 // Type-checks the components here. The registry items install shadcn-effect's own copy.
 import { cn } from "@/registry/new-york/lib/utils"
 import type { Html } from "effect/ui/html"

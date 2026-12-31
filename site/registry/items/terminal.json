@@ -1,0 +1,9 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "description": "A shell command whose output streams in and stays scrolled to its newest line.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { Wordmark } from "#site/components/Brand"
 import { ghostIconSm, ghostSm } from "#site/components/chrome"
 import type { NavLink } from "#site/components/DocsLayout"

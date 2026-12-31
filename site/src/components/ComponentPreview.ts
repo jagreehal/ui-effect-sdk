@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CodeBlock } from "#site/components/Code"
 import { demos, styledDemos } from "#site/demos/registry"
 import { cn } from "#site/lib/utils"
@@ -22,7 +21,7 @@ const tab = (selected: boolean) =>
 /** The demo and its source file: the site's own, or the registry's styled example. */
 const pick = (name: string, styled: boolean) =>
   styled
-    ? { demo: styledDemos.get(name), file: `registry/${name}-demo.ts` }
+    ? { demo: styledDemos.get(name)?.view, file: `registry/${name}-demo.ts` }
     : { demo: demos.get(name)?.Demo, file: `${name}-demo.ts` }
 
 /**
@@ -30,7 +29,7 @@ const pick = (name: string, styled: boolean) =>
  * The frame is marked `data-demo`, so `main.ts` registers its elements
  * once hydration has started, and `data-example`, so ui-sdk's example CSS
  * styles it. With `styled`, it shows the registry's example instead, which
- * styles itself with Tailwind, so the frame leaves `data-example` off.
+ * styles itself with Tailwind, so the frame is marked `data-styled` alone.
  */
 export const ComponentPreview = Html.component({
   name: "ComponentPreview",
@@ -53,7 +52,9 @@ export const ComponentPreview = Html.component({
     const { demo, file } = pick(h.props.name, styled)
 
     return h.div.class("group relative my-4 flex flex-col gap-2").attrs({
-      "data-demo": h.props.name,
+      ...(styled
+        ? { "data-styled": h.props.name }
+        : { "data-demo": h.props.name }),
       "data-slot": "component-preview"
     }).children(
       h.div.class("flex items-center gap-4 border-b").attr("role", "tablist")

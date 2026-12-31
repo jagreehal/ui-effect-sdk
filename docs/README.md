@@ -23,8 +23,8 @@ An independent project. Not affiliated with Effect or Vercel.
   agent asks for.
 - [Styling](styling.md): styling hooks, ui-sdk's example CSS and shadcn/ui's
   Tailwind classes.
-- [Registry](registry.md): Tree, Token Input and Color Picker in shadcn/ui's
-  look, added with the shadcn CLI beside shadcn-effect's components.
+- [Registry](registry.md): 174 components in shadcn/ui's look, added with the
+  shadcn CLI as files you own.
 - [Server rendering](server-rendering.md): render on the server, hydrate in the
   browser.
 - [Components](components/README.md): all 57 entries, generated from ui-sdk's

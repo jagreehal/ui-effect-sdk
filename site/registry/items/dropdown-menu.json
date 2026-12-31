@@ -1,0 +1,7 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "A button that opens a list of actions, with submenus, checkbox and radio rows, and shortcut hints.",
+  "category": "Menus",
+  "entries": ["menu"]
+}

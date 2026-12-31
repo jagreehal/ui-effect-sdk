@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/toast/toast.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="toast-region"] {
     --dir: -1;

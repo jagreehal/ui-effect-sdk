@@ -1,0 +1,9 @@
+{
+  "name": "artifact",
+  "title": "Artifact",
+  "description": "A panel for something an agent made, with a row of actions above it.",
+  "category": "AI",
+  "entries": [
+    "tooltip"
+  ]
+}

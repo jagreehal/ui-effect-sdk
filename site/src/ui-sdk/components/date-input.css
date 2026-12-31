@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/date-input/date-input.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   :is([data-slot="date-input"], [data-slot="time-input"]) {
     display: inline-flex;

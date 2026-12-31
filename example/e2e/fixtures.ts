@@ -33,8 +33,12 @@ export const test = base.extend<{ errorCollector: ErrorCollector }>({
         (error) => errors.push(`pageerror: ${error.message}`)
       )
       page.on("console", (message) => {
-        if (message.type() === "error") {
-          errors.push(`console.error: ${message.text()}`)
+        // Effect logs a failed view or command as "ERROR (#12)", at any level.
+        if (
+          message.type() === "error" ||
+          /(?:ERROR|FATAL)(?:%c)? \(#\d+\)/.test(message.text())
+        ) {
+          errors.push(`console.${message.type()}: ${message.text()}`)
         }
       })
 

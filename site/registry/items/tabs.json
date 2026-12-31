@@ -1,0 +1,7 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "A row of tabs that shows one panel at a time, filled or underlined, across the top or down the side.",
+  "category": "Navigation",
+  "entries": ["tabs"]
+}

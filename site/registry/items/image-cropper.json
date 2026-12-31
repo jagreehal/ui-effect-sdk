@@ -1,0 +1,7 @@
+{
+  "name": "image-cropper",
+  "title": "Image Cropper",
+  "description": "A box over a picture that people drag, resize, zoom and turn to pick the part to keep.",
+  "category": "Media",
+  "entries": ["image-cropper"]
+}

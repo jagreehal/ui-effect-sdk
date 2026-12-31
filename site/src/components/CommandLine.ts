@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { packageManagerIcons } from "#site/components/PackageManagerIcons"
 import { Icon } from "#site/lib/icon"
 import { CheckIcon, CopyIcon } from "#site/lib/icons"
