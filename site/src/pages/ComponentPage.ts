@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CommandLine } from "#site/components/CommandLine"
 import { ComponentPreview } from "#site/components/ComponentPreview"
 import {

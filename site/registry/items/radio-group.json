@@ -1,0 +1,7 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "A few options, all on screen, of which exactly one is chosen.",
+  "category": "Selection",
+  "entries": ["radio"]
+}

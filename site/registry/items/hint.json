@@ -1,0 +1,9 @@
+{
+  "name": "hint",
+  "title": "Hint",
+  "description": "A one-line note with an arrow that describes a control at once, on hover or focus.",
+  "category": "Feedback",
+  "entries": [
+    "tooltip"
+  ]
+}

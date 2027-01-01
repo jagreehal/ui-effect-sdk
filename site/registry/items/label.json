@@ -1,0 +1,7 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Names a control, and focuses or toggles it when pressed.",
+  "category": "Inputs",
+  "entries": ["checkbox"]
+}

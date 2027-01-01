@@ -40,6 +40,57 @@ describe("Notifications update", () => {
 })
 ```
 
+A written Story checks the orders you thought of. `Story.explore` tries every
+order of the messages you list, up to `depth`, and throws the shortest path
+that breaks a rule, written as Story steps. Use it when `update` couples
+controls. List requests it should refuse too:
+
+```ts Notifications.explore.test.ts
+import { assert, describe, it } from "@effect/vitest"
+import { Story } from "effect/ui/testing"
+import { Message, Notifications } from "./Notifications.ts"
+
+describe("Notifications rules", () => {
+  it("never has mentions on while email is off", () => {
+    const { closed } = Story.explore(
+      Notifications,
+      {},
+      {
+        messages: [
+          Message.ToggledEmail({ on: true }),
+          Message.ToggledEmail({ on: false }),
+          ...["mouse", "agent"].flatMap((source) => [
+            Message.ToggledMentions({ on: true, source }),
+            Message.ToggledMentions({ on: false, source })
+          ])
+        ],
+        // What must never happen.
+        invariant: ({ model }) => model.email || !model.mentions,
+        // What each request does.
+        transition: ({ after, before, message }) =>
+          message._tag === "ToggledEmail"
+            ? after.email === message.on &&
+              after.mentions === (message.on && before.mentions)
+            : after.mentions === (before.email && message.on),
+        depth: 10
+      }
+    )
+
+    // No order of these messages, however long, reaches a new state.
+    assert.isTrue(closed)
+  })
+})
+```
+
+An invariant says what must never happen, so an `update` that ignores every
+message passes it. Always give `transition` too, and check what each request
+should do, refused ones included.
+
+`closed` is `false` when the search stops at `depth` with states left to try.
+A Model that counts or logs never closes, so leave that assertion out there,
+and lower `depth` if it throws for running out of `states`.
+If `update` runs a Command, list its results under `commands`.
+
 A Scene checks the bindings: that each element's change event reaches
 `update` and the element shows the Model.
 `HtmlScene.make` renders the component without a browser, and `fireElement`

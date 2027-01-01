@@ -1,0 +1,7 @@
+{
+  "name": "map",
+  "title": "Map",
+  "description": "A map drawn as SVG with panning, zooming, markers and popups. It has no street tiles or geographic coordinates: you draw the place.",
+  "category": "Data",
+  "entries": []
+}

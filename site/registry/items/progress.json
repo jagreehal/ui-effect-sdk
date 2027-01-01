@@ -1,0 +1,13 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "A bar that fills as a task moves on, and sweeps while nobody knows how long it will take.",
+  "category": "Feedback",
+  "entries": ["progress"],
+  "css": {
+    "@keyframes progress-sweep": {
+      "from": { "inset-inline-start": "-40%" },
+      "to": { "inset-inline-start": "100%" }
+    }
+  }
+}

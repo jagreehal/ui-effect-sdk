@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/toggle/toggle.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="toggle"] {
     display: inline-flex;

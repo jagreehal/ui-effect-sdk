@@ -1,0 +1,7 @@
+{
+  "name": "circular-slider",
+  "title": "Circular Slider",
+  "description": "A knob whose ring fills as it turns, for an amount such as a volume or a temperature.",
+  "category": "Controls",
+  "entries": []
+}

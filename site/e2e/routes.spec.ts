@@ -1,10 +1,25 @@
-import { expect, open, routes, test } from "./fixtures.ts"
+import { expect, open, routes, styledPreview, test } from "./fixtures.ts"
 
 for (const path of routes) {
   test(`${path} loads without errors`, async ({ page }) => {
     await open(page, path)
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+
+    if (path.startsWith("/docs/gallery/")) {
+      // The demo loaded, and nothing in it widens the page.
+      const preview = styledPreview(page)
+
+      await expect(preview.locator(":scope > div > *").first()).toBeVisible()
+      await expect(preview.getByText(/^(No demo named|Couldn't load)/))
+        .toHaveCount(0)
+      await page.setViewportSize({ width: 390, height: 844 })
+      await expect.poll(() =>
+        page.evaluate(() =>
+          document.documentElement.scrollWidth - window.innerWidth
+        )
+      ).toBeLessThanOrEqual(0)
+    }
   })
 }
 

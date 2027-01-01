@@ -1,0 +1,9 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A question that must be answered before an action goes ahead.",
+  "category": "Overlays",
+  "entries": [
+    "alert-dialog"
+  ]
+}

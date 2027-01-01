@@ -1,0 +1,7 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "A box that keeps its shape at any width, so media never shifts the page.",
+  "category": "Layout",
+  "entries": []
+}

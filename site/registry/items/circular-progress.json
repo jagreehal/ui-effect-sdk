@@ -1,0 +1,13 @@
+{
+  "name": "circular-progress",
+  "title": "Circular Progress",
+  "description": "A ring that fills clockwise as work moves on, with the percentage inside, and turns while nobody knows how much is left.",
+  "category": "Feedback",
+  "entries": ["progress"],
+  "css": {
+    "@keyframes circular-progress-turn": {
+      "from": { "rotate": "0deg" },
+      "to": { "rotate": "360deg" }
+    }
+  }
+}

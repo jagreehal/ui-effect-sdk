@@ -1,0 +1,7 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "A track with one or more thumbs for picking a number or a range.",
+  "category": "Controls",
+  "entries": ["slider"]
+}

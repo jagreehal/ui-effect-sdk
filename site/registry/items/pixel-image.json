@@ -1,0 +1,22 @@
+{
+  "name": "pixel-image",
+  "title": "Pixel Image",
+  "description": "A picture that arrives as scattered pieces, gray first, then in color.",
+  "category": "Media",
+  "entries": [],
+  "css": {
+    "@keyframes pixel-image-piece": {
+      "from": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes pixel-image-gray": {
+      "from": {
+        "filter": "grayscale(1)"
+      },
+      "to": {
+        "filter": "grayscale(0)"
+      }
+    }
+  }
+}

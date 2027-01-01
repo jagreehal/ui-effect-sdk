@@ -1,0 +1,7 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Page numbers with Previous and Next, and dots for the pages in between.",
+  "category": "Navigation",
+  "entries": ["pagination"]
+}

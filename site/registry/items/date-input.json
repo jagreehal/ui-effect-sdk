@@ -1,0 +1,7 @@
+{
+  "name": "date-input",
+  "title": "Date Input",
+  "description": "A date typed one part at a time, in the order the reader's language writes it.",
+  "category": "Dates",
+  "entries": ["date-input"]
+}

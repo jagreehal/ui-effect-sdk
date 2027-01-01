@@ -1,0 +1,17 @@
+{
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "One field for a short code, drawn as a box per character.",
+  "category": "Inputs",
+  "entries": [
+    "otp-input",
+    "field"
+  ],
+  "css": {
+    "@keyframes input-otp-caret": {
+      "50%": {
+        "opacity": "0"
+      }
+    }
+  }
+}

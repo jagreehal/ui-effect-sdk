@@ -1,0 +1,7 @@
+{
+  "name": "tags-input",
+  "title": "Tags Input",
+  "description": "A field that holds a list of tags, added by typing or pasting and removed by key or button.",
+  "category": "Inputs",
+  "entries": []
+}

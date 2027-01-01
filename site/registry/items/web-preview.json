@@ -1,0 +1,9 @@
+{
+  "name": "web-preview",
+  "title": "Web Preview",
+  "description": "A small browser for pages an agent built, with an address bar, history and a console.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

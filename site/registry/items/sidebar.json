@@ -1,0 +1,7 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "An app's main navigation down the side. It folds to icons with a button or Ctrl+B, and is a sheet on a phone.",
+  "category": "Navigation",
+  "entries": ["menu", "tooltip"]
+}

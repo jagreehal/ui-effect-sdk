@@ -1,0 +1,7 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A box to tick, alone or in a group with a parent that ticks them all.",
+  "category": "Selection",
+  "entries": ["checkbox"]
+}

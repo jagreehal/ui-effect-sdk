@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/pagination/pagination.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* A table footer: the summary and page size on one line, the pages centered below. */
   :scope[data-example="pagination/total"] {

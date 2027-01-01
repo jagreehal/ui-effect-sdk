@@ -1,0 +1,9 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "A section that a button opens and closes.",
+  "category": "Disclosure",
+  "entries": [
+    "collapsible"
+  ]
+}

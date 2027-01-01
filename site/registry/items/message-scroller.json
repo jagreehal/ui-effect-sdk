@@ -1,0 +1,7 @@
+{
+  "name": "message-scroller",
+  "title": "Message Scroller",
+  "description": "A conversation that follows its newest message while you're at the end, and stays put once you scroll up.",
+  "category": "AI",
+  "entries": []
+}

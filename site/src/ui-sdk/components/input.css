@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/input/input.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="input-group"] {
     color: var(--muted);

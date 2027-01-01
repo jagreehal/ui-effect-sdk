@@ -1,0 +1,7 @@
+{
+  "name": "image-zoom",
+  "title": "Image Zoom",
+  "description": "A picture that opens over the whole page when pressed, and closes with another press or Escape.",
+  "category": "Media",
+  "entries": ["dialog"]
+}

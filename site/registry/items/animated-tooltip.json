@@ -1,0 +1,9 @@
+{
+  "name": "animated-tooltip",
+  "title": "Animated Tooltip",
+  "description": "Overlapping avatars whose name and role swing toward the pointer.",
+  "category": "Effects",
+  "entries": [
+    "tooltip"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "prompt-input",
+  "title": "Prompt Input",
+  "description": "The box where people write to an agent, with files to attach and a send button that stops the reply.",
+  "category": "AI",
+  "entries": ["input", "textarea", "menu"]
+}

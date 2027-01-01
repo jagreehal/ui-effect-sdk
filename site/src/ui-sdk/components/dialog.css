@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/dialog/dialog.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* Stacks and forms take the dialog's width, not the 20rem a stack with a field gets elsewhere. */
   :scope [data-slot="dialog-content"] > :is([data-slot="stack"], form) {

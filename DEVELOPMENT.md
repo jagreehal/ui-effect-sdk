@@ -35,9 +35,15 @@ and an entry per component in `items/`. `site/scripts/build-registry.ts`
 writes `site/public/r/` before every site build, with the package versions
 from `package.json` and `site/package.json`. `lib/` imports point at
 shadcn-effect's registry items, so both registries share one `cn` and icon
-set. Each component page shows its styled example under "Styled with
-shadcn/ui". `pnpm site:registry` installs every example into a fresh app the
-way the Registry guide says, then type-checks, builds and runs it.
+set. Every item gets a page in the gallery (`/docs/gallery`),
+`entries` lists the ui-sdk entries its demo needs, and `css` holds its
+keyframes. A component page whose entry has an item of the same name shows it
+under "Styled with shadcn/ui".
+
+`pnpm site:registry` installs every example into a fresh app the way the
+Registry guide says, then type-checks, builds and runs it. The browser tests
+for the gallery are in `site/e2e/gallery-*.spec.ts`: click every control on the
+component you add.
 
 ## Upgrading
 

@@ -1,8 +1,9 @@
 // The registry's styled examples on the component pages, and the registry
 // files the shadcn CLI reads.
-import type { Page } from "@playwright/test"
 import { Schema } from "effect"
-import { expect, open, test } from "./fixtures.ts"
+import { demoName, ownLib } from "../registry/meta.ts"
+import { registryItems } from "../scripts/registry-items.ts"
+import { expect, open, styledPreview, test } from "./fixtures.ts"
 
 const Index = Schema.Struct({
   items: Schema.Array(Schema.Struct({ name: Schema.String }))
@@ -13,13 +14,10 @@ const Item = Schema.Struct({
   files: Schema.Array(Schema.Struct({ content: Schema.String }))
 })
 
-const styled = (page: Page) =>
-  page.getByRole("tabpanel", { name: "Styled preview", exact: true })
-
 test("Tree: selecting goes through update, which refuses .env", async ({ page }) => {
   await open(page, "/docs/components/tree")
 
-  const preview = styled(page)
+  const preview = styledPreview(page)
 
   await preview.getByRole("treeitem", { name: "app.ts" }).click()
   await expect(preview.getByText("Selected: src/app.ts")).toBeVisible()
@@ -36,7 +34,7 @@ test("Tree: selecting goes through update, which refuses .env", async ({ page })
 test("Token Input: a mention lands as a chip, once", async ({ page }) => {
   await open(page, "/docs/components/token-input")
 
-  const preview = styled(page)
+  const preview = styledPreview(page)
   const mention = preview.getByRole("button", { name: "Mention Kofi" })
 
   await mention.click()
@@ -49,7 +47,7 @@ test("Token Input: a mention lands as a chip, once", async ({ page }) => {
 test("Color Picker: a preset sets the Model's color", async ({ page }) => {
   await open(page, "/docs/components/color-picker")
 
-  const preview = styled(page)
+  const preview = styledPreview(page)
   const input = preview.getByRole("textbox", { name: "Color" })
 
   await expect(input).toHaveValue("#0ea5e9")
@@ -71,14 +69,12 @@ test("the registry serves every item with its packages", async ({ request }) => 
 
   const { items } = Schema.decodeUnknownSync(Index)(await index.json())
 
-  expect(items.map((item) => item.name).toSorted()).toEqual([
-    "color-picker",
-    "color-picker-demo",
-    "token-input",
-    "token-input-demo",
-    "tree",
-    "tree-demo"
-  ])
+  expect(items.map((item) => item.name).toSorted()).toEqual(
+    [
+      ...ownLib.map(({ name }) => name),
+      ...registryItems.flatMap(({ name }) => [name, demoName(name)])
+    ].toSorted()
+  )
 
   const tree = Schema.decodeUnknownSync(Item)(
     await (await request.get("/r/tree.json")).json()

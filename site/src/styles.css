@@ -1,4 +1,3 @@
-/* Theme tokens adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md. */
 @import "goeist/sans.css";
 @import "goeist/mono.css";
 @import "tailwindcss";
@@ -60,6 +59,7 @@
 @import "./ui-sdk/components/trigger-menu.css";
 @import "./ui-sdk/components/waterfall.css";
 @import "./motion.css";
+@import "./registry.css";
 @import "../../example/src/transfer-list/transfer-list.css";
 
 @custom-variant dark (&:is(.dark *));

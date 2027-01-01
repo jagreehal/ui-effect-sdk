@@ -1,0 +1,9 @@
+{
+  "name": "test-results",
+  "title": "Test Results",
+  "description": "A test run as one line of counts that opens onto each file, its tests and what failed.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

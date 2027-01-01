@@ -1,0 +1,14 @@
+{
+  "name": "marquee-3d",
+  "title": "3D Marquee",
+  "description": "A wall of tiles laid back at an angle, with columns that scroll in opposite directions.",
+  "category": "Effects",
+  "entries": [],
+  "css": {
+    "@keyframes marquee-3d-column": {
+      "to": {
+        "translate": "0 -50%"
+      }
+    }
+  }
+}

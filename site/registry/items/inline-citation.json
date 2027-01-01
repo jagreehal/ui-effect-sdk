@@ -1,0 +1,7 @@
+{
+  "name": "inline-citation",
+  "title": "Inline Citation",
+  "description": "A chip after a sentence that links to the page behind it and previews its title.",
+  "category": "AI",
+  "entries": ["hover-card"]
+}

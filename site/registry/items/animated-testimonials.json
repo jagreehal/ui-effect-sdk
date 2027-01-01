@@ -1,0 +1,17 @@
+{
+  "name": "animated-testimonials",
+  "title": "Animated Testimonials",
+  "description": "One quote at a time beside a tilted stack of portraits, its words fading in one by one.",
+  "category": "Effects",
+  "entries": [
+    "carousel"
+  ],
+  "css": {
+    "@keyframes animated-testimonials-word": {
+      "from": {
+        "opacity": "0",
+        "filter": "blur(8px)"
+      }
+    }
+  }
+}

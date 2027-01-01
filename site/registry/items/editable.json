@@ -1,0 +1,7 @@
+{
+  "name": "editable",
+  "title": "Editable",
+  "description": "Text that turns into a field when pressed, then saves the change or puts the old text back.",
+  "category": "Inputs",
+  "entries": []
+}

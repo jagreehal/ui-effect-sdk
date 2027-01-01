@@ -7,6 +7,10 @@ export const AppRoute = Route.union({
   Component: Route.make("/docs/components/:name", {
     params: { name: Schema.String }
   }),
+  Gallery: Route.make("/docs/gallery"),
+  GalleryItem: Route.make("/docs/gallery/:name", {
+    params: { name: Schema.String }
+  }),
   Doc: Route.make("/docs/:slug", { params: { slug: Schema.String } }),
   NotFound: Route.make("/*")
 })
@@ -27,5 +31,10 @@ export const docHref = (slug: string): string =>
 
 export const componentHref = (name: string): string =>
   AppRoute.print(AppRoute.Component({ params: { name } }))
+
+export const galleryItemHref = (name: string): string =>
+  AppRoute.print(AppRoute.GalleryItem({ params: { name } }))
+
+export const galleryHref = AppRoute.print(AppRoute.Gallery())
 
 export const componentsHref = AppRoute.print(AppRoute.Components())

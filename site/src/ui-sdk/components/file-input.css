@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/file-input/file-input.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="file-input"] {
     display: flex;

@@ -15,6 +15,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import * as path from "node:path"
+import { demoName, pascalCase } from "../registry/meta.ts"
+import { registryItems } from "./registry-items.ts"
 
 const site = path.join(import.meta.dirname, "..")
 const root = path.join(site, "..")
@@ -26,7 +28,9 @@ const contentTypes = new Map([
   [".css", "text/css"]
 ])
 
-const examples = ["tree-demo", "token-input-demo", "color-picker-demo"]
+const examples = registryItems.map(({ name }) => demoName(name))
+
+const entries = new Set(registryItems.flatMap((item) => item.entries))
 
 // Async, so the registry server in this process can answer the CLI.
 const run = (
@@ -105,20 +109,22 @@ const files = {
   }),
   "src/main.ts": [
     "import \"./style.css\"",
-    "import \"@ui-sdk/web/tree\"",
-    "import \"@ui-sdk/web/token-input\"",
-    "import \"@ui-sdk/web/color-picker\"",
-    "import { ColorPickerDemo } from \"@/components/examples/color-picker-demo\"",
-    "import { TokenInputDemo } from \"@/components/examples/token-input-demo\"",
-    "import { TreeDemo } from \"@/components/examples/tree-demo\"",
+    ...[...entries].map((entry) => `import "@ui-sdk/web/${entry}"`),
+    ...examples.map((name) =>
+      `import { ${pascalCase(name)} } from "@/components/examples/${name}"`
+    ),
     "import { Effect, Layer } from \"effect\"",
     "import { BrowserHost } from \"effect/ui/html\"",
-    "const node = () => document.getElementById(\"app\")!.appendChild(document.createElement(\"div\"))",
-    "Layer.launch(Layer.mergeAll(",
-    "  BrowserHost.mount(TreeDemo, {}, node()),",
-    "  BrowserHost.mount(TokenInputDemo, {}, node()),",
-    "  BrowserHost.mount(ColorPickerDemo, {}, node())",
-    ")).pipe(Effect.runFork)"
+    // One example at a time, since some listen to the whole page.
+    "const name = location.hash.slice(1)",
+    "const demos = {",
+    ...examples.map((name) =>
+      `  "${name}": (node: HTMLElement) => Effect.runFork(Layer.launch(BrowserHost.mount(${
+        pascalCase(name)
+      }, {}, node))),`
+    ),
+    "}",
+    "demos[name as keyof typeof demos](document.getElementById(\"app\")!)"
   ].join("\n")
 }
 
@@ -194,17 +200,33 @@ try {
 
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => {
-    if (message.type() === "error") {
+    // Effect logs a failed view or command at any level.
+    if (
+      message.type() === "error" ||
+      /(?:ERROR|FATAL)(?:%c)? \(#\d+\)/.test(message.text())
+    ) {
       errors.push(message.text())
     }
   })
 
-  await page.goto(`http://localhost:${port + 1}/`)
+  const show = async (name: string) => {
+    await page.goto("about:blank")
+    await page.goto(`http://localhost:${port + 1}/#${name}`)
+    await page.locator("#app > *").first().waitFor({ state: "attached" })
+  }
+
+  for (const name of examples) {
+    await show(name)
+  }
+
+  await show("tree-demo")
   await page.getByRole("treeitem", { name: "app.ts" }).click()
   await page.getByText("Selected: src/app.ts").waitFor()
+  await show("token-input-demo")
   await page.getByRole("button", { name: "Mention Kofi" }).click()
   await page.locator("[data-slot=token-input-host]", { hasText: "Kofi Mensah" })
     .waitFor()
+  await show("color-picker-demo")
   await page.getByRole("option").first().click()
 
   const color = await page.getByRole("textbox", { name: "Color" }).inputValue()
@@ -217,7 +239,7 @@ try {
   }
 
   console.log(
-    "registry check: installed, type-checked, built and ran every example"
+    `registry check: installed, type-checked, built and ran ${examples.length} examples`
   )
 } finally {
   server.close()

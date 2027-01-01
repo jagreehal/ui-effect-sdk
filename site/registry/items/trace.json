@@ -1,0 +1,9 @@
+{
+  "name": "trace",
+  "title": "Trace",
+  "description": "The steps an agent took, one line each, that open onto their details.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

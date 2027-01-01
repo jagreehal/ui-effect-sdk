@@ -1,0 +1,9 @@
+{
+  "name": "task",
+  "title": "Task",
+  "description": "One piece of an agent's work, opening onto the steps it took and the files it touched.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

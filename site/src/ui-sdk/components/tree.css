@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/tree/tree.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* Trees grow downward as branches open, so the rows above stay put. */
   :scope:has([data-slot="tree"]) {

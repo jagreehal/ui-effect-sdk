@@ -1,7 +1,14 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { App } from "#site/App"
+import { gallery } from "#site/demos/registry"
 import { components, guides } from "#site/docs/content"
-import { AppRoute, componentHref, componentsHref, docHref } from "#site/routes"
+import {
+  AppRoute,
+  componentHref,
+  componentsHref,
+  docHref,
+  galleryHref,
+  galleryItemHref
+} from "#site/routes"
 import { Effect, Option } from "effect"
 import type { HttpServerRequest } from "effect/http"
 import { HttpRouter, HttpServerResponse } from "effect/http"
@@ -44,5 +51,9 @@ export const prerender = [
   appPath(componentsHref),
   ...guides.map((guide) => appPath(docHref(guide.slug))),
   ...components.map((doc) => appPath(componentHref(doc.slug))),
+  appPath(galleryHref),
+  ...gallery.flatMap(([, list]) =>
+    list.map((item) => appPath(galleryItemHref(item.name)))
+  ),
   "/404"
 ]

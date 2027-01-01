@@ -1,0 +1,7 @@
+{
+  "name": "direction",
+  "title": "Direction",
+  "description": "Turns part of a page right to left, with the arrow keys of what is inside.",
+  "category": "Layout",
+  "entries": ["pagination"]
+}

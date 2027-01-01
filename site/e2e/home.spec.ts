@@ -1,4 +1,10 @@
+import type { createAgent } from "@ui-sdk/web/agent"
 import { expect, open, test } from "./fixtures.ts"
+
+declare global {
+  // main.ts puts ui-sdk's agent bridge here.
+  var agent: ReturnType<typeof createAgent>
+}
 
 test.describe("the guarantee demo", () => {
   test("update clamps the agent's 9000 to 5000, and the agent reads 5000", async ({ page }) => {
@@ -205,21 +211,87 @@ test.describe("the showcase cards", () => {
     await expect(day("2026-12-15")).toHaveAttribute("data-selected")
   })
 
-  test("payment: update upper-cases the reference", async ({ page }) => {
+  test("payment: update rewrites the reference, and paying locks the invoice", async ({ page }) => {
     await open(page, "/")
 
+    const card = page.locator("[data-example='showcase/showcase-payment']")
+    const currency = card.locator("ui-select")
+    const trigger = currency.locator("ui-select-trigger > button")
     const reference = page.getByRole("textbox", { name: "Reference" })
-
-    await reference.pressSequentially("inv-7")
-    await expect(reference).toHaveValue("INV-7")
-    await page.getByRole("button", { name: "Review payment" }).click()
-
     const dialog = page.getByRole("dialog", { name: "Confirm payment" })
 
-    await expect(dialog).toContainText("reference INV-7")
-    await dialog.getByRole("button", { name: "Pay" }).click()
-    await expect(dialog).toBeHidden()
-    await expect(page.getByRole("button", { name: "Paid" })).toBeDisabled()
+    const expectState = async (
+      [c, r, status]: [string, string, "editing" | "reviewing" | "paid"],
+      text: string
+    ) => {
+      const paid = status === "paid"
+
+      await expect(currency).toHaveJSProperty("value", c)
+      await expect(trigger).toBeEnabled({ enabled: !paid })
+      await expect(card.locator("ui-input input")).toHaveValue(r)
+      await expect(card.locator("ui-input input")).toBeEnabled({
+        enabled: !paid
+      })
+      await expect(dialog).toBeVisible({ visible: status === "reviewing" })
+      await expect(card.locator("ui-dialog-trigger > button")).toHaveText(
+        paid ? "Paid" : "Review payment"
+      )
+      await expect(card.locator("ui-dialog-trigger > button")).toBeEnabled({
+        enabled: !paid
+      })
+      await expect(card.getByTestId("payment-note")).toHaveText(text)
+    }
+
+    await expectState(
+      ["GBP", "", "editing"],
+      "Try a reference over 8 characters."
+    )
+    await trigger.click()
+    await page.getByRole("option", { name: "EUR", exact: true }).click()
+    await expectState(["EUR", "", "editing"], "Currency: EUR.")
+    await reference.pressSequentially("inv-0042")
+    await expectState(["EUR", "INV-0042", "editing"], "Reference: INV-0042.")
+    await reference.pressSequentially("7")
+
+    const refused = "Refused: a reference has 8 characters at most."
+
+    await expectState(["EUR", "INV-0042", "editing"], refused)
+
+    const review = card.getByRole("button", { name: "Review payment" })
+
+    await review.click()
+    await expectState(["EUR", "INV-0042", "reviewing"], refused)
+    await expect(dialog).toContainText("Pay in EUR, reference INV-0042.")
+    await page.keyboard.press("Escape")
+    await expectState(["EUR", "INV-0042", "editing"], refused)
+    await review.click()
+    await dialog.getByRole("button", { name: "Cancel" }).click()
+    await expectState(["EUR", "INV-0042", "editing"], refused)
+    await review.click()
+    await dialog.getByRole("button", { name: "Pay", exact: true }).click()
+
+    const paid = "Paid, so update refuses any change."
+
+    await expectState(["EUR", "INV-0042", "paid"], paid)
+
+    // The agent can't change a paid invoice either.
+    for (
+      const [ref, action, value] of [
+        ["Currency", "setValue", "GBP"],
+        ["Reference", "setValue", "LATE"],
+        ["Paid", "setOpen", true]
+      ] as const
+    ) {
+      const { error } = await page.evaluate(
+        ([ref, action, value]) =>
+          globalThis.agent.act({ steps: [{ ref, action, args: [value] }] }),
+        [ref, action, value] as const
+      )
+
+      // The control is found but disabled, not missing.
+      expect(error?.message, ref).toMatch(/takes no set/)
+      await expectState(["EUR", "INV-0042", "paid"], paid)
+    }
   })
 
   test("command palette: update logs the command run", async ({ page }) => {

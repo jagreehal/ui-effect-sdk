@@ -1,0 +1,7 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "Turns a setting on or off, with a thumb that slides across.",
+  "category": "Selection",
+  "entries": ["switch", "field"]
+}

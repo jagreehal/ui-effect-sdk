@@ -1,0 +1,9 @@
+{
+  "name": "environment-variables",
+  "title": "Environment Variables",
+  "description": "Variables with their values kept off the page until a switch shows them.",
+  "category": "AI",
+  "entries": [
+    "switch"
+  ]
+}

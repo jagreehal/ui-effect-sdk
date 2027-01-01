@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/color-picker/color-picker.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   [data-slot="color-picker"] {
     --checker: repeating-conic-gradient(

@@ -40,8 +40,8 @@ export const PaymentModel = Schema.Struct({
   usdAllowed: Schema.Boolean,
   amount: Schema.Number,
   reference: Schema.String,
-  reviewing: Schema.Boolean,
-  paid: Schema.Boolean
+  // One field, so a paid payment can't also be in review.
+  status: Schema.Literals(["editing", "reviewing", "paid"])
 })
 
 // Every message says who asked: "mouse", "keyboard", "agent", ...
@@ -64,40 +64,48 @@ export const Payment = Html.component({
     usdAllowed: false,
     amount: 1000,
     reference: "",
-    reviewing: false,
-    paid: false
+    status: "editing" as const
   }),
+  // Once paid, every change is refused.
   update: {
     // Refused: USD needs the switch on.
     ChoseCurrency: ($, { currency }) =>
-      currency === "USD" && !$.model.usdAllowed
+      $.model.status === "paid" ||
+        (currency === "USD" && !$.model.usdAllowed)
         ? $.model
         : $.evolve({ currency: () => currency }),
     // Turning USD off moves a USD payment back to GBP.
     ToggledUsd: ($, { allowed }) =>
-      $.evolve({
-        usdAllowed: () => allowed,
-        currency: (c) => (!allowed && c === "USD" ? "GBP" : c)
-      }),
+      $.model.status === "paid"
+        ? $.model
+        : $.evolve({
+          usdAllowed: () => allowed,
+          currency: (c) => (!allowed && c === "USD" ? "GBP" : c)
+        }),
     // Clamped: the Model's value, not the requested one, is what shows.
     ChangedAmount: ($, { amount }) =>
-      $.evolve({ amount: () => Math.min(amount, LIMIT) }),
-    // Rewritten to upper case, and refused past 8 characters.
-    ChangedReference: ($, { reference }) =>
-      reference.length > 8
+      $.model.status === "paid"
         ? $.model
-        : $.evolve({ reference: () => reference.toUpperCase() }),
-    // Refused once paid.
-    ToggledReview: (
-      $,
-      { open }
-    ) => ($.model.paid ? $.model : $.evolve({ reviewing: () => open })),
-    Paid: ($) => $.evolve({ paid: () => true, reviewing: () => false })
+        : $.evolve({ amount: () => Math.min(amount, LIMIT) }),
+    // Rewritten to upper case, then refused past 8 characters: "ß" becomes "SS".
+    ChangedReference: ($, { reference }) => {
+      const upper = reference.toUpperCase()
+
+      return $.model.status === "paid" || upper.length > 8
+        ? $.model
+        : $.evolve({ reference: () => upper })
+    },
+    ToggledReview: ($, { open }) =>
+      $.model.status === "paid"
+        ? $.model
+        : $.evolve({ status: () => (open ? "reviewing" : "editing") }),
+    Paid: ($) => $.evolve({ status: () => "paid" })
   },
   view: (h, model) =>
     h.main.class("payment").children(
       h.h1("Payment"),
       Select(h)
+        .prop("disabled", model.status === "paid")
         .pipe(
           Select.value(
             Currency,
@@ -120,6 +128,7 @@ export const Payment = Html.component({
       h.label.class("row").children(
         Switch(h)
           .attr("aria-label", "Allow USD")
+          .prop("disabled", model.status === "paid")
           .pipe(
             Switch.checked(
               model.usdAllowed,
@@ -135,6 +144,7 @@ export const Payment = Html.component({
         .prop("min", 0)
         .prop("max", 10_000)
         .prop("step", 100)
+        .prop("disabled", model.status === "paid")
         // One thumb, so narrow ui-sdk's `number | number[]` to a number.
         .pipe(
           Slider.value.as(
@@ -157,7 +167,7 @@ export const Payment = Html.component({
         input: h.input.attr("aria-label", "Reference").attr(
           "placeholder",
           "Reference"
-        ),
+        ).prop("disabled", model.status === "paid"),
         value: model.reference,
         onChange: (reference, { source }) =>
           PaymentMessage.ChangedReference({ reference, source })
@@ -165,13 +175,16 @@ export const Payment = Html.component({
       Dialog(h)
         .pipe(
           Dialog.open(
-            model.reviewing,
+            model.status === "reviewing",
             (open, { source }) => PaymentMessage.ToggledReview({ open, source })
           )
         )
         .children(
           DialogTrigger(h)(
-            h.button.attr("type", "button").prop("disabled", model.paid)
+            h.button.attr("type", "button").prop(
+              "disabled",
+              model.status === "paid"
+            )
               .children("Review payment")
           ),
           DialogBackdrop(h),

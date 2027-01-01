@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/preferences/preferences.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* The view switch above a file list, one 20rem column; Preferences itself renders as display: contents. */
   :scope[data-example="preferences/basic"] [data-slot="stack"] {

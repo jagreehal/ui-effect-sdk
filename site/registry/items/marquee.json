@@ -1,0 +1,19 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "A row or column that loops without a gap, and holds still under the pointer, on focus or when paused.",
+  "category": "Media",
+  "entries": [],
+  "css": {
+    "@keyframes marquee-x": {
+      "to": {
+        "translate": "calc(var(--marquee-sign) * (100% + var(--marquee-gap))) 0"
+      }
+    },
+    "@keyframes marquee-y": {
+      "to": {
+        "translate": "0 calc(-100% - var(--marquee-gap))"
+      }
+    }
+  }
+}

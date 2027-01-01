@@ -1,0 +1,22 @@
+{
+  "name": "pin-3d",
+  "title": "3D Pin",
+  "description": "A card that leans back while a line of light rises from it to a label.",
+  "category": "Effects",
+  "entries": [],
+  "css": {
+    "@keyframes pin-3d-ring": {
+      "from": {
+        "opacity": "0",
+        "scale": "0"
+      },
+      "40%": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0",
+        "scale": "1"
+      }
+    }
+  }
+}

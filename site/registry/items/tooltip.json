@@ -1,0 +1,9 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A short label that shows when the pointer rests on a control or it takes focus.",
+  "category": "Overlays",
+  "entries": [
+    "tooltip"
+  ]
+}

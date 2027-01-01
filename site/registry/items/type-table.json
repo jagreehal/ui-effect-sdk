@@ -1,0 +1,7 @@
+{
+  "name": "type-table",
+  "title": "Type Table",
+  "description": "An API reference where each option's name and type open to its description and default.",
+  "category": "Docs",
+  "entries": ["accordion"]
+}

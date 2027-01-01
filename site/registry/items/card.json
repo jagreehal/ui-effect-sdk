@@ -1,0 +1,7 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "A bordered surface with a header, a body and a footer, for one thing people look at or fill in.",
+  "category": "Layout",
+  "entries": ["input"]
+}

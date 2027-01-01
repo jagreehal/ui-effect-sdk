@@ -1,0 +1,7 @@
+{
+  "name": "number-input",
+  "title": "Number Input",
+  "description": "A field for one number, with buttons that step it up and down.",
+  "category": "Inputs",
+  "entries": ["number-input", "field"]
+}

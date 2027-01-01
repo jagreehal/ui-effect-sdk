@@ -1,0 +1,7 @@
+{
+  "name": "marker",
+  "title": "Marker",
+  "description": "A line in a conversation that isn't a message, such as a date, a status or someone joining.",
+  "category": "AI",
+  "entries": []
+}

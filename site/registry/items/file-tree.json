@@ -1,0 +1,9 @@
+{
+  "name": "file-tree",
+  "title": "File Tree",
+  "description": "Folders that open and files to pick, with a letter for what changed.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

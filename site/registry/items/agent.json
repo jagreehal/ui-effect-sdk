@@ -1,0 +1,9 @@
+{
+  "name": "agent",
+  "title": "Agent",
+  "description": "An agent's setup on one card: its model, its instructions, its tools and what it returns.",
+  "category": "AI",
+  "entries": [
+    "accordion"
+  ]
+}

@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/radio/radio.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* Each demo sits centered; a group of plain radios shrinks to its options, while cards keep their width. */
   :scope[data-example^="radio/"] > * > * {

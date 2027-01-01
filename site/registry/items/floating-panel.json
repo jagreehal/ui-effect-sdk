@@ -1,0 +1,7 @@
+{
+  "name": "floating-panel",
+  "title": "Floating Panel",
+  "description": "A window to drag, resize, minimize and maximize while the page under it stays usable.",
+  "category": "Overlays",
+  "entries": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "subagent",
+  "title": "Subagent",
+  "description": "Work handed to another agent, with its own calls and what it reported back.",
+  "category": "AI",
+  "entries": [
+    "collapsible"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "A stack of headings that each open and close the content under them.",
+  "category": "Disclosure",
+  "entries": [
+    "accordion"
+  ]
+}

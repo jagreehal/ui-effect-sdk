@@ -1,0 +1,7 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "A field that filters a list as you type, for one choice or several shown as chips.",
+  "category": "Selection",
+  "entries": ["combobox", "field"]
+}

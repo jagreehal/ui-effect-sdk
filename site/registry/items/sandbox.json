@@ -1,0 +1,9 @@
+{
+  "name": "sandbox",
+  "title": "Sandbox",
+  "description": "HTML, CSS and JavaScript to edit, with a live preview and its console.",
+  "category": "Docs",
+  "entries": [
+    "tabs"
+  ]
+}

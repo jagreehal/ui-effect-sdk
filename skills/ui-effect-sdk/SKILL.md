@@ -39,7 +39,9 @@ pnpm add effect@^4.2.1 @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26 ui-e
 0. **Set up the project** (install, TypeScript, Vite, Vitest, Playwright), if
    it isn't already: [references/setup.md](references/setup.md).
 1. **Build an interface from the bindings**: [references/build-interface.md](references/build-interface.md).
-2. **Compose a styled component** for any entry, in the app's look: [references/compose-component.md](references/compose-component.md).
+2. **Add or compose a styled component**: take it from the
+   [gallery](https://jagreehal.github.io/ui-effect-sdk/docs/gallery) if it's
+   there, or write any entry in the app's look: [references/compose-component.md](references/compose-component.md).
 3. **Build a widget ui-sdk doesn't ship**: [references/create-widget.md](references/create-widget.md).
 
 Then, on every path:
@@ -55,6 +57,10 @@ Then, on every path:
 - **The Model owns every controlled key.** Bind each with its combinator:
   `Switch.checked(model.email, (on) => Message.ToggledEmail({ on }))`.
   `update` decides; return `$.model` to refuse.
+- **Name every state.** Booleans that can't be true together are one `status`
+  field, and data that belongs to one state lives inside it. For each status,
+  decide what `update` does with every message, then check the rules with
+  `Story.explore`: [references/build-interface.md](references/build-interface.md#name-every-state).
 - **Messages name what happened**, in the past tense: `ChoseRole`,
   `ToggledEmail`. Carry `source` when `update` treats agents differently.
 - **Untyped keys take a Schema**: Select, Combobox, Calendar, Date Picker,

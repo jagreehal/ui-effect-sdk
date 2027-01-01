@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/waterfall/waterfall.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* Waterfalls grow downward as spans open, so the rows above stay put. */
   :scope:has([data-slot="waterfall"]) {

@@ -1,0 +1,7 @@
+{
+  "name": "suggestion",
+  "title": "Suggestion",
+  "description": "Short prompts in a row above the message field, each sent as it reads with one press.",
+  "category": "AI",
+  "entries": ["input", "textarea"]
+}

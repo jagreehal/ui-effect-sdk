@@ -1,0 +1,9 @@
+{
+  "name": "frame",
+  "title": "Frame",
+  "description": "A tinted shell that groups bordered panels under one header, with a footer below.",
+  "category": "Layout",
+  "entries": [
+    "input"
+  ]
+}

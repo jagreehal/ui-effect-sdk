@@ -1,0 +1,7 @@
+{
+  "name": "sources",
+  "title": "Sources",
+  "description": "The pages a reply drew on, counted on one line that opens into a link to each.",
+  "category": "AI",
+  "entries": ["collapsible"]
+}

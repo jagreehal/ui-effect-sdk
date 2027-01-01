@@ -1,0 +1,10 @@
+{
+  "name": "action-bar",
+  "title": "Action Bar",
+  "description": "A bar at the bottom of the screen with the actions for whatever is selected.",
+  "category": "Overlays",
+  "entries": [
+    "toolbar",
+    "checkbox"
+  ]
+}

@@ -7,8 +7,10 @@ popups; the file adds classes; the Model keeps the state.
 
 ## 1. Check for one first
 
-The registry has Tree, Token Input and Color Picker. If the user wants one of
-those and the project has shadcn's `components.json`, add it rather than
+The registry has most of shadcn/ui's components and many more, listed in the
+[gallery](https://jagreehal.github.io/ui-effect-sdk/docs/gallery) and in
+`https://jagreehal.github.io/ui-effect-sdk/r/registry.json`. If the user wants
+one of those and the project has shadcn's `components.json`, add it rather than
 writing it:
 
 ```sh
@@ -127,9 +129,9 @@ export const Email = Html.component({
 })
 ```
 
-## 5. Tailwind rules that bite
+## 5. Tailwind rules
 
-Each of these broke a registry component before its test caught it:
+The registry's components follow these:
 
 - **Write every class out in full.** Tailwind finds classes by reading the
   source, so a class built at runtime (``\``bg-\${color}\```, or a helper that
@@ -145,6 +147,17 @@ Each of these broke a registry component before its test caught it:
   `h.button` in `.children(...)`.
 - **Read the entry's CSS variables where ui-sdk sets them**, like the tree's
   `--tree-level` for indent: `ps-[calc(0.5rem+(var(--tree-level,1)-1)*1rem)]`.
+- **Keep closed parts closed in server-rendered markup** with
+  `not-[:defined]:hidden`, until ui-sdk defines the element and hides it.
+- **Fit a finger.** Text fields and selects are `text-base md:text-sm`, because
+  iOS zooms into a field under 16px. A control under 24px gets a wider hit area,
+  `relative after:absolute after:-inset-1.5`.
+- **Grow a popup from its trigger**: `origin-(--transform-origin)` with
+  `transition-[opacity,scale] duration-150 ease-out`.
+- **Keep a button still.** When its label changes, such as Pay to Paying, give it
+  a `min-w-*` that fits the longest one. Put an error where it leaves the submit
+  button in place.
+- **Let long words wrap** in a card, row or message with `wrap-anywhere`.
 
 ## 6. Check it
 

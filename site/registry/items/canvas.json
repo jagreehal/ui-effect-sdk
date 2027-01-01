@@ -1,0 +1,17 @@
+{
+  "name": "canvas",
+  "title": "Canvas",
+  "description": "Cards for the steps of a workflow that people drag, link, pan and zoom, by pointer or keyboard.",
+  "category": "AI",
+  "entries": [],
+  "css": {
+    "@keyframes canvas-flow": {
+      "from": {
+        "offset-distance": "0%"
+      },
+      "to": {
+        "offset-distance": "100%"
+      }
+    }
+  }
+}

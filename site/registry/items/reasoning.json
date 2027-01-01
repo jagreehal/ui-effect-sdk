@@ -1,0 +1,7 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "description": "A model's thinking on one line, open while it streams in and folded once the answer starts.",
+  "category": "AI",
+  "entries": ["collapsible"]
+}

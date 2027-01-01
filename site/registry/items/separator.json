@@ -1,0 +1,7 @@
+{
+  "name": "separator",
+  "title": "Separator",
+  "description": "A thin line between parts of a page, across or down.",
+  "category": "Layout",
+  "entries": ["separator"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "rating",
+  "title": "Rating",
+  "description": "Five stars that take a score, whole or half, or show an average.",
+  "category": "Selection",
+  "entries": ["rating"]
+}

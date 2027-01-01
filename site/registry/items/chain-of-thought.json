@@ -1,0 +1,7 @@
+{
+  "name": "chain-of-thought",
+  "title": "Chain of Thought",
+  "description": "An agent's tool calls folded under one line, each step opening onto what it returned.",
+  "category": "AI",
+  "entries": ["collapsible"]
+}

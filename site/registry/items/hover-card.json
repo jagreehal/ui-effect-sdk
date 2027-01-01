@@ -1,0 +1,9 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "A small preview that opens beside a link when the pointer rests on it or it takes focus.",
+  "category": "Overlays",
+  "entries": [
+    "hover-card"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "Toggles that share one value and the arrow keys, apart or joined.",
+  "category": "Selection",
+  "entries": ["toggle"]
+}

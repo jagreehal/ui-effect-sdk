@@ -1,0 +1,7 @@
+{
+  "name": "timer",
+  "title": "Timer",
+  "description": "A countdown or a stopwatch with start, pause and reset, which stays right in a background tab.",
+  "category": "Controls",
+  "entries": []
+}

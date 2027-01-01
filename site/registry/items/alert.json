@@ -1,0 +1,7 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "description": "A callout beside the content it is about, with an icon, a title and a way to act on it.",
+  "category": "Feedback",
+  "entries": []
+}

@@ -1,4 +1,3 @@
-/* Copied from vercel-labs/ui (Apache-2.0), examples/components/navigation-menu/navigation-menu.css; see LICENSE-THIRD-PARTY.md. */
 @scope ([data-example]) {
   /* The menu sits near the top, centered, with room below for its open panels inside the preview. */
   :scope:is(

@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CopyPromptButton } from "#site/components/CopyPrompt"
 import { DocMarkdown, tableOfContents } from "#site/components/DocMarkdown"
 import { DocsLayout } from "#site/components/DocsLayout"

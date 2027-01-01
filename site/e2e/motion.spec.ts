@@ -31,7 +31,7 @@ for (const { entry, slot } of popups) {
     await open(page, `/docs/components/${entry}`)
     await record(page)
 
-    const preview = page.getByRole("tabpanel", { name: "Preview" })
+    const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
     const content = page.locator(`[data-slot="${slot}"]`).first()
 
     await preview.locator(`[data-slot="${entry}-trigger"]`).first().click()
@@ -53,7 +53,7 @@ test("reduced motion keeps the fade and drops the scale", async ({ page }) => {
   await open(page, "/docs/components/popover")
   await record(page)
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
 
   await preview.getByRole("button", { name: "Share" }).click()
   await expect(moved(page)).toHaveAttribute(
@@ -70,7 +70,7 @@ test("Accordion: a panel's height opens and settles on its content", async ({ pa
   await open(page, "/docs/components/accordion")
   await record(page)
 
-  const preview = page.getByRole("tabpanel", { name: "Preview" })
+  const preview = page.getByRole("tabpanel", { name: "Preview", exact: true })
 
   await preview.getByRole("button", { name: "What is your return policy?" })
     .click()

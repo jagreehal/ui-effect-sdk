@@ -1,4 +1,3 @@
-// Adapted from shadcn-effect (MIT, Copyright (c) 2026 Shadcn Labs); see LICENSE-THIRD-PARTY.md.
 import { CodeBlock } from "#site/components/Code"
 import { CodeLanguage } from "#site/queries/HighlightCode"
 import { componentHref, componentsHref, docHref } from "#site/routes"

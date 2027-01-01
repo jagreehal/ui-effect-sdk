@@ -1,0 +1,7 @@
+{
+  "name": "segment-group",
+  "title": "Segment Group",
+  "description": "A row of options with a highlight that slides to the chosen one.",
+  "category": "Selection",
+  "entries": ["segmented-control"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "speech-input",
+  "title": "Speech Input",
+  "description": "A microphone button that types what people say, using the browser's speech recognition.",
+  "category": "AI",
+  "entries": [
+    "textarea"
+  ],
+  "css": {
+    "@keyframes speech-input-ring": {
+      "from": {
+        "transform": "scale(1)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "scale(1.9)",
+        "opacity": "0"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Puts icons, text and small buttons inside a field's border.",
+  "category": "Inputs",
+  "entries": ["input", "textarea"]
+}

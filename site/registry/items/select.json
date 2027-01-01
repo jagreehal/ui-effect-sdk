@@ -1,0 +1,7 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "A button that opens a list of options, in groups if you like, and shows the chosen one.",
+  "category": "Selection",
+  "entries": ["select", "field"]
+}
