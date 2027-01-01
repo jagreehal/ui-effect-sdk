@@ -130,7 +130,7 @@ jobs:
   # side by side.
   browsers:
     needs: changes
-    if: needs.changes.outputs.example == 'true'
+    if: needs.changes.outputs.example == 'true' || needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -146,7 +146,12 @@ jobs:
           browsers: ${{ matrix.browser }}
 
       - name: Browser tests (${{ matrix.browser }})
+        if: needs.changes.outputs.example == 'true'
         run: pnpm exec playwright test --project=${{ matrix.browser }}
+
+      - name: Gallery tests (${{ matrix.browser }})
+        if: needs.changes.outputs.site == 'true'
+        run: pnpm --filter ui-effect-sdk-site exec playwright test --project=${{ matrix.browser }}
 
       - name: Upload the Playwright report
         if: failure()

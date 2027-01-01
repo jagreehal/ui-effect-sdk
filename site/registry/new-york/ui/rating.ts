@@ -9,16 +9,21 @@ const stars = [1, 2, 3, 4, 5]
 /**
  * Five stars that take a score, or show one with `read-only`. `.attr("step", "0.5")` allows halves:
  * `Rating(h).attr("aria-label", "Rate your stay").pipe(RatingElement.value(model.score, (score) => Message.RatedStay({ score })))`.
+ * Touch screens get bigger stars, so half of one is easy to press. `size: "sm"` keeps a score that only shows small.
  * Register its elements once: `import "@ui-sdk/web/rating"`.
  */
 export const Rating = <Msg>(
   h: Html.H<Msg>,
-  options: { readonly class?: string | undefined } = {}
+  options: {
+    readonly class?: string | undefined
+    readonly size?: "sm" | "default" | undefined
+  } = {}
 ) =>
   RatingElement(h)
     .class(
       cn(
         "flex w-fit gap-0.5 text-amber-600 data-disabled:opacity-50 dark:text-amber-400 [&_svg]:size-5 [&_ui-rating-radio]:rounded-sm [&_ui-rating-radio]:outline-none [&_ui-rating-radio]:focus-visible:ring-3 [&_ui-rating-radio]:focus-visible:ring-ring/50",
+        options.size !== "sm" && "pointer-coarse:[&_svg]:size-12",
         options.class
       )
     )

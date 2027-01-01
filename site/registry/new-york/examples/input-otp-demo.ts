@@ -42,6 +42,11 @@ export const InputOtpDemo = Html.component({
         return $.model
       }
 
+      // Safari reports a code it fills in twice. One code is one try.
+      if (code === $.model.code) {
+        return $.model
+      }
+
       if (code.length < CODE.length) {
         return $.evolve({ code: () => code, state: () => "typing" })
       }

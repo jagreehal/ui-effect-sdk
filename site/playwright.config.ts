@@ -18,7 +18,31 @@ export default defineConfig({
   },
   expect: { timeout: 7500 },
   timeout: 60_000,
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Its own pretend microphone, with the permission already given.
+        launchOptions: {
+          args: [
+            "--use-fake-device-for-media-stream",
+            "--use-fake-ui-for-media-stream"
+          ]
+        }
+      }
+    },
+    {
+      name: "firefox",
+      testMatch: /gallery/,
+      use: { ...devices["Desktop Firefox"] }
+    },
+    {
+      name: "webkit",
+      testMatch: /gallery/,
+      use: { ...devices["Desktop Safari"] }
+    }
+  ],
   webServer: {
     command: `pnpm build && pnpm exec vite preview --port ${
       String(port)

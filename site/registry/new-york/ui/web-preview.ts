@@ -130,7 +130,10 @@ export const PreviewFrame = <Msg>(
         options.class
       )
     )
-    .attrs({ sandbox: "allow-scripts", title: options.title })
+    .attrs({
+      sandbox: "allow-scripts",
+      title: options.title
+    })
     .onMount(
       LoadPage({ html: options.html }).pipe(
         Mount.map((report) => options.onReport(report))

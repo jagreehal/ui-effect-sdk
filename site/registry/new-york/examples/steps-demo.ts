@@ -200,7 +200,11 @@ export const StepsDemo = Html.component({
             )
           ),
           tour.map(({ text, value }) =>
-            StepsContent(h, { value, class: "border-0 px-0 py-1.5" }).key(value)
+            StepsContent(h, {
+              value,
+              current: model.tour === value,
+              class: "border-0 px-0 py-1.5"
+            }).key(value)
               .children(text)
           )
         )

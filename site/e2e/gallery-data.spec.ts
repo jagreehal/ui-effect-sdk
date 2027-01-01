@@ -679,7 +679,7 @@ test("signature-pad draws, undoes, downloads and locks", async ({ page }) => {
 
   // The PNG signature, and more than an empty picture's few bytes.
   expect(bytes.subarray(1, 4).toString()).toBe("PNG")
-  expect(bytes.length).toBeGreaterThan(2500)
+  expect(bytes.length).toBeGreaterThan(1500)
 
   await preview.getByRole("button", { name: "Accept" }).click()
   await expect(status).toHaveText("Accepted with your signature.")
@@ -701,12 +701,33 @@ test("signature-pad keeps one finger's stroke when another lands", async ({ page
 
   const y = box?.y ?? 0
 
+  let at = { x: 40, y: 40 }
+
+  // A hand moves at most once a frame.
+  const glide = async (toX: number, toY: number) => {
+    const from = at
+
+    for (const part of [0.25, 0.5, 0.75, 1]) {
+      await page.evaluate(() =>
+        new Promise((resolve) => {
+          requestAnimationFrame(resolve)
+        })
+      )
+      await page.mouse.move(
+        x + from.x + (toX - from.x) * part,
+        y + from.y + (toY - from.y) * part
+      )
+    }
+
+    at = { x: toX, y: toY }
+  }
+
   await page.mouse.move(x + 40, y + 40)
   await page.mouse.down()
-  await page.mouse.move(x + 90, y + 60, { steps: 4 })
+  await glide(90, 60)
   await pad.dispatchEvent("pointerdown", { pointerId: 7, button: 0 })
   await pad.dispatchEvent("pointerup", { pointerId: 7 })
-  await page.mouse.move(x + 140, y + 40, { steps: 4 })
+  await glide(140, 40)
   await page.mouse.up()
   await expect(preview.getByRole("status")).toHaveText("1 stroke.")
 

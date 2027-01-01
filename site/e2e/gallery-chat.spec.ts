@@ -1,6 +1,6 @@
 // The gallery's chat components: streamed replies, their Stop, and every rule of `update`.
 import type { Locator, Page } from "@playwright/test"
-import { expect, openDemo, test } from "./fixtures.ts"
+import { allowClipboard, expect, openDemo, test } from "./fixtures.ts"
 
 const show = async (page: Page, name: string) => {
   // Timers run as usual until a test moves them on with `clock.runFor`.
@@ -36,8 +36,8 @@ test("Bubble: a reaction toggles", async ({ page }) => {
   )
 })
 
-test("Message: copies, and keeps one rating at a time", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("Message: copies, and keeps one rating at a time", async ({ page }) => {
+  await allowClipboard(page)
 
   const demo = await show(page, "message")
   const good = button(demo, "Good answer")
@@ -98,11 +98,20 @@ test("Message Scroller: follows at the end, holds still once scrolled up, and ju
   expect(await gap()).toBeLessThan(30)
   expect(await view.evaluate((el) => el.scrollTop)).toBeGreaterThan(100)
 
+  // The reply may still be growing, so the turn itself notes where it started.
+  await view.evaluate((el) =>
+    el.addEventListener("wheel", () => {
+      el.dataset["from"] = String(el.scrollTop)
+    }, { once: true })
+  )
   await view.hover()
   await page.mouse.wheel(0, -160)
   await expect(jump).not.toHaveAttribute("inert")
 
-  const held = await view.evaluate((el) => el.scrollTop)
+  // WebKit glides there.
+  const held = Number(await view.getAttribute("data-from")) - 160
+
+  await expect.poll(() => view.evaluate((el) => el.scrollTop)).toBe(held)
 
   await expect(demo.getByText("The reply is complete.")).toBeVisible()
   expect(await view.evaluate((el) => el.scrollTop)).toBe(held)
@@ -178,6 +187,13 @@ test("Chat: sends, streams Markdown, stops and starts a new thread", async ({ pa
 })
 
 test("Prompt Input: attaches within its limits, sends and stops", async ({ page }) => {
+  // Playwright's WebKit reports a picker opened by `click`, not by `showPicker`.
+  await page.addInitScript(() => {
+    HTMLInputElement.prototype.showPicker = function() {
+      this.click()
+    }
+  })
+
   const demo = await show(page, "prompt-input")
   const field = demo.getByRole("textbox", { name: "Message" })
   const files = demo.getByRole("button", { name: /^Remove / })
@@ -203,7 +219,8 @@ test("Prompt Input: attaches within its limits, sends and stops", async ({ page 
   await expect(files).toHaveCount(2)
   await expect(field).toBeFocused()
 
-  // A dropped file and a pasted one join the same list.
+  // A dropped file and a pasted one join the same list. Firefox leaves out the
+  // data a paste event is made with, so it is added after.
   for (const kind of ["drop", "paste"]) {
     await field.evaluate((el, kind) => {
       const data = new DataTransfer()
@@ -217,11 +234,11 @@ test("Prompt Input: attaches within its limits, sends and stops", async ({ page 
       ) {
         el.dispatchEvent(
           type === "paste"
-            ? new ClipboardEvent(type, {
-              clipboardData: data,
-              bubbles: true,
-              cancelable: true
-            })
+            ? Object.defineProperty(
+              new ClipboardEvent(type, { bubbles: true, cancelable: true }),
+              "clipboardData",
+              { value: data }
+            )
             : new DragEvent(type, {
               dataTransfer: data,
               bubbles: true,
@@ -243,11 +260,11 @@ test("Prompt Input: attaches within its limits, sends and stops", async ({ page 
     data.items.add(new File(["x"], "image.png", { type: "image/png" }))
 
     return !el.dispatchEvent(
-      new ClipboardEvent("paste", {
-        clipboardData: data,
-        bubbles: true,
-        cancelable: true
-      })
+      Object.defineProperty(
+        new ClipboardEvent("paste", { bubbles: true, cancelable: true }),
+        "clipboardData",
+        { value: data }
+      )
     )
   })
 

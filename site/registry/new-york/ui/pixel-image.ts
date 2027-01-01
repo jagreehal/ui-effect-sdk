@@ -7,8 +7,7 @@ import { Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 
 const PixelImageMessage = UiSchema.TaggedEnum({
-  LoadedImage: {},
-  ChangedSource: {},
+  LoadedImage: { src: Schema.String },
   ClickedReplay: {}
 })
 
@@ -16,10 +15,10 @@ const PixelImageMessage = UiSchema.TaggedEnum({
 // that can't load.
 const AwaitImage = Mount.make(
   "PixelImage.awaitImage",
-  {},
-  (node: HTMLImageElement) =>
+  { args: { src: Schema.String } },
+  (node: HTMLImageElement, { src }) =>
     Effect.promise(() => node.decode().catch(() => undefined)).pipe(
-      Effect.as(PixelImageMessage.LoadedImage())
+      Effect.as(PixelImageMessage.LoadedImage({ src }))
     )
 )
 
@@ -48,25 +47,23 @@ export const PixelImage = Html.component({
     rows: Schema.optionalKey(Schema.Int),
     class: Schema.optionalKey(Schema.String)
   }),
-  // `run` counts the reveals: a new one draws new pieces, which start over.
+  // `loaded` is the last source that arrived, so an old one never shows a new
+  // one early. `run` counts the reveals: a new one draws new pieces, which
+  // start over, as a new source does.
   model: Schema.Struct({
-    state: Schema.Literals(["loading", "revealed"]),
+    loaded: Schema.NullOr(Schema.String),
     run: Schema.Number
   }),
   message: PixelImageMessage
 }).make({
-  init: () => ({ state: "loading" as const, run: 0 }),
-  onPropsChange: (props, previous) =>
-    props.src === previous.src
-      ? undefined
-      : PixelImageMessage.ChangedSource(),
+  init: () => ({ loaded: null, run: 0 }),
   update: {
-    ChangedSource: ($) => $.evolve({ state: "loading" as const }),
-    LoadedImage: ($) => $.evolve({ state: "revealed" as const }),
+    LoadedImage: ($, { src }) => $.evolve({ loaded: () => src }),
     ClickedReplay: ($) => $.evolve({ run: (run) => run + 1 })
   },
   view: (h, model) => {
     const { alt, columns = 6, rows = 4, src } = h.props
+    const revealed = model.loaded === src
 
     return h.div
       .class(
@@ -81,13 +78,13 @@ export const PixelImage = Html.component({
         h.img.key(`loader-${src}`).class("absolute size-px opacity-0").attrs({
           src,
           alt: ""
-        }).onMount(AwaitImage()),
+        }).onMount(AwaitImage({ src })),
         h.div
-          .key(`run-${model.run}`)
+          .key(`run-${model.run}-${src}`)
           .class(
             cn(
               "absolute inset-0",
-              model.state === "loading"
+              !revealed
                 ? "opacity-0 motion-reduce:opacity-100"
                 : "animate-[pixel-image-gray_1s_ease-out_1.3s_backwards] motion-reduce:animate-none"
             )
@@ -103,7 +100,7 @@ export const PixelImage = Html.component({
                 .class(
                   cn(
                     "absolute inset-0 size-full object-cover",
-                    model.state === "revealed"
+                    revealed
                       && "animate-[pixel-image-piece_1s_ease-out_backwards] motion-reduce:animate-none"
                   )
                 )

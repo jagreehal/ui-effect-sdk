@@ -41,7 +41,7 @@ export const BreadcrumbLink = <Msg>(
 ) =>
   h.a.class(
     cn(
-      "hover:text-foreground focus-visible:ring-ring/50 rounded-sm transition-colors outline-none focus-visible:ring-3",
+      "hover:text-foreground focus-visible:ring-ring/50 relative rounded-sm after:absolute after:-inset-1 transition-colors outline-none focus-visible:ring-3",
       options.class
     )
   )

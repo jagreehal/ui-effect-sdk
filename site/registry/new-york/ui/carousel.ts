@@ -103,7 +103,7 @@ export const CarouselDots = <Msg>(
   options: ClassOption & { readonly count: number }
 ) =>
   CarouselIndicatorGroup(h).class(
-    cn("flex justify-center gap-2", options.class)
+    cn("flex justify-center gap-4", options.class)
   ).children(
     Array.from(
       { length: options.count },
@@ -115,7 +115,7 @@ export const CarouselDots = <Msg>(
               "aria-label": `Slide ${index + 1}`
             })
               .class(
-                "bg-muted-foreground/40 hover:bg-muted-foreground data-selected:bg-foreground focus-visible:ring-ring/50 relative block size-2 cursor-pointer rounded-full transition-[width,background-color] outline-none before:absolute before:-inset-x-1 before:-inset-y-2 focus-visible:ring-3 data-selected:w-5 motion-reduce:transition-none"
+                "bg-muted-foreground/40 hover:bg-muted-foreground data-selected:bg-foreground focus-visible:ring-ring/50 relative block size-2 cursor-pointer rounded-full transition-[width,background-color] outline-none before:absolute before:-inset-2 focus-visible:ring-3 data-selected:w-5 motion-reduce:transition-none"
               )
           )
     )

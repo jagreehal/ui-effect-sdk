@@ -69,7 +69,7 @@ export const Marquee = <Msg>(
   return h.div
     .class(
       cn(
-        "group/marquee flex w-full gap-(--marquee-gap) overflow-hidden [--marquee-duration:30s] [--marquee-gap:1rem] [--marquee-sign:-1] motion-reduce:overflow-auto motion-reduce:mask-none rtl:[--marquee-sign:1]",
+        "group/marquee flex w-full gap-(--marquee-gap) overflow-hidden rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [--marquee-duration:30s] [--marquee-gap:1rem] [--marquee-sign:-1] motion-reduce:overflow-auto motion-reduce:mask-none rtl:[--marquee-sign:1]",
         vertical
           ? "flex-col mask-[linear-gradient(to_bottom,transparent,black_12%_88%,transparent)]"
           : "mask-[linear-gradient(to_right,transparent,black_12%_88%,transparent)]",
@@ -78,6 +78,8 @@ export const Marquee = <Msg>(
     )
     .attrs({
       role: "region",
+      // Focus holds it still, and scrolls the row that reduced motion shows.
+      tabindex: "0",
       "aria-roledescription": "marquee",
       "aria-label": options.label,
       "data-slot": "marquee",

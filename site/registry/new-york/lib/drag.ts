@@ -1,5 +1,36 @@
 import type { Html } from "effect/ui/html"
 
+// Keeps a drag from selecting the text around it, which Safari does even from
+// `user-select: none`. On the page, because an element takes one `onMount`.
+if (typeof document !== "undefined") {
+  document.addEventListener("pointerdown", ({ target }) => {
+    if (
+      !(target instanceof Element) || !target.closest("[data-drag]")
+      || target.closest("input, textarea, [contenteditable]")
+    ) {
+      return
+    }
+
+    const held = new AbortController()
+    const { signal } = held
+
+    document.addEventListener(
+      "selectstart",
+      (event) => event.preventDefault(),
+      {
+        signal
+      }
+    )
+
+    for (const type of ["pointerup", "pointercancel"]) {
+      document.addEventListener(type, () => held.abort(), {
+        signal,
+        capture: true
+      })
+    }
+  }, { capture: true })
+}
+
 type Handler<Msg> = (event: Html.PointerPayload) => Msg | undefined
 
 /**
@@ -18,6 +49,7 @@ export const onDrag = <Msg, R, Node, Tag extends string>(
   }
 ): Html.Element<Msg, R, Html.Events, Node, Tag> =>
   element
+    .attr("data-drag", "")
     .on(
       "pointerdown",
       (event) => event.button === 0 ? press(event) : undefined,

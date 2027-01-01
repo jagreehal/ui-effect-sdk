@@ -40,7 +40,10 @@ export const InlineCitation = <Msg>(
           buttonClass({
             variant: "secondary",
             size: "xs",
-            class: cn("h-5 px-1.5 align-baseline", options.class)
+            class: cn(
+              "relative h-5 px-1.5 align-baseline after:absolute after:-inset-y-1 after:inset-x-0",
+              options.class
+            )
           })
         )
         .attrs(link)
