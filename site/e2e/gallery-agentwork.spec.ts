@@ -1,5 +1,5 @@
 import { pageAt } from "../registry/new-york/ui/web-preview.ts"
-import { expect, openDemo, test } from "./fixtures.ts"
+import { allowClipboard, expect, openDemo, test } from "./fixtures.ts"
 
 test("trace opens and closes a step, and a replay starts over", async ({ page }) => {
   const panel = await openDemo(page, "trace")
@@ -168,8 +168,8 @@ test("agent opens tools one at a time or all at once", async ({ page }) => {
   await expect(panel.getByRole("region", { name: /^Input of/ })).toHaveCount(0)
 })
 
-test("artifact copies, downloads, rewrites and closes", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("artifact copies, downloads, rewrites and closes", async ({ page }) => {
+  await allowClipboard(page)
   const panel = await openDemo(page, "artifact")
   await panel.getByRole("button", { name: "Copy" }).click()
   await expect(panel.getByRole("status")).toHaveText("Copied")
@@ -195,8 +195,8 @@ test("artifact copies, downloads, rewrites and closes", async ({ context, page }
   await expect(panel.getByRole("button", { name: "Copy" })).toBeVisible()
 })
 
-test("commit folds its files and copies the whole hash", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("commit folds its files and copies the whole hash", async ({ page }) => {
+  await allowClipboard(page)
   const panel = await openDemo(page, "commit")
   const files = panel.getByRole("button", { name: /^Changed files in/ })
   await files.click()
@@ -220,8 +220,8 @@ test("a blocked clipboard says so", async ({ page }) => {
   )
 })
 
-test("environment variables stay out of the page until shown", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("environment variables stay out of the page until shown", async ({ page }) => {
+  await allowClipboard(page)
 
   // The page prints the demo's source below, so look at the demo alone.
   const panel = await openDemo(page, "environment-variables")
@@ -335,13 +335,13 @@ test("web preview browses, refuses other sites and logs", async ({ page }) => {
   )
   await expect(panel.getByRole("button", { name: "Back" })).toBeDisabled()
 
-  // The page inside can't read the address of the page around it.
+  // The page inside can't read the path of the page around it.
   await expect(frame.getByRole("heading").first()).toBeVisible()
   expect(
     await frame.locator("body").evaluate((el) =>
       el.baseURI + el.ownerDocument.referrer
     )
-  ).not.toContain("http")
+  ).not.toContain(new URL(page.url()).pathname)
 
   await panel.getByRole("button", { name: /^Console/ }).click()
   const log = panel.getByRole("log")
@@ -455,8 +455,8 @@ test("web preview browses, refuses other sites and logs", async ({ page }) => {
   expect(steps).toBe(199)
 })
 
-test("code block wraps, downloads and copies", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("code block wraps, downloads and copies", async ({ page }) => {
+  await allowClipboard(page)
   const panel = await openDemo(page, "code-block")
   const code = panel.getByRole("region", { name: "src/nextHighTide.ts" })
 

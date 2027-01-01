@@ -54,7 +54,7 @@ export const SliderBar = <Msg>(
             SliderThumbElement(h)
               .key(label)
               .class(
-                "border-ring hover:ring-ring/50 has-focus-visible:ring-ring/50 data-dragging:ring-ring/50 block size-4 rounded-full border bg-white shadow-sm transition-shadow after:absolute after:-inset-2 hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3 motion-reduce:transition-none"
+                "border-ring hover:ring-ring/50 has-focus-visible:ring-ring/50 data-dragging:ring-ring/50 absolute block size-4 rounded-full border bg-white shadow-sm transition-shadow after:absolute after:-inset-2 hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3 motion-reduce:transition-none"
               )
               .attr("aria-label", label)
           )

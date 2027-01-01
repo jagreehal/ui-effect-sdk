@@ -60,7 +60,7 @@ export const RatingDemo = Html.component({
       CardHeader(h, { class: "justify-items-center" }).children(
         CardTitle(h).children("Harbour kayak tour"),
         CardDescription(h, { class: "flex items-center gap-2" }).children(
-          Rating(h, { class: "[&_svg]:size-3.5" })
+          Rating(h, { class: "[&_svg]:size-3.5", size: "sm" })
             .attrs({ "read-only": "", "aria-label": "Average" })
             .pipe(RatingElement.value(AVERAGE, () => undefined)),
           `${AVERAGE} from 86 paddlers`

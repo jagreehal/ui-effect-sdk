@@ -1,7 +1,7 @@
 // The overlays, menus, disclosure and navigation components of the gallery,
 // driven through their real controls.
 import type { Locator } from "@playwright/test"
-import { expect, openDemo, test } from "./fixtures.ts"
+import { allowClipboard, expect, openDemo, test } from "./fixtures.ts"
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox()
@@ -322,8 +322,8 @@ test("action-bar acts on the selection, refuses a signed entry and returns the f
   await expect(bar).toBeHidden()
 })
 
-test("clipboard copies, and says so when the browser refuses", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+test("clipboard copies, and says so when the browser refuses", async ({ page }) => {
+  await allowClipboard(page)
 
   const preview = await openDemo(page, "clipboard")
   const copy = preview.getByRole("button", { name: "Copy invite link" })
@@ -431,7 +431,7 @@ test("floating-panel drags, resizes, and stays in the viewport", async ({ page }
   // The west edge moves, and stops at the smallest width with the east edge still.
   await page.mouse.move(moved.x, moved.y + 100)
   await page.mouse.down()
-  await page.mouse.move(moved.x + 600, moved.y + 100, { steps: 4 })
+  await page.mouse.move(moved.x + 400, moved.y + 100, { steps: 4 })
   await page.mouse.up()
   await expect.poll(async () => (await boxOf(panel)).width).toBe(240)
 
@@ -441,10 +441,10 @@ test("floating-panel drags, resizes, and stays in the viewport", async ({ page }
 
   await page.mouse.move(narrow.x + 60, narrow.y + 20)
   await page.mouse.down()
-  await page.mouse.move(-500, -500, { steps: 4 })
+  await page.mouse.move(2, 2, { steps: 4 })
   await page.mouse.up()
   await expect.poll(async () => (await boxOf(panel)).x).toBe(8)
-  expect((await boxOf(panel)).y).toBe(8)
+  await expect.poll(async () => (await boxOf(panel)).y).toBe(8)
 
   await page.setViewportSize({ width: 390, height: 500 })
   await expect.poll(async () => {
@@ -497,7 +497,7 @@ test("floating-panel drags, resizes, and stays in the viewport", async ({ page }
   expect(bar.height).toBe(42)
   await page.mouse.move(bar.x + 60, bar.y + 20)
   await page.mouse.down()
-  await page.mouse.move(bar.x + 60, 900, { steps: 4 })
+  await page.mouse.move(bar.x + 60, 498, { steps: 4 })
   await page.mouse.up()
   await expect.poll(async () => (await boxOf(panel)).y).toBe(500 - 42 - 8)
   await panel.getByRole("button", { name: "Restore" }).click()

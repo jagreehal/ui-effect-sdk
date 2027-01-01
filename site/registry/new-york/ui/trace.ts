@@ -35,7 +35,7 @@ export const TraceLine = <Msg>(
   h.span
     .class(
       cn(
-        "text-muted-foreground relative flex w-fit max-w-full min-w-0 items-center gap-2 text-sm transition-colors after:absolute after:inset-x-0 after:-inset-y-1 data-[status=error]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:animate-pulse motion-reduce:data-[status=running]:animate-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "text-muted-foreground relative flex w-fit max-w-full min-w-0 items-center gap-2 text-sm transition-colors after:absolute after:inset-x-0 after:-inset-y-1 data-[status=error]:text-destructive data-[status=running]:animate-pulse motion-reduce:data-[status=running]:animate-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         options.class
       )
     )
@@ -52,7 +52,7 @@ export const TraceDescription = <Msg>(
   options: ClassOption = {}
 ) =>
   h.span.class(
-    cn("text-muted-foreground/70 shrink-0 tabular-nums", options.class)
+    cn("text-muted-foreground shrink-0 tabular-nums", options.class)
   )
 
 /** The line that opens a step: `TraceTrigger(h, TraceLine(h)...)`, with its chevron. */

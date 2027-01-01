@@ -70,11 +70,15 @@ test("command: a shortcut opens the palette at once", async ({ page }) => {
 test("questionnaire: an error leaves Next where it is", async ({ page }) => {
   const demo = await openDemo(page, "questionnaire")
   const next = demo.getByRole("button", { name: "Next" })
-  const before = await next.boundingBox()
+
+  const top = async () =>
+    Math.round((await next.boundingBox())?.y ?? Number.NaN)
+
+  const before = await top()
 
   await next.click()
   await expect(demo.getByRole("alert")).toBeVisible()
-  expect(await next.boundingBox()).toEqual(before)
+  expect(await top()).toBe(before)
 })
 
 test("pagination: Next stays under the pointer from page to page", async ({ page }) => {

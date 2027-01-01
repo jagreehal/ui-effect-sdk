@@ -119,14 +119,20 @@ export const StepsItem = <Msg>(
         )
     )
 
-/** What a step shows while it is current. */
+/** What a step shows while it is current. Pass `current` when a page can load on a later step, so server-rendered markup shows that one. */
 export const StepsContent = <Msg>(
   h: Html.H<Msg>,
-  options: ClassOption & { readonly value: string }
+  options: ClassOption & {
+    readonly value: string
+    readonly current?: boolean | undefined
+  }
 ) =>
   StepperPanel(h).attr("value", options.value).class(
     cn(
-      "block min-w-0 flex-1 rounded-lg border p-4 text-sm [ui-stepper-panel:not(:defined)~&]:hidden [&[hidden]]:hidden",
+      "block min-w-0 flex-1 rounded-lg border p-4 text-sm [&[hidden]]:hidden",
+      options.current === undefined
+        ? "[ui-stepper-panel:not(:defined)~&]:hidden"
+        : !options.current && "not-[:defined]:hidden",
       options.class
     )
   )

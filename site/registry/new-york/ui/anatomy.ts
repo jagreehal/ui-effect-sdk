@@ -117,7 +117,9 @@ const PlaceCallouts = Mount.make(
 
       yield* Effect.acquireRelease(
         Effect.sync(() => {
-          const sizes = new ResizeObserver(() => placeAll(stage, active))
+          const sizes = new ResizeObserver(() =>
+            requestAnimationFrame(() => placeAll(stage, active))
+          )
 
           // Safe to repeat: the observer keeps each element once.
           const observeAll = () => {

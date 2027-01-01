@@ -68,9 +68,19 @@ test("Marquee: pauses by button, hover and focus, reverses and turns", async ({ 
     link.textContent = "Probe"
     box.firstElementChild?.append(link)
     link.focus()
-    box.scrollLeft = 100
   })
-  await expect.poll(() => marquee.evaluate((box) => box.scrollLeft)).toBe(100)
+  // WebKit scrolls to the focused link a moment later, and may undo this once.
+  await expect(async () => {
+    await marquee.evaluate((box) => {
+      box.scrollLeft = 100
+    })
+    await marquee.evaluate(() =>
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      })
+    )
+    expect(await marquee.evaluate((box) => box.scrollLeft)).toBe(100)
+  }).toPass()
   await marquee.getByRole("link", { name: "Probe" }).blur()
   await expect.poll(() => marquee.evaluate((box) => box.scrollLeft)).toBe(0)
   await marquee.getByRole("link", { name: "Probe" })

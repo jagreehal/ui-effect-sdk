@@ -110,7 +110,10 @@ Switch(h)
 ```
 
 The classes need Tailwind v4 and shadcn/ui's theme variables (`--primary`,
-`--input`, `--ring`, ...). Take a component's classes from
+`--input`, `--ring`, ...). In the light theme this site sets
+`--muted-foreground: oklch(0.54 0 0)` and
+`--destructive: oklch(0.52 0.225 27.325)`, a step darker than shadcn/ui's, so
+text on muted and destructive tints reaches 4.5:1. Copy both into your theme. Take a component's classes from
 `https://ui.shadcn.com/r/styles/base-nova/<name>.json`. Where shadcn's component is one part and ui-sdk's is several, or
 the other way round, the classes move to the matching part: the element its component page names
 under Styling hooks, which for a wrapper part is its native child.

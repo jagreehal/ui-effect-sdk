@@ -9,7 +9,7 @@ export { expect }
 
 export const test = base.extend<{ errorCollector: ReadonlyArray<string> }>({
   errorCollector: [
-    async ({ page }, use) => {
+    async ({ browserName, page }, use) => {
       const errors: Array<string> = []
 
       page.on(
@@ -17,6 +17,15 @@ export const test = base.extend<{ errorCollector: ReadonlyArray<string> }>({
         (error) => errors.push(`pageerror: ${error.message}`)
       )
       page.on("console", (message) => {
+        // Firefox reports a module it was still loading when the test went on
+        // to another page. The other browsers report one that is missing.
+        if (
+          browserName === "firefox" &&
+          message.text().includes("error loading dynamically imported module")
+        ) {
+          return
+        }
+
         // Effect logs a failed view or command as "ERROR (#12)", at any level.
         if (
           message.type() === "error" ||
@@ -56,6 +65,29 @@ export const open = async (page: Page, path: string): Promise<void> => {
 
   expect(response?.status(), `${path} status`).toBe(200)
   await page.waitForFunction(() => "agent" in globalThis)
+}
+
+/** Lets the page use the clipboard. Only Chromium grants it to a test, so elsewhere the page gets one in memory. */
+export const allowClipboard = async (page: Page): Promise<void> => {
+  const context = page.context()
+
+  if (context.browser()?.browserType().name() === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+
+    return
+  }
+
+  await page.addInitScript(() => {
+    let held = ""
+
+    navigator.clipboard.writeText = (text) => {
+      held = text
+
+      return Promise.resolve()
+    }
+
+    navigator.clipboard.readText = () => Promise.resolve(held)
+  })
 }
 
 /** The styled example on a component or gallery page. */

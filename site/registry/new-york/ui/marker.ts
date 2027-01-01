@@ -19,7 +19,7 @@ export interface MarkerVariants {
 
 export const markerVariants = (options: MarkerVariants = {}): string =>
   cn(
-    "gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 text-left group/marker relative flex w-full items-center",
+    "gap-2 text-sm text-muted-foreground [a]:hover:text-foreground [a]:underline-offset-3 [a]:underline [&_svg:not([class*='size-'])]:size-4 min-h-4 [a]:min-h-6 text-left group/marker relative flex w-full items-center",
     markerVariantsByVariant[options.variant ?? "default"]
   )
 
